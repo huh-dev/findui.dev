@@ -181,7 +181,42 @@ Asking for a library, such as "find a UI library for this", is not the same: the
 ## 6. Install it and make it fit
 
 1. Follow the setup steps on the library's own website. The `install` line is only the start, and it should match what the website says.
-2. Put the style guide or the brief into the library's own theme: colors, corners, type and spacing as tokens. Do not override components one by one.
+2. Put the style guide or the brief into the library's own theme: colors, corners, type and spacing as tokens. Do not override components one by one. Load a new font the way the framework does it, from the project itself when that is possible, and set it in the theme so every component gets it.
 3. Build with its components. Do not make your own version of something it has.
 4. Confirm `check` in the running app, and look at the result next to the reference.
-5. If the project has an `AGENTS.md`, `CLAUDE.md` or `DESIGN.md`, offer to add a line that names the library, so the next agent uses it too.
+5. If the project has an `AGENTS.md`, `CLAUDE.md` or `DESIGN.md`, offer to add a line that names the library and the components page, so the next agent uses both.
+
+Then make the components page.
+
+## 7. Give them a page with their components
+
+A library is hard to judge from a list of files. Add one page to the project where the person sees every component they now have, in their own colors and type. Make it after each install, as part of the setup they said yes to, and also when someone only asks for such a page. Then skip the search and use what is in place.
+
+**Where it goes**
+
+- Website: a normal route at `/components`. If that is taken, or is a page for visitors, use `/ui-components`
+- App: a screen of its own, opened from a small link that only shows in development
+- If the project has Storybook or a page like this already, add to that instead
+
+It is for the people who build the product, not for visitors. Keep it out of the menu, the sitemap and search engines, and make it answer with "not found" in production, in the way the framework does that.
+
+**What is on it**
+
+- The colors, type sizes, corners and spacing from the theme, at the top
+- Every component the project has from the library, in groups such as buttons, forms, overlays and tables. With a library that comes as one package, show the ones the brief needs and link to the library's own list for the rest
+- For each one: its name, the import line, and its variants, sizes and states, such as disabled, error, loading and empty
+- Content from this product, such as real order statuses, instead of "Button" and "Lorem ipsum"
+- A switch for light and dark, when the project has both
+
+**How to build it**
+
+- Import the real components and the real theme. Never copy or restyle them for this page, or it will show something the product does not have
+- Everything works: dialogs open, menus drop down, tables sort. Leave out what is not installed
+- Build the page itself with the library too, with links to the groups and one file per group when it gets long
+- It works on a phone and with the keyboard
+
+Open every group and look at it. A component that looks wrong here is wrong in the product, so fix it in the theme. When you add a component later, add it here too.
+
+## 8. Finish
+
+End with what you installed, what you changed in the project, and what you checked. Name anything you could not check. Give the address of the components page and the command that starts the project, so the person can open it right away.
