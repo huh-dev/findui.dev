@@ -2,21 +2,21 @@
 
 import { Search } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { findTopics, GROUPS, TOPICS, type Topic } from '@/lib/docs'
 import s from './docs.module.css'
 
 const textOf = (id: string) => document.getElementById(id)?.textContent ?? ''
 
 /** What someone types and what it finds. Enter opens the best match. `onGo` runs before the page moves to a section. */
-export function useFinder(onGo?: () => void) {
+function useFinder(onGo: () => void) {
   const [query, setQuery] = useState('')
   const found = findTopics(query, textOf)
   const best = query.trim() ? found[0] : undefined
 
   const go = () => {
     setQuery('')
-    onGo?.()
+    onGo()
   }
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter' && best) {
@@ -25,9 +25,8 @@ export function useFinder(onGo?: () => void) {
       go()
       window.location.hash = best.id
     } else if (event.key === 'Escape') {
-      // On the page, Escape also leaves the field. In the dialog the next Escape closes it.
+      // The first Escape clears the field, the next one closes the dialog.
       if (query) event.preventDefault()
-      if (!onGo) event.currentTarget.blur()
       setQuery('')
     }
   }
@@ -38,16 +37,14 @@ type FieldProps = {
   query: string
   onQuery: (query: string) => void
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void
-  input?: RefObject<HTMLInputElement | null>
 }
 
-export function Field({ query, onQuery, onKeyDown, input }: FieldProps) {
+function Field({ query, onQuery, onKeyDown }: FieldProps) {
   return (
     <label className={s.find}>
       <Search size={15} aria-hidden="true" />
       <span className="sr-only">Find in the docs</span>
       <input
-        ref={input}
         type="search"
         value={query}
         onChange={(event) => onQuery(event.target.value)}
@@ -63,7 +60,7 @@ export function Field({ query, onQuery, onKeyDown, input }: FieldProps) {
   )
 }
 
-export function NothingFound({ query, found }: { query: string; found: readonly Topic[] }) {
+function NothingFound({ query, found }: { query: string; found: readonly Topic[] }) {
   return (
     <p role="status" className={s.none}>
       {found.length === 0 && (
