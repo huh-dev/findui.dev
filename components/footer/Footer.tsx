@@ -48,10 +48,10 @@ export function Footer() {
             <h3>Project</h3>
             <ul>
               <li>
-                <a href={REPO_URL}>GitHub</a>
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
               </li>
               <li>
-                <a href={`${REPO_URL}/issues`}>Open an issue</a>
+                <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a>
               </li>
             </ul>
           </div>

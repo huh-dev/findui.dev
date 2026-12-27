@@ -6,7 +6,7 @@ export function ProjectGroup() {
     <Group id="project" kind="developer" name="Leo">
       <Section id="suggest">
         <p>
-          <a href={`${REPO_URL}/issues`}>Open an issue</a> with the library’s name, its website and the frameworks it works in. It should have:
+          <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a> with the library’s name, its website and the frameworks it works in. It should have:
         </p>
         <ul>
           <li>UI components, not only icons, fonts, templates or design files</li>
@@ -22,7 +22,7 @@ export function ProjectGroup() {
         </Section>
         <Section id="help">
           <p>
-            Found a bug, or something in the catalog that is wrong? <a href={`${REPO_URL}/issues`}>Open an issue</a> on GitHub. For a problem with a library itself, ask the people who make it.
+            Found a bug, or something in the catalog that is wrong? <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a> on GitHub. For a problem with a library itself, ask the people who make it.
           </p>
         </Section>
       </Pair>
