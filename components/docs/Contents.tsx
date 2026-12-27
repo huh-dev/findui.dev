@@ -20,6 +20,8 @@ export function Contents() {
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
       event.preventDefault()
       if (!dialog.current?.open) dialog.current?.showModal()
+      // The browser would focus the close button. The button on a phone leaves it there, so the keyboard stays down.
+      dialog.current?.querySelector('input')?.focus()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
