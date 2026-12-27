@@ -18,9 +18,7 @@ export function Footer() {
             <ul className={s.libraries}>
               {LIBRARIES.map(({ id, name }) => (
                 <li key={id}>
-                  <SectionLink page="/library" id={id}>
-                    {name}
-                  </SectionLink>
+                  <Link href={`/library/${id}`}>{name}</Link>
                 </li>
               ))}
             </ul>
@@ -35,9 +33,7 @@ export function Footer() {
                 <Link href="/docs">Docs</Link>
               </li>
               <li>
-                <SectionLink page="/docs" id="picks">
-                  How it picks
-                </SectionLink>
+                <SectionLink id="picks">How it picks</SectionLink>
               </li>
               <li>
                 <Link href="/about">About</Link>
@@ -59,9 +55,7 @@ export function Footer() {
         <div className={s.bottom}>
           <small>© {new Date().getFullYear()} findui</small>
           <p className={s.license}>
-            <SectionLink page="/docs" id="license">
-              MIT license
-            </SectionLink>
+            <SectionLink id="license">MIT license</SectionLink>
           </p>
           <p>
             Built by

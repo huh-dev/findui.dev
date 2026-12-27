@@ -5,14 +5,13 @@ import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 
 type Props = {
-  page: '/docs' | '/library'
-  /** The id of the section or the library on that page. */
+  /** The id of the section in the docs. */
   id: string
   children: ReactNode
 }
 
-/** A link to a part of a page. On that page it is a plain anchor, because the docs and the library listen for hashchange
-    and the router changes the address without one. */
-export function SectionLink({ page, id, children }: Props) {
-  return usePathname() === page ? <a href={`#${id}`}>{children}</a> : <Link href={`${page}#${id}`}>{children}</Link>
+/** A link to a part of the docs. In the docs it is a plain anchor, because they listen for hashchange and the router
+    changes the address without one. */
+export function SectionLink({ id, children }: Props) {
+  return usePathname() === '/docs' ? <a href={`#${id}`}>{children}</a> : <Link href={`/docs#${id}`}>{children}</Link>
 }
