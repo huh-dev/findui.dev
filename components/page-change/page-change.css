@@ -1,0 +1,104 @@
+/* Page changes: the old page fades out quickly and the new one comes into focus, one block after the other.
+   React names the two pages (app/template.tsx). PageChange.tsx marks <html> when a link was used, so the first load
+   and the browser's back button stay as they are.
+
+   Opacity and transform run on the compositor, so they stay smooth while the new page starts up. Blur cannot, so it is an
+   animation of its own: on a busy device only the blur skips frames. */
+
+::view-transition {
+  /* The page stays clickable. PageChange passes the click on. */
+  pointer-events: none;
+}
+
+::view-transition-old(.page-leaves) {
+  animation: page-fade 120ms ease-in reverse both;
+}
+
+::view-transition-new(.page-arrives) {
+  animation: page-fade 160ms 60ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The top bar stays put and its underline glides to the new page's link. A bar that is scrolled away fades instead. */
+  :root:not([data-page-scrolled]) [data-top-bar] {
+    view-transition-name: top-bar;
+  }
+
+  :root:not([data-page-scrolled]) [data-top-bar] nav a[aria-current]::after {
+    view-transition-name: top-bar-line;
+  }
+
+  ::view-transition-group(top-bar) {
+    z-index: 1;
+    animation: none;
+  }
+
+  ::view-transition-old(top-bar) {
+    display: none;
+  }
+
+  ::view-transition-new(top-bar) {
+    animation: none;
+  }
+
+  ::view-transition-group(top-bar-line) {
+    z-index: 2;
+    animation-duration: 340ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* :where, so a page can choose its own entrance. The home page does. */
+  :where([data-page-change='link'] #main > *) {
+    animation: page-rise 380ms calc(70ms + var(--page-turn, 6) * 32ms) var(--ease-out) backwards;
+  }
+
+  /* Blur only the short text at the top. On a long block it is slow, and nobody sees it. */
+  :where([data-page-change='link'] #main > :is(h1, h2, p)) {
+    animation-name: page-rise, page-focus;
+  }
+
+  :where(#main > :nth-child(1)) {
+    --page-turn: 0;
+  }
+
+  :where(#main > :nth-child(2)) {
+    --page-turn: 1;
+  }
+
+  :where(#main > :nth-child(3)) {
+    --page-turn: 2;
+  }
+
+  :where(#main > :nth-child(4)) {
+    --page-turn: 3;
+  }
+
+  :where(#main > :nth-child(5)) {
+    --page-turn: 4;
+  }
+
+  :where(#main > :nth-child(6)) {
+    --page-turn: 5;
+  }
+}
+
+/* Reduced motion: only the two short fades above. */
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes page-focus {
+  from {
+    filter: blur(8px);
+  }
+}
