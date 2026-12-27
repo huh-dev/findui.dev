@@ -331,32 +331,3 @@ export const LIBRARIES = [
 ] as const satisfies readonly Library[]
 
 export type LibraryId = (typeof LIBRARIES)[number]['id']
-
-const byId = new Map<LibraryId, Library>(LIBRARIES.map(library => [library.id, library]))
-
-export function getLibrary(id: LibraryId): Library {
-  const library = byId.get(id)
-  if (!library) throw new Error(`Unknown library: ${id}`)
-  return library
-}
-
-/** What the front page copies: the whole library as text, so an agent can choose without opening anything. */
-export const libraryPrompt = () => `Pick the UI library that fits this project, then install it.
-
-1. Read the project first: its framework, its styling and any UI library it already uses. If one is in place, tell me before you add another.
-2. Choose one library from the list below. Its needs must match the project, and what I am building must not be under "Skip it for". If the project is not a React website, choose from https://findui.dev/api/catalog?framework=ID instead. The ids, such as vue, svelte or flutter, are at https://findui.dev/api/catalog.
-3. Tell me which one you picked and why in two sentences, and what it costs. Wait for my yes.
-4. Install it. Check its website for the setup steps, because the commands below are only a start.
-5. Confirm it works with the "Works when" line.
-
-${LIBRARIES.map(
-  ({ name, fit, needs, price, skip, install, check, site }) => `## ${name}
-Good at: ${fit}
-Needs: ${needs.join(', ')}
-Price: ${price}
-Skip it for: ${skip}
-Install: ${install}
-Works when: ${check}
-Website: https://${site}`,
-).join('\n\n')}
-`
