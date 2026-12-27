@@ -1,0 +1,270 @@
+.home {
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+/* Far behind the pile. The drawing itself is in shell.module.css. */
+.mountain {
+  --size: max(100vw, 1100px);
+  position: absolute;
+  /* On the bottom edge, or lower when the peak (22% of the width down the image) would reach the text. */
+  top: max(100% - var(--size) / 2, clamp(84px, 16.5svh, 190px) + 420px - var(--size) * 0.22);
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 2;
+  transform: translateX(-50%);
+}
+
+.main {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--page-width);
+  justify-content: center;
+  padding: clamp(84px, 16.5svh, 190px) 0 0;
+  align-content: start;
+}
+
+.copy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Everything in the title is sized in em, so it shrinks together. */
+.hero {
+  --title: clamp(32px, 6.15vw, 88px);
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  position: relative;
+  font: 700 var(--title) / 1.08 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.line {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* Things that take turns in one place. */
+.turns {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.turns > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.turns > :is([data-turn='first'], [data-turn='in']) {
+  visibility: visible;
+}
+
+.logos {
+  width: 0.94em;
+  height: 0.94em;
+  margin: 0 0.2em 0 0.22em;
+  vertical-align: -0.16em;
+}
+
+.logos > * {
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+}
+
+/* A black logo needs an edge on the black page. */
+:global([data-theme='dark']) .logos > [data-mark='affect'] {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 24%, transparent);
+}
+
+.lede {
+  margin-top: 14px;
+  color: var(--c-soft);
+  text-wrap: balance;
+  font-size: 18px;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: 1.48;
+}
+
+/* The one action, with room above it for the logos that rise out of the button. */
+.action {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 64px;
+}
+
+/* The open halves lie over the pile. Around them the characters can still be picked up. */
+.main:has([data-open]) {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.main:has([data-open]) .hero {
+  pointer-events: auto;
+}
+
+.snow {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 460px;
+  height: 176px;
+  pointer-events: none;
+}
+
+.snow[data-side='right'] {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+/* The pile lies over the page but only the characters catch the pointer. */
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 24%;
+  cursor: grab;
+  pointer-events: auto;
+  /* Above the page until it comes out of the button. */
+  transform: translateY(-300px);
+  transform-origin: 0 0;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.field:not([data-ready]) .piece {
+  pointer-events: none;
+}
+
+.piece:active {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+/* On a phone the pile is big and each character small: they act out their mood and blink, and the small parts hold still. */
+@media (max-width: 699px) {
+  .field .piece :global(.ch) :not(:global(.eye)) {
+    animation: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .main {
+    padding-top: clamp(80px, 15svh, 150px);
+  }
+
+  .hero {
+    --title: clamp(28px, 8.4vw, 56px);
+  }
+
+  .lede {
+    font-size: 15px;
+  }
+
+  .action {
+    margin-top: 52px;
+  }
+}
+
+/* Motion: everything below is extra. Without it the page is complete and still. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrives {
+    animation: rise 450ms calc(var(--i) * 30ms) var(--ease-out) backwards;
+  }
+
+  .action {
+    animation: rise 450ms 160ms var(--ease-out) backwards;
+  }
+
+  /* From another page the same entrance is quick. With the back button there is none. See components/page-change. */
+  :global([data-page-change='link']) :is(.arrives, .action) {
+    animation: 380ms calc(70ms + var(--i, 10) * 16ms) var(--ease-out) backwards;
+    animation-name: rise, focus;
+  }
+
+  :global([data-page-change='history']) :is(.arrives, .action),
+  :global([data-page-change]) .copy {
+    animation: none;
+  }
+
+  /* The old one leaves upwards, then the new one comes up from below. */
+  .turns > [data-turn='in'] {
+    animation: turn-in 420ms 90ms var(--ease-out) backwards;
+  }
+
+  .turns > [data-turn='out'] {
+    animation: turn-out 150ms ease-in;
+  }
+}
+
+/* Nothing travels. The settled pile fades in once. */
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    opacity: 0;
+    transition: opacity 160ms;
+  }
+
+  .field[data-ready] {
+    opacity: 1;
+  }
+}
+
+@keyframes turn-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.24em);
+  }
+}
+
+@keyframes turn-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(-0.16em);
+  }
+}
+
+/* Two parts, because the browser can only run the first on the compositor. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes focus {
+  from {
+    filter: blur(10px);
+  }
+}
