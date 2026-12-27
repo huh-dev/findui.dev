@@ -109,6 +109,7 @@
 
 /* The one action, with room above it for the logos that rise out of the button. */
 .action {
+  position: relative;
   display: flex;
   width: 100%;
   flex-direction: column;
@@ -197,6 +198,19 @@
 
   .action {
     margin-top: 52px;
+  }
+}
+
+/* On the smallest phones the pile is as high as the button, which has to stay in front to be pressed. */
+@media (max-width: 699px) and (max-height: 620px) {
+  .main {
+    z-index: 4;
+    padding-top: 60px;
+    pointer-events: none;
+  }
+
+  .hero {
+    pointer-events: auto;
   }
 }
 
