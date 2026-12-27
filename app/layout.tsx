@@ -9,10 +9,11 @@ import './globals.css'
 import { StarsProvider } from '@/components/characters/StarButton'
 import { PageChange } from '@/components/page-change/PageChange'
 import { getStars } from '@/lib/github'
+import { SITE_URL } from '@/lib/seo'
 import { Providers } from './providers'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://findui.dev'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'findui', template: '%s | findui' },
 }
 

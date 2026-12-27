@@ -209,6 +209,12 @@ export async function browse(asked: Filters) {
 
 export type Choices = Awaited<ReturnType<typeof browse>>['choices']
 
+/** For the sitemap: the id of everything that has its own page. */
+export async function getAllIds() {
+  const { groups, entries } = await load()
+  return { frameworks: groups.flatMap(({ frameworks }) => frameworks.map(({ id }) => id)), libraries: entries.map(({ id }) => id) }
+}
+
 /** Everything about one library, and a few like it for the same framework. Null when there is none with this id. */
 export async function getLibraryPage(id: string) {
   const { entries } = await load()
