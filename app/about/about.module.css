@@ -1,0 +1,141 @@
+.main {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding: 56px 0 96px;
+  color: var(--c-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* One column in the middle of the page, with lines short enough to read. */
+.main > * {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.main :is(h1, h2) {
+  color: var(--c-ink);
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.main h1 {
+  margin-top: 24px;
+  font-size: 52px;
+  line-height: 1.05;
+}
+
+.main h2 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.main p {
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.main section {
+  margin-top: 52px;
+}
+
+.intro,
+.maintainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The row of stickers is pulled left to line up with text. Here it stands in the middle. */
+.intro > :first-child {
+  margin-left: 0;
+}
+
+.main .intro p {
+  max-width: 460px;
+  margin-top: 16px;
+  color: var(--c-ink);
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.main .maintainer {
+  margin-top: 72px;
+}
+
+.maintainer img {
+  margin-bottom: 16px;
+  border-radius: 50%;
+}
+
+.main .maintainer p {
+  max-width: 440px;
+  text-wrap: balance;
+}
+
+.main p a {
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 150ms;
+}
+
+.main p a:hover {
+  color: var(--accent-text);
+}
+
+/* The same blue pill as the button that copies the prompt. */
+.sponsor {
+  display: flex;
+  width: fit-content;
+  height: 52px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 0 26px 0 22px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 700 18px/1 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: background-color 150ms;
+}
+
+.sponsor:hover {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sponsor {
+    transition:
+      background-color 150ms,
+      transform 150ms var(--ease-out);
+  }
+
+  .sponsor:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (max-width: 699px) {
+  .main {
+    padding-top: 28px;
+    font-size: 17px;
+  }
+
+  .main h1 {
+    font-size: 44px;
+  }
+
+  .main section {
+    margin-top: 44px;
+  }
+}

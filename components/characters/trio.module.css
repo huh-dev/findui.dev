@@ -1,0 +1,34 @@
+.trio {
+  --size: 104px;
+  display: flex;
+  align-items: center;
+  /* The drawings have air around them, so this lines the first one up with the text. */
+  margin-left: -8px;
+}
+
+.trio span {
+  width: var(--size);
+  height: var(--size);
+}
+
+.trio span:first-child {
+  rotate: -8deg;
+}
+
+/* The laptop stands in front. */
+.trio span:nth-child(2) {
+  z-index: 1;
+  width: calc(var(--size) * 1.25);
+  height: calc(var(--size) * 1.25);
+  margin-inline: -8px;
+}
+
+.trio span:last-child {
+  rotate: 8deg;
+}
+
+@media (max-width: 699px) {
+  .trio {
+    --size: 84px;
+  }
+}
