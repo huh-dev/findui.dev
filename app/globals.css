@@ -1,0 +1,272 @@
+/* findui. The tokens in html:root are the source of truth; the copied component libraries (uiarc in components/arc,
+   boardui in components/base, bencho, beui, evilcharts) are pointed at them, the same way shipd and buildworthyideas do it.
+   The greys are neutral and --accent is the logo's blue: change them here and every library follows. */
+
+@import 'tailwindcss';
+
+/* Dark mode follows next-themes' data-theme attribute, not Tailwind's media query. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* `html:root` outranks the `:root[data-theme]` rules in components/arc/foundation.css, whatever the load order. */
+html:root {
+  --font: 'Mona Sans Variable', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f4f4f5;
+  --line: #e4e4e7;
+  --line-2: #d1d1d6;
+  --ink: #111113;
+  --ink-2: #3a3a40;
+  --muted: #64646c;
+  --accent: #256deb;
+  --accent-ink: #ffffff;
+  /* The accent as text or a thin line on the page. */
+  --accent-text: var(--accent);
+  --down: #b3261e;
+
+  --r: 8px;
+  --edge: 20px;
+  --wrap: 720px;
+  --fast: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* uiarc */
+  --background: var(--bg);
+  --surface: var(--panel);
+  --surface-raised: var(--panel);
+  --surface-muted: var(--panel-2);
+  --foreground: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+  --border: var(--line);
+  --border-subtle: var(--line);
+  --border-strong: var(--line-2);
+  --accent-strong: var(--accent-text);
+  --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-foreground: var(--accent-ink);
+  --danger: var(--down);
+  --radius-control: var(--r);
+  --radius-panel: 10px;
+  --radius-surface: 12px;
+  --font-display: var(--font);
+  --font-body: var(--font);
+
+  /* bencho */
+  --bencho-font-ui: var(--font);
+  --bencho-signal: var(--accent);
+  --bencho-fill-slab: var(--panel-2);
+
+  /* boardui input */
+  --input-transition-ms: 150ms;
+
+  color-scheme: light;
+}
+
+/* Only the raw values change. The library tokens above are var() references, so they follow. */
+html:root[data-theme='dark'] {
+  --bg: #0b0b0c;
+  --panel: #131315;
+  --panel-2: #1b1b1e;
+  --line: #27272b;
+  --line-2: #3a3a40;
+  --ink: #ededee;
+  --ink-2: #c6c6ca;
+  --muted: #929299;
+  --down: #ff8a80;
+  /* Said again because foundation.css sets its own dark accent. */
+  --accent: #256deb;
+  --accent-ink: #ffffff;
+  --accent-text: #5c9bff;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* boardui: only the tokens its files use. */
+  --color-background-tertiary-default: var(--panel-2);
+  --color-background-tertiary-hover: var(--line);
+  --color-background-tertiary-error: color-mix(in srgb, var(--down) 6%, var(--panel));
+  --color-input-disabled-background: var(--panel-2);
+  --color-input-disabled-foreground: var(--muted);
+  --color-input-disabled-text: var(--muted);
+  --color-border-button-hover: var(--line-2);
+  --color-border-button-active: var(--ink);
+  --color-border-focus-ring: var(--accent);
+  --color-accent-500: var(--accent);
+  --color-foreground-icon-secondary: var(--ink-2);
+  --color-foreground-icon-tertiary: var(--muted);
+  --color-foreground-icon-quaternary: var(--muted);
+  --color-foreground-icon-error: var(--down);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-2);
+  --color-text-tertiary: var(--muted);
+  --color-text-error-primary: var(--down);
+  --color-text-error-placeholder: var(--down);
+  --text-body-regular: 0.875rem;
+  --text-body-regular--line-height: 1.5;
+  --text-body-medium: 0.875rem;
+  --text-body-medium--line-height: 1.5;
+  --text-body-medium--font-weight: 500;
+  --text-caption-1-medium: 0.75rem;
+  --text-caption-1-medium--line-height: 1.4;
+  --text-caption-1-medium--font-weight: 500;
+  --font-sans: var(--font);
+  --font-mono: var(--font-code);
+  --radius-2lg: 10px;
+
+  /* shadcn names, used by beui and evilcharts and by anything added with the shadcn CLI. */
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-secondary: var(--panel-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--panel-2);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--down);
+  --color-border: var(--line);
+  --color-input: var(--line-2);
+  --color-ring: var(--accent);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    accent-color: var(--accent);
+    scrollbar-color: var(--line-2) var(--bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2 * var(--edge), var(--wrap));
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--r);
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* Buttons: one outlined, one filled. */
+  .btn {
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color var(--fast),
+      border-color var(--fast),
+      transform var(--fast) var(--ease-out);
+  }
+
+  .btn:hover {
+    background: var(--panel-2);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-fill {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-fill:hover {
+    background: color-mix(in srgb, var(--accent) 86%, var(--bg));
+  }
+
+  .btn-icon {
+    width: 36px;
+    padding: 0;
+  }
+
+  @media (max-width: 640px) {
+    .btn {
+      height: 44px;
+    }
+
+    .btn-icon {
+      width: 44px;
+    }
+  }
+}
+
+/* Reduced motion: movement goes, short colour changes stay. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
