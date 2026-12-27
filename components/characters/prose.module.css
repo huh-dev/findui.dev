@@ -1,0 +1,53 @@
+/* The code blocks everywhere. */
+.code {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 5px 5px 5px 18px;
+  border-radius: 16px;
+  /* A page can set --code-bg and --code-ink to recolour every block in a part of it. */
+  background: var(--code-bg, var(--c-pill));
+  color: var(--code-ink, var(--c-ink));
+}
+
+.code pre {
+  flex: 1;
+  min-width: 0;
+  padding-block: 7px;
+  font: 400 13px/20px var(--font-code);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tall pre {
+  max-height: 248px;
+  overflow-y: auto;
+  scrollbar-color: currentColor transparent;
+  scrollbar-width: thin;
+}
+
+.code button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  transition: background-color 150ms;
+}
+
+.code button:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+@media (max-width: 699px) {
+  .code button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .code pre {
+    padding-block: 12px;
+  }
+}
