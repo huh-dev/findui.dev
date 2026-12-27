@@ -74,47 +74,42 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 56px 0 64px;
+  padding: 40px 0 84px;
   color: var(--c-soft);
   text-align: center;
 }
 
-.say h2 {
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.155em;
+  border-radius: 24px;
   color: var(--c-ink);
-  font: 700 clamp(30px, 3.4vw, 40px) / 1.1 'Quicksand Variable', sans-serif;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font: 700 128px/1.1 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.name svg {
+  width: 0.9em;
+  height: 0.9em;
 }
 
 .say p {
-  margin: 10px 0 22px;
-  font-size: 16px;
+  margin-top: 6px;
+  font-size: 18px;
   line-height: 1.5;
   text-wrap: balance;
 }
 
 .links {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 16px 48px;
-}
-
-.brand {
-  display: inline-flex;
-  width: fit-content;
-  min-height: 44px;
-  align-items: center;
-  gap: 7px;
-  margin-top: -12px;
-  border-radius: 10px;
-  font: 700 20px/1 'Quicksand Variable', sans-serif;
-  letter-spacing: -0.03em;
+  gap: 16px;
 }
 
 .links nav {
   display: grid;
   grid-template-columns: 400px 90px 110px;
+  justify-content: space-between;
   gap: 24px 44px;
 }
 
@@ -152,7 +147,6 @@
 
 .bottom {
   display: flex;
-  grid-column: 1 / -1;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -194,21 +188,21 @@
     --size: 74cqw;
   }
 
-  .links {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .links :is(li, .license) a {
     min-height: 44px;
   }
 }
 
 @media (max-width: 759px) {
-  /* The text takes most of the width here, so the mountains stand lower, on each side of the button. */
+  /* The text takes most of the width here, so the mountains stand lower, below the name. */
   .valley,
   .mist {
     --size: clamp(384px, 120cqw, 480px);
     --valley-top: 150px;
+  }
+
+  .name {
+    font-size: 72px;
   }
 
   .links nav {

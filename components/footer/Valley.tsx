@@ -1,17 +1,20 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
-import { CopyButton } from '@/components/characters/CopyButton'
+import { Logo } from '@/components/characters/Logo'
+import { useGaze } from '@/components/characters/use-gaze'
 import { createMist } from './mist'
 import s from './footer.module.css'
 
 const REDUCED = '(prefers-reduced-motion: reduce)'
 
-/** The prompt once more, between two mountains. The valley is full of mist that drifts off when the reader arrives. The
-    pointer clears it, and copying the prompt blows it away. Without JavaScript there are only the mountains. */
+/** The name between two mountains. The valley is full of mist that drifts off when the reader arrives, and the pointer
+    clears it. Without JavaScript there are only the mountains. */
 export function Valley() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const mist = useRef<ReturnType<typeof createMist>>(null)
+  const name = useRef<HTMLHeadingElement>(null)
+  useGaze(name)
 
   useEffect(() => {
     const element = canvas.current
@@ -19,7 +22,6 @@ export function Valley() {
     if (!element || !area) return
     const reduced = window.matchMedia(REDUCED)
     const valley = createMist(element)
-    mist.current = valley
     let arrived = false
 
     // Filled only once we know it is off the screen, so mountains that are already in view never disappear.
@@ -62,7 +64,6 @@ export function Valley() {
     reduced.addEventListener('change', onPreference)
     return () => {
       valley.show(false)
-      mist.current = null
       observer.disconnect()
       sizes.disconnect()
       theme.disconnect()
@@ -73,20 +74,18 @@ export function Valley() {
     }
   }, [])
 
-  const blow = (button: DOMRect) => {
-    if (!canvas.current || window.matchMedia(REDUCED).matches) return
-    const { left, top } = canvas.current.getBoundingClientRect()
-    mist.current?.gust({ x: button.left + button.width / 2 - left, y: button.top + button.height / 2 - top })
-  }
-
   return (
     <div>
       <div className={s.valley} aria-hidden="true" />
       <canvas ref={canvas} className={s.mist} aria-hidden="true" />
       <section className={`${s.wrap} ${s.say}`} aria-labelledby="closing-title">
-        <h2 id="closing-title">Let your agent pick the UI library</h2>
-        <p>It reads your project first, then names the library that fits.</p>
-        <CopyButton small onCopied={blow} />
+        <h2 ref={name} id="closing-title">
+          <Link className={s.name} href="/" aria-label="findui, home">
+            <Logo />
+            <span>findui</span>
+          </Link>
+        </h2>
+        <p>Finds the best UI library for your framework.</p>
       </section>
     </div>
   )

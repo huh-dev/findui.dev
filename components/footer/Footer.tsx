@@ -1,22 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Logo } from '@/components/characters/Logo'
 import { REPO_URL } from '@/lib/github'
 import { LIBRARIES } from '@/lib/libraries'
 import { SectionLink } from './SectionLink'
 import { Valley } from './Valley'
 import s from './footer.module.css'
 
-/** The end of every page except the front page: the prompt once more, in a valley between two mountains, and the links. */
+/** The end of every page except the front page: the name in a valley between two mountains, and the links. */
 export function Footer() {
   return (
     <footer className={s.footer}>
       <Valley />
       <div className={`${s.wrap} ${s.links}`}>
-        <Link className={s.brand} href="/" aria-label="findui, home">
-          <Logo />
-          <span>findui</span>
-        </Link>
         <nav aria-label="Footer">
           <div>
             <h3>UI libraries</h3>

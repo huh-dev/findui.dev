@@ -4,7 +4,6 @@ const CELL = { small: 5, large: 7 } as const
 /** Seconds. The mist opens, drifts on for a moment and then lies still. */
 const OPENS = 1.2
 const SETTLES = 0.9
-const GUST = 0.85
 /** How far around the pointer it clears, in pixels. */
 const REACH = 130
 
@@ -14,7 +13,6 @@ const smooth = (from: number, to: number, v: number) => {
   const t = clamp((v - from) / (to - from))
   return t * t * (3 - 2 * t)
 }
-const easeOut = (t: number) => 1 - (1 - t) ** 4
 
 /** Random values on a 256 by 256 grid that repeats, made once, because every frame reads them many times. */
 const SIDE = 256
@@ -51,7 +49,7 @@ export function createMist(canvas: HTMLCanvasElement) {
   let width = 0
   let height = 0
   let image: ImageData | undefined
-  /** How clear the pointer or a gust has made each cell, from 0 to 1. */
+  /** How clear the pointer has made each cell, from 0 to 1. */
   let cleared = new Float32Array(0)
   let page = [255, 255, 255]
   let bank = page
@@ -62,8 +60,6 @@ export function createMist(canvas: HTMLCanvasElement) {
   let drift = 0
   /** How fast it drifts, from 0 to 1. At 0 it lies still. */
   let energy = 0
-  let gustAge = Infinity
-  let gustFrom: Point = { x: 0, y: 0 }
   let pointer: Point | undefined
   let visible = false
 
@@ -74,8 +70,6 @@ export function createMist(canvas: HTMLCanvasElement) {
     const cell = width / columns
     // Falls fastest at the start, so the mountains show through right away.
     const cover = (1 - clamp(age / OPENS)) ** 2
-    const gust = gustAge < GUST ? gustAge / GUST : undefined
-    const front = gust === undefined ? 0 : easeOut(gust) * width * 0.62
     const returns = Math.exp(-dt * 0.7)
     let clearing = false
 
@@ -94,10 +88,6 @@ export function createMist(canvas: HTMLCanvasElement) {
         if (pointer) {
           const distance = Math.hypot(x - pointer.x, (y - pointer.y) * 1.25)
           if (distance < REACH) clear = Math.min(1, clear + (1 - smooth(20, REACH, distance)) * dt * 9)
-        }
-        if (gust !== undefined) {
-          const distance = Math.hypot(x - gustFrom.x, (y - gustFrom.y) * 1.6)
-          clear = Math.max(clear, smooth(front + 40, front - 60, distance) * (1 - gust * 0.2))
         }
         if (clear > 0.02) clearing = true
         else clear = 0
@@ -120,7 +110,7 @@ export function createMist(canvas: HTMLCanvasElement) {
       }
     }
     context.putImageData(image, 0, 0)
-    return age < OPENS || energy > 0 || gust !== undefined || clearing
+    return age < OPENS || energy > 0 || clearing
   }
 
   function tick(now: number) {
@@ -128,7 +118,6 @@ export function createMist(canvas: HTMLCanvasElement) {
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     age += dt
-    gustAge += dt
     if (age > OPENS) energy = Math.max(0, energy - dt / SETTLES)
     drift += dt * energy * 0.8
     if (draw(dt)) wake()
@@ -183,7 +172,6 @@ export function createMist(canvas: HTMLCanvasElement) {
       cancelAnimationFrame(frame)
       frame = 0
       age = Infinity
-      gustAge = Infinity
       energy = 0
       pointer = undefined
       cleared.fill(0)
@@ -192,12 +180,6 @@ export function createMist(canvas: HTMLCanvasElement) {
     point(to: Point | undefined) {
       pointer = to
       if (to) energy = Math.max(energy, 0.55)
-      start()
-    },
-    gust(from: Point) {
-      gustFrom = from
-      gustAge = 0
-      energy = 1
       start()
     },
     /** No frames while it is off the screen. */
