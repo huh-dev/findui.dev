@@ -6,11 +6,26 @@ import shell from '@/components/characters/shell.module.css'
 import { TopBar } from '@/components/characters/TopBar'
 import { Trio } from '@/components/characters/Trio'
 import { Footer } from '@/components/footer/Footer'
+import tag from '@/components/library/most-used.module.css'
 import { REPO_URL, SPONSOR_URL } from '@/lib/github'
 import s from './about.module.css'
 
 export const metadata: Metadata = { title: 'About', description: 'What findui is, who maintains it and how to sponsor it.' }
 
+const PROJECTS = [
+  {
+    name: 'Build Worthy Ideas',
+    url: 'https://buildworthyideas.com',
+    icon: '/about/build-worthy-ideas.svg',
+    text: 'A list of app, SaaS and software ideas you can take and build. Each one says who needs it and where to find customers.',
+  },
+  {
+    name: 'shipd',
+    url: 'https://shipd.today',
+    icon: '/about/shipd.svg',
+    text: 'A place for indie makers to post what they shipped today, with revenue verified by Stripe.',
+  },
+]
 
 export default function AboutPage() {
   return (
@@ -77,6 +92,28 @@ export default function AboutPage() {
             <Heart size={18} aria-hidden="true" />
             Sponsor findui
           </a>
+        </section>
+
+        <section>
+          <h2>Other projects by @huh__dev</h2>
+          <ul className={s.projects}>
+            {PROJECTS.map(({ name, url, icon, text }) => (
+              <li key={url}>
+                <Image src={icon} alt="" width={48} height={48} unoptimized />
+                <div>
+                  <div className={s.name}>
+                    <h3>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {name}
+                      </a>
+                    </h3>
+                    <span className={tag.badge}>Used findui</span>
+                  </div>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <Footer />
