@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://findui.dev'
 
-/** Rounded down, because the front page and the about page are built without the database. */
+/** Rounded down, because the front page is built without the database. */
 export const LIBRARY_COUNT = 'more than 1,100'
 
 type ShareImage = { url: string; width: number; height: number; alt: string }
