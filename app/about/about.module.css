@@ -41,6 +41,7 @@
 }
 
 .intro,
+.visits,
 .maintainer {
   display: flex;
   flex-direction: column;
@@ -63,8 +64,12 @@
   text-wrap: balance;
 }
 
-.main .maintainer {
+.main :is(.visits, .maintainer) {
   margin-top: 72px;
+}
+
+.main .visits p {
+  margin-top: 20px;
 }
 
 .maintainer img {
@@ -72,7 +77,7 @@
   border-radius: 50%;
 }
 
-.main .maintainer p {
+.main :is(.visits, .maintainer) p {
   max-width: 440px;
   text-wrap: balance;
 }

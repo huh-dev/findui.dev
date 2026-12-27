@@ -1,0 +1,49 @@
+.board {
+  --most: 84px;
+  --gap: 6px;
+  width: 100%;
+  margin-top: 20px;
+  container-type: inline-size;
+}
+
+/* The tiles get smaller when a long number does not fit. A comma is a quarter of a tile wide. */
+.row {
+  --tile: min(var(--most), (100cqw - (var(--digits) + var(--commas)) * var(--gap)) / (var(--digits) + var(--commas) * 0.25));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--gap);
+  font-size: calc(var(--tile) * 0.92);
+}
+
+.group {
+  gap: var(--gap);
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+}
+
+.tile {
+  width: var(--tile);
+  height: calc(var(--tile) * 1.34);
+  border-radius: calc(var(--tile) / 7);
+  background: #252324;
+  color: #f4f1ea;
+}
+
+:global([data-theme='dark']) .tile {
+  background: #272528;
+}
+
+.comma {
+  width: calc(var(--tile) * 0.25);
+  color: var(--c-ink);
+  font: 700 0.6em/1 'Quicksand Variable', sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .board {
+    --most: 60px;
+    --gap: 5px;
+  }
+}

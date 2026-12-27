@@ -2,13 +2,16 @@ import { Heart } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { connection } from 'next/server'
 import shell from '@/components/characters/shell.module.css'
 import { TopBar } from '@/components/characters/TopBar'
 import { Trio } from '@/components/characters/Trio'
 import { Footer } from '@/components/footer/Footer'
 import tag from '@/components/library/most-used.module.css'
+import { Board } from '@/components/visits/Board'
 import { REPO_URL, SPONSOR_URL } from '@/lib/github'
 import { LIBRARY_COUNT, pageMetadata } from '@/lib/seo'
+import { getVisits } from '@/lib/visits'
 import s from './about.module.css'
 
 export const metadata: Metadata = pageMetadata({
@@ -32,7 +35,10 @@ const PROJECTS = [
   },
 ]
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // Without this the build would keep one number until the next deploy.
+  await connection()
+  const visits = await getVisits()
   return (
     <div className={shell.page}>
       <TopBar current="about" />
@@ -82,6 +88,14 @@ export default function AboutPage() {
             findui costs nothing to use. The code is on <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a> under the MIT license, so you can use it, change it and share it. If you find a bug or know a UI library that should be here, <a href={`${REPO_URL}/issues`}>open an issue</a>.
           </p>
         </section>
+
+        {visits && (
+          <section className={s.visits}>
+            <h2>Visits so far</h2>
+            <Board count={visits.count} />
+            <p>That is how many times people have opened findui since {visits.since}.</p>
+          </section>
+        )}
 
         <section className={s.maintainer}>
           <Image src="/footer/maker-huh.jpg" alt="" width={72} height={72} />

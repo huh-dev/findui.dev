@@ -8,6 +8,7 @@ import '@/components/arc/foundation.css'
 import './globals.css'
 import { StarsProvider } from '@/components/characters/StarButton'
 import { PageChange } from '@/components/page-change/PageChange'
+import { CountVisit } from '@/components/visits/CountVisit'
 import { getStars } from '@/lib/github'
 import { SITE_URL } from '@/lib/seo'
 import { Providers } from './providers'
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <StarsProvider stars={stars}>{children}</StarsProvider>
         </Providers>
         <PageChange />
+        <CountVisit />
       </body>
     </html>
   )
