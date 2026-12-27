@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import { reducedMotionQuery } from '@/lib/reduced-motion'
 import s from './home.module.css'
 import { SNOW, snowHeight, snowScale } from './snow-shape'
 
@@ -48,11 +49,41 @@ function paint(canvas: HTMLCanvasElement, seed: number, scale: number) {
   context.putImageData(image, 0, 0)
 }
 
+/** Painting is slow, so what is painted once is kept for the next visit to the page. */
+const painted = new Map<string, HTMLCanvasElement>()
+
+/** Safari has no idle callback. */
+const whenIdle = (run: () => void) => {
+  if (!('requestIdleCallback' in window)) {
+    const timer = setTimeout(run, 700)
+    return () => clearTimeout(timer)
+  }
+  const id = requestIdleCallback(run, { timeout: 1500 })
+  return () => cancelIdleCallback(id)
+}
+
 export function Snow({ side }: { side: 'left' | 'right' }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = ref.current
-    if (canvas) paint(canvas, side === 'left' ? 11 : 263, snowScale(window.innerWidth))
+    if (!canvas) return
+    const scale = snowScale(window.innerWidth)
+    const key = `${side} ${scale}`
+    const show = (from: HTMLCanvasElement) => canvas.getContext('2d')?.drawImage(from, 0, 0)
+    const kept = painted.get(key)
+    if (kept) {
+      show(kept)
+      return
+    }
+    return whenIdle(() => {
+      const fresh = document.createElement('canvas')
+      fresh.width = canvas.width
+      fresh.height = canvas.height
+      paint(fresh, side === 'left' ? 11 : 263, scale)
+      painted.set(key, fresh)
+      show(fresh)
+      if (!reducedMotionQuery().matches) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' })
+    })
   }, [side])
   return <canvas ref={ref} width={SNOW.width * 2} height={SNOW.height * 2} className={s.snow} data-side={side} aria-hidden="true" />
 }
