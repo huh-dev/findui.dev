@@ -1,0 +1,396 @@
+/* The library: what the project runs on, what it is for, and every UI library as a picture. */
+.main {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding: 27px 0 96px;
+}
+
+.title,
+.tile h2 {
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.meta {
+  margin-top: 8px;
+  color: var(--c-soft);
+  font-size: 15px;
+}
+
+.meta a {
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+}
+
+.meta a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+/* What you are building and what it runs on, as one sentence with a menu in each blank */
+.say {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 26px 0 28px;
+}
+
+.sentence {
+  color: var(--c-soft);
+  font-family: 'Quicksand Variable', sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
+}
+
+.word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 2px solid var(--accent-text);
+  color: var(--c-ink);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: color 150ms;
+}
+
+/* The word is easier to hit than it is tall. */
+.word::after {
+  position: absolute;
+  inset: -8px 0;
+  content: '';
+}
+
+.word svg {
+  color: var(--accent-text);
+}
+
+.word:is(:hover, [data-state='open']) {
+  color: var(--accent-text);
+}
+
+.menu {
+  z-index: 5;
+  min-width: max(180px, var(--radix-dropdown-menu-trigger-width));
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--c-bg);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 12px 32px rgb(0 0 0 / 0.16);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  letter-spacing: 0;
+  overflow-y: auto;
+  animation: fade 140ms ease-out;
+}
+
+.menu[data-state='closed'] {
+  animation: fade 100ms ease-in reverse forwards;
+}
+
+:global([data-theme='dark']) .menu {
+  background: #1b1a1c;
+}
+
+.option {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--c-soft);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.option[data-highlighted] {
+  background: var(--c-pill);
+  color: var(--c-ink);
+  outline: none;
+}
+
+.option[data-state='checked'] {
+  color: var(--c-ink);
+}
+
+.option svg {
+  color: var(--accent-text);
+}
+
+.count {
+  flex: none;
+  color: var(--c-soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The libraries. Dense lets the tiles after an open panel fill up the row above it. */
+.grid {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.tile {
+  position: relative;
+  scroll-margin-top: 24px;
+}
+
+.tile h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* The whole tile opens, not only the name. */
+.tile button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  content: '';
+}
+
+.tile button:focus-visible {
+  outline: none;
+}
+
+.tile button:focus-visible::after {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 5px;
+}
+
+.tile p {
+  margin-top: 4px;
+  color: var(--c-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tile .small {
+  margin-top: 2px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.off :is(p, .small) {
+  color: var(--c-muted);
+}
+
+.off :is(.picture img, .mark) {
+  opacity: 0.5;
+}
+
+.tile strong,
+.panel strong {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.mark {
+  flex: none;
+  border-radius: 26%;
+}
+
+/* Plain black or white logos need an edge in one of the two themes. */
+.mark:is([data-mark='affect'], [data-mark='ant-design'], [data-mark='arc'], [data-mark='base'], [data-mark='beui'], [data-mark='evil'], [data-mark='kobra'], [data-mark='material-ui'], [data-mark='radix-primitives'], [data-mark='shadcn']) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 14%, transparent);
+}
+
+/* A black drawing with no background of its own. */
+.mark[data-mark='kobra'] {
+  background: #fff;
+}
+
+.picture {
+  display: block;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  background: var(--c-pill);
+  box-shadow: 0 0 0 1px var(--c-line);
+  overflow: hidden;
+  transition: box-shadow 150ms;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile:hover .picture,
+.parts a:hover .picture {
+  box-shadow: 0 0 0 1px var(--c-muted);
+}
+
+.tile[data-open='true'] .picture {
+  box-shadow: 0 0 0 2px var(--c-ink);
+}
+
+.picture .dark,
+:global([data-theme='dark']) .picture .light {
+  display: none;
+}
+
+:global([data-theme='dark']) .picture .dark {
+  display: block;
+}
+
+.panel {
+  --code-bg: var(--c-bg);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 40px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--c-pill) 42%, var(--c-bg));
+}
+
+.panel > dl {
+  margin-top: 0;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.parts a {
+  border-radius: 12px;
+  color: var(--c-soft);
+  font-size: 13px;
+  transition: color 150ms;
+}
+
+.parts a:hover {
+  color: var(--c-ink);
+}
+
+.parts a:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+.parts .picture {
+  margin-bottom: 6px;
+  border-radius: 12px;
+}
+
+.panel dd a {
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+
+.panel dd a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 859px) {
+  .say {
+    display: block;
+  }
+
+  .count {
+    margin-top: 8px;
+  }
+
+  .option {
+    height: 44px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .sentence {
+    font-size: 21px;
+    line-height: 1.8;
+  }
+
+  /* As wide as the page, under the word that opened it. */
+  .menu {
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picture img {
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .tile:hover .picture img,
+  .parts a:hover .picture img {
+    transform: scale(1.025);
+  }
+
+  .menu[data-state='open'] {
+    animation: drop 180ms var(--ease-out);
+  }
+
+  .panel {
+    animation: open 260ms var(--ease-out);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
