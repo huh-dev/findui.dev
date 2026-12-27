@@ -117,7 +117,7 @@ The site is now at [localhost:3000](http://localhost:3000). The `SPACES_*` setti
 
 **Changing the code?** Run `pnpm lint` and `pnpm typecheck` before you open a pull request.
 
-If findui helps you, you can [sponsor the project](https://github.com/sponsors/huh-dev).
+If findui helps you, you can [sponsor the project](https://buymeacoffee.com/huh_dev).
 
 ## License
 

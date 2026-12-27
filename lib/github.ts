@@ -1,7 +1,7 @@
 const OWNER = 'huh-dev'
 export const REPO = `${OWNER}/findui.dev`
 export const REPO_URL = `https://github.com/${REPO}`
-export const SPONSOR_URL = `https://github.com/sponsors/${OWNER}`
+export const SPONSOR_URL = 'https://buymeacoffee.com/huh_dev'
 
 /** The star count, refreshed at most once an hour. Null when GitHub does not answer. */
 export async function getStars(): Promise<number | null> {
