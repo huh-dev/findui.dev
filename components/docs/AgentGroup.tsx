@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { CodeBlock } from '@/components/characters/CodeBlock'
-import { LIBRARIES, libraryPrompt } from '@/lib/libraries'
-import { SKILL_COMMAND } from '@/lib/skill'
+import { ONCE_PROMPT, SKILL_COMMAND } from '@/lib/skill'
 import s from './docs.module.css'
 import { Facts, Group, Pair, Section } from './Section'
 
@@ -16,15 +15,15 @@ It has to be free.`
 export function AgentGroup() {
   return (
     <Group id="agent" kind="design" name="Ada">
-      <Section id="start" example={<CodeBlock tall code={libraryPrompt().trim()} label="the prompt" />}>
+      <Section id="start" example={<CodeBlock tall code={ONCE_PROMPT} label="the prompt" />}>
         <p>Open your project in your coding agent and paste this prompt. Add a line about what you are building, so the agent has more to go on.</p>
-        <p>The prompt has {LIBRARIES.length} libraries in it, mostly for React. For other frameworks it sends the agent to the catalog.</p>
+        <p>It sends the agent to the catalog on findui.dev, so there is nothing to install. The agent needs to be able to use the network.</p>
       </Section>
       <Section id="skill" example={<CodeBlock code={SKILL_COMMAND} label="the install command" />}>
         <p>With the skill you do not need to paste anything. Your agent uses it when you ask for a UI library, or start an interface without one.</p>
-        <p>The skill always chooses from the whole catalog, and it matches the design you want as well as your framework.</p>
+        <p>It chooses the same way as the prompt, with more help for reading designs from screenshots, websites, Figma files and documents.</p>
         <p>
-          Run the command in your project. Add <code className={s.whole}>-g</code> to have it in all your projects, and run <code>npx skills update findui</code> to get the newest version.
+          Run the command in your project. Add <code className={s.whole}>-g</code> to have it in all your projects, and run <code>npx skills update findui</code> to get the newest version. Your agent tells you when there is one.
         </p>
       </Section>
       <Section id="describe" example={<CodeBlock code={REQUEST} label="the example request" />}>
@@ -52,23 +51,25 @@ export function AgentGroup() {
         }
       >
         <p>The agent reads your project first: the framework and its version, the styling, and any UI library in place. It removes every library that cannot work there or is not meant for your task.</p>
-        <p>The skill then ranks the rest in this order. The prompt is simpler: it compares what each library needs, what it is good at and when to skip it.</p>
+        <p>Then it ranks the rest in this order.</p>
       </Section>
       <Pair>
         <Section id="in-place">
-          <p>The agent tells you before it adds another one. Two complete libraries give you two kinds of buttons and more to maintain.</p>
-          <p>The skill keeps the one you have and looks for an addition that fills the gap, such as charts. If you want to replace it, say so.</p>
+          <p>The agent does not add a second one. Two complete libraries give you two kinds of buttons and more to maintain.</p>
+          <p>It keeps the one you have and looks for an addition that fills the gap, such as charts. If you want to replace it, say so.</p>
         </Section>
         <Section id="approve">
-          <p>The agent names its pick, the reason and the price, and waits for your yes. The skill can also show up to two real alternatives, and the downside of each.</p>
-          <p>If you tell the skill to choose and go on, it installs a free library without asking. It still asks when the pick costs money.</p>
+          <p>The agent shows its pick and up to two real alternatives, with the reason, the price and the downside. Each one links to its page here, so you can look at pictures first.</p>
+          <p>Nothing is installed before your yes. Not quite right? Say what you would change, such as “softer” or “with charts”, and it searches again.</p>
+          <p>In a hurry? Say “just find one for me”, and the agent chooses and installs it right away. It still asks if the library costs money or replaces one you already use.</p>
         </Section>
       </Pair>
       <Section id="after">
         <p>The agent follows the setup steps on the library’s own website, then checks in your project that the library works.</p>
         <p>
-          The skill also puts your colors, corners and type into the library’s theme. It can add a line to your <code>AGENTS.md</code> or <code>CLAUDE.md</code>, so the next agent uses the same library.
+          It also puts your colors, corners and type into the library’s theme. The skill can add a line to your <code>AGENTS.md</code> or <code>CLAUDE.md</code>, so the next agent uses the same library.
         </p>
+        <p>Last, it adds a page to your project at <code>/components</code>, where you see every component you now have, in your own colors and type. The page is for you and your team, so it stays out of production. In an app it is a screen that only opens in development.</p>
       </Section>
       <Section id="trouble">
         <Facts
@@ -83,7 +84,7 @@ export function AgentGroup() {
               '404',
             ],
             ['The agent does not use the skill', 'Ask for it by name: “Use the findui skill”. If that does not help, start a new session so the agent loads it.', 'unused'],
-            ['Nothing fits', 'The skill says so. It may suggest a library from outside findui, but waits for your yes before it installs it.', 'nothing'],
+            ['Nothing fits', 'The agent says so. It may suggest a library from outside findui, but waits for your yes before it installs it.', 'nothing'],
             [
               'You do not like the pick',
               <>
