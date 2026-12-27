@@ -1,0 +1,243 @@
+/* The page of one library. */
+.main {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding: 27px 0 96px;
+  font-size: 15px;
+}
+
+.main :is(h1, h2, h3) {
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 14px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.crumbs li + li::before {
+  margin-right: 8px;
+  content: '/' / '';
+}
+
+.crumbs a,
+.about dd a,
+.head a {
+  border-radius: 4px;
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+
+:is(.crumbs a, .about dd a, .head a):hover {
+  text-decoration-color: currentColor;
+}
+
+/* The pictures on the left with the text beside them. Without pictures the name and the facts are the two sides. */
+.library {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: 20px 40px;
+}
+
+.library:has(.pictures) {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.pictures {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Alone in its row it takes all of it. */
+.pictures > :is(:first-child, :nth-child(even):last-child) {
+  grid-column: 1 / -1;
+}
+
+.intro h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.intro p {
+  margin-top: 8px;
+  color: var(--c-soft);
+}
+
+.website {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transition: background-color 150ms;
+}
+
+.website:hover {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+
+.about {
+  --code-bg: color-mix(in srgb, var(--c-pill) 42%, var(--c-bg));
+}
+
+.about > dl {
+  margin-top: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.about dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 8px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 52px 0 18px;
+}
+
+.head h2 {
+  font-size: 22px;
+}
+
+.similar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+}
+
+.card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin-top: 11px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* The whole card opens the library, not only the name. */
+.card h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  content: '';
+}
+
+.card h3 a {
+  transition: color 120ms;
+}
+
+.card:hover h3 a {
+  color: var(--accent-text);
+}
+
+.card h3 a:focus-visible {
+  outline: none;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 5px;
+}
+
+.card:hover .cover {
+  box-shadow: 0 0 0 1px var(--c-muted);
+}
+
+.card p {
+  margin-top: 4px;
+  color: var(--c-soft);
+  font-size: 14px;
+}
+
+.card .price {
+  color: var(--c-muted);
+}
+
+.missing {
+  padding-block: 96px 160px;
+  text-align: center;
+}
+
+.missing h1 {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+
+.missing p {
+  margin-top: 8px;
+  color: var(--c-soft);
+}
+
+@media (max-width: 859px) {
+  .library,
+  .library:has(.pictures) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .pictures {
+    grid-row: auto;
+  }
+
+  .similar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  /* Easier to hit with a finger, in the same place. */
+  .crumbs a,
+  .about dd a,
+  .head a {
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 559px) {
+  .intro h1 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .cover img {
+    transform: scale(1.025);
+  }
+}
