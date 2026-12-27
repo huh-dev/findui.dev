@@ -60,6 +60,6 @@ export async function savePicture(id: string, part: string, theme: string, file:
     putMedia(`${path}-${PICTURE.width}.webp`, files.large, 'image/webp'),
     putMedia(`${path}-${PICTURE.small}.webp`, files.small, 'image/webp'),
   ])
-  await getPool().query('INSERT INTO library_pictures (library_id, part, theme, path) VALUES (?, ?, ?, ?) AS new ON DUPLICATE KEY UPDATE path = new.path', [id, Number(part), theme, path])
+  await getPool().query('INSERT INTO library_pictures (library_id, part, theme, path) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE path = VALUES(path)', [id, Number(part), theme, path])
   return { ok: true, picture: `${mediaUrl(path)}-${PICTURE.width}.webp` } as const
 }

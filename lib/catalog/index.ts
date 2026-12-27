@@ -113,8 +113,8 @@ const inTurn = (job: (db: PoolConnection) => Promise<Result>) =>
 async function writeFrameworks(db: PoolConnection, frameworks: readonly Framework[]) {
   if (frameworks.length === 0) return
   await db.query(
-    `INSERT INTO frameworks (id, name, platforms, site) VALUES ? AS new
-      ON DUPLICATE KEY UPDATE name = new.name, platforms = new.platforms, site = new.site`,
+    `INSERT INTO frameworks (id, name, platforms, site) VALUES ?
+      ON DUPLICATE KEY UPDATE name = VALUES(name), platforms = VALUES(platforms), site = VALUES(site)`,
     [frameworks.map(({ id, name, platforms, site }) => [id, name, JSON.stringify(platforms), site])],
   )
   // Afterwards, because a framework can be based on one that comes later in the same call.
@@ -125,10 +125,10 @@ async function writeLibraries(db: PoolConnection, libraries: readonly CatalogLib
   if (libraries.length === 0) return
   await db.query(
     `INSERT INTO libraries (id, name, fit, needs, price, install, skip_for, works_when, site, package,
-        role, style, looks, finish, restyle, motion, covers) VALUES ? AS new
-      ON DUPLICATE KEY UPDATE name = new.name, fit = new.fit, needs = new.needs, price = new.price, install = new.install,
-        skip_for = new.skip_for, works_when = new.works_when, site = new.site, package = new.package,
-        role = new.role, style = new.style, looks = new.looks, finish = new.finish, restyle = new.restyle, motion = new.motion, covers = new.covers`,
+        role, style, looks, finish, restyle, motion, covers) VALUES ?
+      ON DUPLICATE KEY UPDATE name = VALUES(name), fit = VALUES(fit), needs = VALUES(needs), price = VALUES(price), install = VALUES(install),
+        skip_for = VALUES(skip_for), works_when = VALUES(works_when), site = VALUES(site), package = VALUES(package),
+        role = VALUES(role), style = VALUES(style), looks = VALUES(looks), finish = VALUES(finish), restyle = VALUES(restyle), motion = VALUES(motion), covers = VALUES(covers)`,
     [
       libraries.map((one) => [
         ...[one.id, one.name, one.fit, JSON.stringify(one.needs), one.price, one.install, one.skip, one.check, one.site, one.package],

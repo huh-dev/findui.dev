@@ -83,7 +83,7 @@ curl "https://findui.dev/api/catalog?framework=nextjs&role=foundation&covers=tab
 
 ## Run it locally
 
-You need Node.js 24, [pnpm](https://pnpm.io) and MySQL 8 or newer.
+You need Node.js 24, [pnpm](https://pnpm.io) and MySQL 8 or MariaDB 11, or newer.
 
 ```bash
 git clone https://github.com/huh-dev/findui.dev.git
