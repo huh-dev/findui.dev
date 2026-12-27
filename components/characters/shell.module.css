@@ -157,8 +157,56 @@
   fill: var(--accent-text);
 }
 
+/* The number sits in a small copy of the blue button, with the same gloss. */
+.github[data-counted] {
+  padding-right: 4px;
+}
+
 .count {
+  position: relative;
+  display: flex;
+  height: 26px;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+  padding: 0 10px 0 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: linear-gradient(176deg, var(--accent) 45%, color-mix(in srgb, var(--accent) 72%, #00187a));
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
+  font-weight: 640;
+}
+
+.count .star {
+  color: inherit;
+}
+
+.github:is(:hover, :focus-visible) .count .star {
+  color: inherit;
+  fill: currentColor;
+}
+
+/* The bright line along the top edge, and the light that passes over on hover. */
+.count::before,
+.count::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+
+.count::before {
+  inset: 2px;
+  border: 1.5px solid #fff;
+  border-radius: inherit;
+  mask: radial-gradient(38px 13px at 24% 0, #000 25%, transparent);
+  opacity: 0.85;
+}
+
+.count::after {
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -179,6 +227,16 @@
 
   .github:hover .star {
     transform: rotate(72deg) scale(1.15);
+  }
+
+  .github:is(:hover, :focus-visible) .count::after {
+    animation: shine 650ms ease-in-out;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(100%);
   }
 }
 
@@ -232,6 +290,31 @@
     display: none;
   }
 
+  /* With a number there is only room for the blue part, and the links move a little closer. */
+  .github[data-counted] {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .github[data-counted] > svg {
+    display: none;
+  }
+
+  .count {
+    height: 30px;
+    margin: 0 4px;
+  }
+
+  .bar:has([data-counted]) .links a {
+    padding-inline: 6px;
+  }
+
+  .bar:has([data-counted]) .links a[aria-current]::after {
+    right: 6px;
+    left: 6px;
+  }
+
   /* 44px to touch, without a taller bar */
   .github::after,
   .theme::after {
@@ -241,8 +324,19 @@
   }
 }
 
-@media (max-width: 379px) {
+@media (max-width: 389px) {
   .logo span {
     display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .bar:has([data-counted]) .links a {
+    padding-inline: 4px;
+  }
+
+  .bar:has([data-counted]) .links a[aria-current]::after {
+    right: 4px;
+    left: 4px;
   }
 }
