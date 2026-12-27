@@ -1,4 +1,4 @@
-import { useRef, type RefObject } from 'react'
+import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { CopyCheck } from '@/components/ui/copy-check'
 import { ONCE_PROMPT, SKILL_COMMAND, SKILL_PROMPT } from '@/lib/skill'
 import { cn } from '@/lib/utils'
@@ -61,18 +61,39 @@ function CommandLink() {
 type Props = {
   /** Points at the blue half. */
   first: RefObject<HTMLButtonElement | null>
+  /** The button they come from and go back to. */
+  pill: RefObject<HTMLButtonElement | null>
+  /** They move back together. */
+  closing: boolean
   onCopied: (from: DOMRect) => void
   onClose: () => void
 }
 
 /** What the front page's button splits into. */
-export function Halves({ first, onCopied, onClose }: Props) {
+export function Halves({ first, pill, closing, onCopied, onClose }: Props) {
+  const two = useRef<HTMLDivElement>(null)
+
+  // Tells each half where the button is and how much smaller, and the button how big the blue half is,
+  // so all three move as one.
+  useLayoutEffect(() => {
+    const row = two.current
+    const button = pill.current
+    if (!row || !button) return
+    for (const half of row.querySelectorAll<HTMLElement>(':scope > button')) {
+      const x = row.offsetWidth / 2 - half.offsetLeft - half.offsetWidth / 2
+      const wide = button.offsetWidth / half.offsetWidth
+      const high = button.offsetHeight / half.offsetHeight
+      half.style.setProperty('--button', `translate(${x}px, ${-half.offsetTop}px) scale(${wide}, ${high})`)
+      if (half === first.current) button.style.setProperty('--half', `translate(${-x}px, ${half.offsetTop}px) scale(${1 / wide}, ${1 / high})`)
+    }
+  }, [first, pill, closing])
+
   return (
-    <div className={s.root} role="group" aria-label="Add findui to your agent">
+    <div className={s.root} data-closing={closing || undefined} role="group" aria-label="Add findui to your agent">
       <div className={s.pocket}>
         <Pocket />
       </div>
-      <div className={s.two}>
+      <div ref={two} className={s.two}>
         <Half
           ref={first}
           className={s.skill}
