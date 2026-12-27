@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Puts a build from GitHub Actions live. Installed on the server as /home/findui/bin/findui-deploy, and the only thing
+# the Actions deploy key may run (forced command in ~/.ssh/authorized_keys). After changing it here, copy it there.
+# Usage: ssh findui@server <commit sha> < build.tgz    (build.tgz holds the contents of .next)
+set -euo pipefail
+
+say() { echo "[deploy] $*"; }
+
+# The library page reads the database, so this also notices when that does not answer.
+healthy() {
+  for _ in $(seq 1 30); do
+    curl -fsS -m 10 -o /dev/null http://127.0.0.1:3002/library 2>/dev/null && return 0
+    sleep 1
+  done
+  return 1
+}
+
+main() {
+  local sha=${SSH_ORIGINAL_COMMAND:-${1:-}}
+  [[ $sha =~ ^[0-9a-f]{40}$ ]] || { say "expected a full commit sha"; exit 2; }
+
+  export NVM_DIR="$HOME/.nvm" CI=true
+  # shellcheck disable=SC1091
+  . "$NVM_DIR/nvm.sh"
+
+  exec 9>"$HOME/.findui-deploy.lock"
+  flock -w 600 9 || { say "another deploy is still running"; exit 1; }
+
+  cd "$HOME/htdocs/findui.dev/repo"
+  local previous
+  previous=$(git rev-parse HEAD)
+
+  say "receiving build"
+  rm -rf .next-incoming
+  mkdir .next-incoming
+  tar -xzf - -C .next-incoming
+  [[ -s .next-incoming/BUILD_ID ]] || { say "the build is incomplete"; exit 1; }
+
+  git fetch -q origin main
+  git merge-base --is-ancestor "$sha" origin/main || { say "$sha is not on main"; exit 1; }
+  git diff --quiet HEAD || { say "the server has local changes, not overwriting them"; git status -s; exit 1; }
+
+  # Until the swap below, any failure puts the code and packages back; the running site keeps its own build.
+  restore_code() { git reset -q --hard "$previous" && pnpm install --frozen-lockfile; }
+  trap 'say "failed before going live, putting the code back"; restore_code' ERR
+
+  say "updating code $previous -> $sha"
+  git reset -q --hard "$sha"
+  pnpm install --frozen-lockfile
+  say "running migrations"
+  pnpm db:migrate
+  trap - ERR
+
+  say "going live"
+  rm -rf .next-previous
+  mv .next .next-previous
+  mv .next-incoming .next
+  if pm2 restart findui >/dev/null && healthy; then
+    say "live: $sha"
+    return
+  fi
+
+  say "the new build does not answer, going back to $previous (migrations stay applied)"
+  say "the reason is in: pm2 logs findui (not shown here, because the logs of this repo are public)"
+  rm -rf .next-failed
+  mv .next .next-failed
+  mv .next-previous .next
+  restore_code || true
+  pm2 restart findui >/dev/null || true
+  healthy && say "the previous version is back" || say "THE SITE IS DOWN: the previous version does not answer either"
+  exit 1
+}
+
+main "$@"

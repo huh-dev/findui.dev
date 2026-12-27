@@ -1,0 +1,56 @@
+# Every push to main is built here and put live on the server. The server side is deploy/findui-deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a running one is never cut off halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same Node and pnpm as the server.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - run: npm install -g pnpm@10.34.10
+
+      - run: pnpm install --frozen-lockfile
+
+      # Type checks as well. It needs no settings: everything from the database or the bucket is read when a page is opened.
+      - run: pnpm build
+
+      - name: Pack the build
+        run: tar -czf "$RUNNER_TEMP/build.tgz" --exclude=./cache -C .next .
+
+      - name: Put it live
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/key"
+          echo '109.230.219.158 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG/bu9OtK4egozg5xqDnsB7P/Pk6TurT3FZyaJSsyPYL' > "$RUNNER_TEMP/known_hosts"
+          ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ServerAliveInterval=30 \
+            findui@109.230.219.158 "$GITHUB_SHA" < "$RUNNER_TEMP/build.tgz"
+
+      - name: Check the public site
+        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null https://findui.dev/
