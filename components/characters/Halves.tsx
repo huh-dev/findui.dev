@@ -1,7 +1,6 @@
 import { useRef, type RefObject } from 'react'
 import { CopyCheck } from '@/components/ui/copy-check'
-import { LIBRARIES, libraryPrompt } from '@/lib/libraries'
-import { SKILL_COMMAND, SKILL_PROMPT } from '@/lib/skill'
+import { ONCE_PROMPT, SKILL_COMMAND, SKILL_PROMPT } from '@/lib/skill'
 import { cn } from '@/lib/utils'
 import s from './halves.module.css'
 import { Pocket } from './Pocket'
@@ -86,9 +85,9 @@ export function Halves({ first, onCopied, onClose }: Props) {
         <Half
           className={s.prompt}
           title="Use the prompt once"
-          about={`Nothing to install. It has ${LIBRARIES.length} libraries in it.`}
+          about="Nothing to install. Your agent looks through the catalog on findui.dev."
           action="Copy prompt"
-          text={libraryPrompt}
+          text={() => ONCE_PROMPT}
           onCopied={onCopied}
         />
       </div>
