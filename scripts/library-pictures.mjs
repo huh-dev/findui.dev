@@ -47,9 +47,26 @@ const around = (selector, room) => async (page) => {
   return [x - room, y - room, x + width + room, y + height + room]
 }
 
+/** Fills the picture with the card in the middle of the box, so its edge and round corners do not show as a frame inside the frame.
+    A card that is taller than the picture is shown from the top, or whole with its own colour at the sides. */
+const inside = (box, whole = false) => async (page) => {
+  const card = await page.evaluate(([left, top, right, bottom]) => {
+    const found = document
+      .elementsFromPoint((left + right) / 2, (top + bottom) / 2)
+      .map((element) => ({ style: getComputedStyle(element), at: element.getBoundingClientRect() }))
+      .filter(({ style, at }) => parseFloat(style.borderTopLeftRadius) > 3 && at.left >= left && at.right <= right && at.width > (right - left) / 3 && at.height > (bottom - top) / 3)
+      .at(-1)
+    // How far in a round corner no longer cuts the picture.
+    return found && { x: found.at.x, y: found.at.y, width: found.at.width, height: found.at.height, edge: parseFloat(found.style.borderTopLeftRadius) * 0.3 + parseFloat(found.style.borderTopWidth) + 1 }
+  }, box)
+  if (!card) throw new Error('There is no card in this box')
+  const [x, y, width] = [card.x + card.edge, card.y + card.edge, card.width - 2 * card.edge]
+  return [x, y, x + width, y + Math.min(card.height - 2 * card.edge, whole ? Infinity : (width * HEIGHT) / WIDTH)]
+}
+
 const PARTS = {
   'material-ui': [
-    ['https://mui.com/material-ui/react-card/', [482, 812, 857, 1062]],
+    ['https://mui.com/material-ui/react-card/', inside([482, 812, 857, 1062])],
     ['https://mui.com/x/react-date-pickers/date-calendar/', [450, 440, 900, 740]],
     ['https://mui.com/material-ui/react-stepper/', around('[id^="demo-"]', -8)],
   ],
@@ -75,7 +92,7 @@ const PARTS = {
   ],
   magic: [
     ['https://magicui.design/docs/components/marquee', [300, 419, 900, 819]],
-    ['https://magicui.design/docs/components/terminal', [330, 440, 870, 820]],
+    ['https://magicui.design/docs/components/terminal', inside([330, 440, 870, 820])],
     ['https://magicui.design/docs/components/bento-grid', [293, 465, 893, 865]],
   ],
   evil: [
@@ -84,7 +101,7 @@ const PARTS = {
     ['https://evilcharts.com/docs/recharts/radar-chart/static', [304, 304, 933, 650]],
   ],
   affect: [
-    ['https://www.affectui.com/components/comment-thread', [507, 368, 1019, 811]],
+    ['https://www.affectui.com/components/comment-thread', inside([507, 368, 1019, 811])],
     ['https://www.affectui.com/components/notification-stack', [510, 420, 1020, 760]],
     ['https://www.affectui.com/components/tool-call-card', [510, 420, 1020, 760]],
   ],
@@ -116,18 +133,18 @@ const PARTS = {
     ['https://mantine.dev/core/button/', [290, 572, 955, 865]],
   ],
   shadcn: [
-    ['https://ui.shadcn.com/docs/components/chart', [315, 357, 965, 795], (page) => page.waitForTimeout(3000)],
-    ['https://ui.shadcn.com/docs/components/calendar', [512, 331, 768, 640]],
-    ['https://ui.shadcn.com/docs/components/card', [421, 307, 853, 707]],
+    ['https://ui.shadcn.com/docs/components/chart', inside([315, 357, 965, 795]), (page) => page.waitForTimeout(3000)],
+    ['https://ui.shadcn.com/docs/components/calendar', inside([512, 331, 768, 640], true)],
+    ['https://ui.shadcn.com/docs/components/card', inside([421, 307, 853, 707])],
   ],
   board: [
-    ['https://www.boardui.com/components/revenue-chart-card', [341, 427, 960, 795]],
+    ['https://www.boardui.com/components/revenue-chart-card', inside([341, 427, 960, 795])],
     ['https://www.boardui.com/components/data-table', [345, 375, 955, 780]],
-    ['https://www.boardui.com/components/date-calendar', [470, 310, 825, 690]],
+    ['https://www.boardui.com/components/date-calendar', inside([470, 310, 825, 690], true)],
   ],
   arc: [
-    ['https://uiarc.dev/components/bar-chart', [370, 500, 905, 905]],
-    ['https://uiarc.dev/components/calendar', [420, 450, 850, 875]],
+    ['https://uiarc.dev/components/bar-chart', inside([370, 500, 905, 905], true)],
+    ['https://uiarc.dev/components/calendar', inside([420, 450, 850, 875], true)],
     ['https://uiarc.dev/components/button', [427, 587, 853, 800]],
   ],
   beui: [
@@ -145,7 +162,7 @@ const PARTS = {
       },
     ],
     ['https://kobra.systems/components/carousel', [305, 350, 795, 695]],
-    ['https://kobra.systems/components/video', [315, 371, 780, 632]],
+    ['https://kobra.systems/components/video', [325, 381, 685, 621]],
   ],
   aria: [
     ['https://react-aria.adobe.com/ColorArea', [425, 355, 695, 610]],
@@ -207,7 +224,7 @@ await mkdir(OUT, { recursive: true })
 const browser = await chromium.launch()
 await Promise.all(
   ['light', 'dark'].map(async (theme) => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 1200 }, deviceScaleFactor: 2, colorScheme: theme })
+    const context = await browser.newContext({ viewport: { width: 1280, height: 1200 }, deviceScaleFactor: 3, colorScheme: theme })
     await context.addInitScript((value) => {
       for (const key of ['theme', 'mantine-color-scheme-value', 'boardui:theme', 'mui-mode']) localStorage.setItem(key, value)
     }, theme)
