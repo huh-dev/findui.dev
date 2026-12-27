@@ -55,6 +55,30 @@ If you cannot open something, say which one and what you did without it.
 
 **Reading a style guide.** A detailed one already decides the look, so the library should not have a strong one of its own. Prefer `unstyled` or `neutral`, or `restyle: easy`. Without a style guide, a `finished` library gives a better result for less work.
 
+**Reading loose words.** People say "goofy", "cozy" or "fancy", and the catalog does not know those words. Translate them, and say in the brief how you understood them:
+
+| They say | Search with | Then look for |
+| --- | --- | --- |
+| goofy, silly, fun, like a cartoon | `playful`, `colorful` | wobbly or very round shapes, thick outlines, bounce, drawings |
+| cute, cozy, friendly | `soft`, `playful` | round corners, warm or pastel colors |
+| like a game, retro, comic | `playful`, `bold` | pixels, thick borders, hard shadows |
+| fancy, elegant, luxury | `editorial`, `minimal` | large type, a lot of space, few colors |
+| serious, trustworthy | `corporate`, `minimal` | plain shapes, quiet colors |
+
+`looks` only narrows the list. The exact feeling is in `style` and in the pictures, so read every `style` and open the pictures: a retro desktop and a cartoon island are both `playful`. "Goofier" or "calmer" compares with what they have now, so look at that first. If there are few matches, a library with `restyle: easy` and a strong theme can get there too.
+
+**Reading who it is for.** The audience adds rules that nobody writes down, and a funny look must not break them:
+
+- Children: large text, large things to tap with space between, few words and a picture or icon next to them, and clear feedback when something is done. Playful does not mean hard to read
+- Older people, or anyone with poor sight: large text, strong contrast, nothing that depends on hovering
+- People who use it all day: compact, calm, works with the keyboard
+
+**When they want a font.** The catalog has no fonts, so choose one yourself and say that it is not from findui. Suggest one font for each option, and link to its page so they can see it:
+
+- Put the character in the headings and buttons. Use a plainer font that goes with it for longer text, or the same one if it stays easy to read when small
+- Open its page and look at it. Check that it is free for this use and has the letters and weights of every language in the project, such as æ, ø and å
+- For children, letters must be easy to tell apart, such as I, l and 1, and look like the ones they learn to write
+
 Then put the brief in the words of the catalog:
 
 - `covers`: what the task needs, from `basics`, `forms`, `dates`, `overlays`, `navigation`, `tables`, `charts`, `chat`, `marketing`, `media`, `files`, `effects`
