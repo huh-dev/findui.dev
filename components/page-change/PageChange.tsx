@@ -43,7 +43,7 @@ export function PageChange() {
       // A link to the page you are on, or one opened in a new tab, changes nothing here.
       if (!link || link.pathname === window.location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       root.dataset.pageChange = 'link'
-      root.toggleAttribute('data-page-scrolled', window.scrollY > 0)
+      root.toggleAttribute('data-page-scrolled', window.scrollY > 0 && !('barShown' in root.dataset))
     }
     const onHistory = () => {
       root.dataset.pageChange = 'history'

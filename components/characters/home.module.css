@@ -4,6 +4,12 @@
   overflow: hidden;
 }
 
+/* This page fits the screen, so the bar never lies over anything. */
+.home [data-top-bar]::before,
+.home [data-top-bar]::after {
+  display: none;
+}
+
 /* Far behind the pile. The drawing itself is in shell.module.css. */
 .mountain {
   --size: max(100vw, 1100px);

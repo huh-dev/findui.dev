@@ -9,6 +9,7 @@ import { useMounted } from '@/lib/hooks/use-mounted'
 import { Logo } from './Logo'
 import s from './shell.module.css'
 import { StarButton } from './StarButton'
+import { useBarOnScrollUp } from './use-bar-on-scroll-up'
 import { useGaze } from './use-gaze'
 
 const PAGES = [
@@ -37,6 +38,7 @@ function ThemeButton() {
 export function TopBar({ current }: { current?: (typeof PAGES)[number]['id'] }) {
   const bar = useRef<HTMLElement>(null)
   useGaze(bar)
+  useBarOnScrollUp()
   return (
     <header ref={bar} className={s.bar} data-top-bar>
       <Link href="/" className={s.logo} aria-label="findui, home">

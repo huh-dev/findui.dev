@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { TOPICS } from '@/lib/docs'
 
-/** How far down the window a section has to start before it counts as the one being read. */
-const LINE = 60
+/** How far down the window a section has to start before it counts as the one being read. A followed link stops 82px down, below the top bar. */
+const LINE = 100
 
 /** The section at the top of the window, or null above the first one. */
 export function useCurrentTopic() {
