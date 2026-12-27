@@ -1,0 +1,616 @@
+/* The docs: a masthead with the front page's mountain, then the contents beside the text.
+   Below 1080px the examples move under the text. Below 800px the contents move into a dialog. */
+.page {
+  --code-bg: #17151a;
+  --code-ink: #f4f1ea;
+}
+
+:global([data-theme='dark']) .page {
+  --code-bg: var(--c-pill);
+}
+
+/* A long jump should be there at once, not scroll past everything on the way. */
+html:has(.page) {
+  scroll-behavior: auto;
+}
+
+/* The dot paper belongs to the masthead, not to the text below it. */
+.page::before {
+  height: 740px;
+}
+
+/* Masthead */
+.head {
+  overflow-x: clip;
+}
+
+.intro {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: var(--page-width);
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  padding-top: 32px;
+  text-align: center;
+}
+
+.intro p {
+  max-width: 560px;
+  margin-top: 12px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* The top 8% of the drawing is empty, so the peak starts 34px below the buttons. */
+.mountain {
+  --size: clamp(900px, 100vw, 1440px);
+  width: var(--size);
+  aspect-ratio: 2000 / 714;
+  margin: calc(34px - var(--size) * 0.079) 0 0 calc(50% - var(--size) / 2);
+}
+
+.search {
+  position: relative;
+  width: 280px;
+  text-align: left;
+}
+
+.search .find {
+  height: 52px;
+  padding: 0 14px 0 18px;
+}
+
+.search .find input {
+  font-size: 16px;
+}
+
+.results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--c-bg);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 12px 32px rgb(0 0 0 / 0.16);
+}
+
+.results[hidden] {
+  display: none;
+}
+
+.results .none:not(:empty) {
+  max-width: none;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+/* The text starts where the mountain fades into the page. */
+.columns {
+  position: relative;
+  display: grid;
+  width: var(--page-width);
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 48px;
+  margin: -44px auto 0;
+}
+
+/* Contents */
+.aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  max-height: calc(100svh - 48px);
+  flex-direction: column;
+  align-self: start;
+}
+
+.find {
+  display: flex;
+  height: 38px;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px 0 13px;
+  border-radius: 99px;
+  background: var(--c-pill);
+  box-shadow: var(--c-pill-edge);
+  color: var(--c-muted);
+  cursor: text;
+  transition: box-shadow 150ms;
+}
+
+/* The whole field shows the focus. */
+.find:focus-within {
+  box-shadow: 0 0 0 2px var(--c-ink);
+}
+
+.find input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  caret-color: var(--accent);
+  color: var(--c-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.find input:focus-visible {
+  outline: none;
+}
+
+.find input::placeholder {
+  color: var(--c-muted);
+}
+
+.find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.find kbd {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--c-bg);
+  font: 500 12px/1 var(--font-code);
+}
+
+.find:focus-within kbd {
+  visibility: hidden;
+}
+
+.menu {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.menu > div + div {
+  margin-top: 18px;
+}
+
+.menu div > p {
+  color: var(--c-ink);
+  padding: 0 8px 4px;
+  font: 700 15px/20px 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.menu a,
+.results a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  color: var(--c-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.menu a:hover,
+.results a:hover {
+  background: color-mix(in srgb, var(--c-pill) 60%, transparent);
+  color: var(--c-ink);
+}
+
+.menu a[aria-current] {
+  background: var(--c-pill);
+  color: var(--c-ink);
+}
+
+/* What Enter opens. */
+.menu a[data-best],
+.results a[data-best] {
+  box-shadow: inset 0 0 0 2px var(--c-ink);
+  color: var(--c-ink);
+}
+
+.menu a:focus-visible,
+.results a:focus-visible {
+  outline-offset: -2px;
+}
+
+.none a {
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+}
+
+.none {
+  padding: 0 8px;
+  color: var(--c-soft);
+  font-size: 14px;
+}
+
+.jump,
+.sheet {
+  display: none;
+}
+
+/* Text */
+.main {
+  padding-bottom: 96px;
+  color: var(--c-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.main :is(h1, h2, h3) {
+  color: var(--c-ink);
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.main h1 {
+  font-size: 76px;
+  line-height: 1.05;
+}
+
+.group + .group {
+  margin-top: 104px;
+}
+
+.group h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  line-height: 1.1;
+  scroll-margin-top: 24px;
+}
+
+.group h2 span {
+  width: 68px;
+  height: 68px;
+}
+
+.section {
+  display: grid;
+  gap: 18px;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.section > * {
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pair .section {
+  align-content: start;
+  border-bottom: 0;
+}
+
+/* The next part starts with its own space. */
+.group > :last-child {
+  border-bottom: 0;
+}
+
+.section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* Shows where a link landed. */
+.section:target h3 span {
+  text-decoration: underline var(--accent-text) 3px;
+  text-underline-offset: 6px;
+}
+
+.section p {
+  max-width: 62ch;
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+
+.section ul {
+  max-width: 62ch;
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.section li {
+  margin-top: 4px;
+}
+
+.section li::marker {
+  color: var(--c-muted);
+}
+
+.section :is(p, dd) a {
+  color: var(--c-ink);
+  font-weight: 500;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+
+.section :is(p, dd) a:hover {
+  text-decoration-color: currentColor;
+}
+
+.section :is(p, dt, dd, li) code {
+  color: var(--c-ink);
+  font-family: var(--font-code);
+  font-size: 0.87em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* A short option such as -g would break after its dash. */
+.section code.whole {
+  white-space: nowrap;
+}
+
+.facts {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.facts > div:last-child {
+  border-bottom: 0;
+}
+
+.facts[data-wide='true'] > div {
+  grid-template-columns: 210px 1fr;
+}
+
+.facts dt {
+  color: var(--c-muted);
+}
+
+.facts dd,
+.facts[data-wide='true'] dt {
+  color: var(--c-ink);
+}
+
+/* Examples */
+.example > :first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 1080px) {
+  .withExample {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+  }
+}
+
+/* The dialog opens from the button below, and from the / key on every width. */
+.sheet[open] {
+  display: block;
+  width: calc(100% - 24px);
+  max-width: 520px;
+  height: fit-content;
+  max-height: calc(100svh - 24px);
+  margin: 12px auto auto;
+  border-radius: 16px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  overflow: hidden;
+}
+
+:global([data-theme='dark']) .sheet[open] {
+  background: #1b1a1c;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.sheet > div {
+  display: grid;
+  max-height: calc(100svh - 24px);
+  grid-template: auto minmax(0, 1fr) / 1fr auto;
+  gap: 14px 8px;
+  padding: 14px 14px 0;
+}
+
+.sheet .find {
+  height: 46px;
+  grid-area: 1 / 1;
+}
+
+/* 16px keeps iPhones from zooming in on the field. */
+.sheet .find input {
+  font-size: 16px;
+}
+
+.sheet .find kbd {
+  display: none;
+}
+
+.close {
+  display: grid;
+  width: 44px;
+  height: 46px;
+  grid-area: 1 / 2;
+  place-items: center;
+  border-radius: 12px;
+  transition: background-color 150ms;
+}
+
+.close:hover {
+  background: var(--c-pill);
+}
+
+.found {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  grid-area: 2 / 1 / auto / -1;
+}
+@media (max-width: 799px) {
+  .page {
+    /* Room for the button that opens the contents. */
+    --footer-end: 72px;
+  }
+
+  .columns {
+    display: block;
+    margin-top: -20px;
+  }
+
+  .aside {
+    display: none;
+  }
+
+  .main h1 {
+    font-size: 52px;
+  }
+
+  .intro p {
+    font-size: 16px;
+  }
+
+  .jump {
+    position: fixed;
+    z-index: 5;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 50%;
+    display: flex;
+    height: 48px;
+    max-width: calc(100% - 32px);
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 0 20px;
+    border-radius: 99px;
+    background: var(--accent);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
+    color: var(--accent-ink);
+    font: 600 15px/1 'Quicksand Variable', sans-serif;
+    transform: translateX(-50%);
+    visibility: hidden;
+    white-space: nowrap;
+  }
+
+  .jump.shown {
+    visibility: visible;
+  }
+
+  .sheet .menu a {
+    padding-block: 12px;
+  }
+
+  .facts[data-wide='true'] > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 559px) {
+  .actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search kbd {
+    display: none;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 17px;
+  }
+
+  .pair .section {
+    padding-block: 17px;
+  }
+}
+
+/* Motion: without it everything is in place at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .section:target h3 span {
+    animation: found 900ms ease-out;
+  }
+
+  .sheet[open] {
+    animation: drop 200ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 799px) {
+  .jump {
+    transform: translate(-50%, 90px);
+    transition:
+      transform 280ms var(--ease-out),
+      visibility 280ms;
+  }
+
+  .jump.shown {
+    transform: translate(-50%, 0);
+  }
+
+  .jump.shown:active {
+    transform: translate(-50%, 0) scale(0.97);
+  }
+}
+
+@keyframes found {
+  0%,
+  45% {
+    border-radius: 4px;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
