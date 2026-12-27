@@ -1,0 +1,35 @@
+'use client'
+
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
+import Toast from '@/components/arc/toast/toast'
+
+type Show = (title: string, description?: string) => void
+
+/** One app-wide toast (uiarc), for short confirmations such as "Link copied". */
+const ToastContext = createContext<Show>(() => {})
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toast, setToast] = useState<{ id: number; title: string; description?: string } | null>(null)
+  const show = useCallback<Show>((title, description) => setToast({ id: Date.now(), title, description }), [])
+  return (
+    <ToastContext value={show}>
+      {children}
+      <div
+        aria-live="polite"
+        className="pointer-events-none fixed inset-x-4 bottom-6 z-50 flex justify-center *:pointer-events-auto"
+      >
+        {toast && (
+          <Toast
+            key={toast.id}
+            title={toast.title}
+            description={toast.description}
+            duration={3200}
+            onOpenChange={open => !open && setToast(null)}
+          />
+        )}
+      </div>
+    </ToastContext>
+  )
+}
+
+export const useToast = () => useContext(ToastContext)
