@@ -1,4 +1,3 @@
-import { revalidatePath } from 'next/cache'
 import { hasLibrary } from '@/lib/catalog'
 import { forbid, refuse, withDatabase } from '@/lib/catalog/http'
 import { PARTS, savePicture, THEMES } from '@/lib/catalog/pictures'
@@ -28,7 +27,6 @@ export async function PUT(request: Request) {
     })
     if (!result) return refuse(502, 'The bucket or the database did not take the picture, so try again')
     if (!result.ok) return refuse(422, result.error)
-    revalidatePath('/library')
     return Response.json({ picture: result.picture })
   })
 }

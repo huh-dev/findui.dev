@@ -1,32 +1,47 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import shell from '@/components/characters/shell.module.css'
 import { TopBar } from '@/components/characters/TopBar'
-import { Gallery } from '@/components/library/Gallery'
-import { MoreLibraries } from '@/components/library/MoreLibraries'
-import s from '@/components/library/gallery.module.css'
 import { Footer } from '@/components/footer/Footer'
-import { getPictures } from '@/lib/catalog/pictures'
-import { hasDatabase } from '@/lib/db'
-import { LIBRARIES } from '@/lib/libraries'
+import { Browse } from '@/components/library/Browse'
+import s from '@/components/library/browse.module.css'
+import { Results } from '@/components/library/Results'
+import r from '@/components/library/results.module.css'
+import { browse } from '@/lib/catalog/browse'
+import { libraryAddress, readFilters } from '@/lib/catalog/filters'
 
 export const metadata: Metadata = {
   title: 'Library',
-  description: `Compare ${LIBRARIES.length} UI libraries: what each one is good at, what it needs, what it costs and when to skip it.`,
+  description: 'Find a UI library for your framework. See what each one looks like, what it has and what it costs.',
 }
 
-export default async function LibraryPage() {
-  // Without a database the tiles are there without their pictures.
-  const pictures = hasDatabase() ? await getPictures() : new Map()
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+export default async function LibraryPage({ searchParams }: Props) {
+  const { total, filters, found, libraries, next, choices } = await browse(readFilters(await searchParams))
+  const address = libraryAddress(filters)
   return (
     <div className={shell.page}>
       <TopBar current="library" />
       <main id="main" className={s.main}>
-        <h1 className={s.title}>Library</h1>
-        <p className={s.meta}>
-          {LIBRARIES.length} UI libraries with pictures, the most used first. {hasDatabase() && <a href="#frameworks">See all frameworks</a>}
-        </p>
-        <Gallery pictures={Object.fromEntries(LIBRARIES.map(({ id }) => [id, pictures.get(id) ?? []]))} />
-        <MoreLibraries />
+        <h1>Library</h1>
+        <p className={s.lead}>{total.toLocaleString('en')} UI libraries for websites and apps.</p>
+        <Browse filters={filters} choices={choices} found={found}>
+          {filters.page > 1 && (
+            <p className={r.start}>
+              <Link href={libraryAddress({ ...filters, page: 1 })}>Start from the first library</Link>
+            </p>
+          )}
+          {libraries.length > 0 ? (
+            <Results key={address} address={address} libraries={libraries} next={next} found={found} />
+          ) : (
+            <div className={r.none}>
+              <h2>No libraries found</h2>
+              <p>{filters.search ? `Nothing matches “${filters.search}” with these choices. Try a shorter word, or start again.` : 'Nothing has all of this. Take one of the choices away.'}</p>
+              <Link href="/library">Clear all choices</Link>
+            </div>
+          )}
+        </Browse>
       </main>
       <Footer />
     </div>

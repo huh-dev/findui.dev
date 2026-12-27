@@ -8,12 +8,11 @@ import { getSkillVersion } from '@/lib/skill-version'
 const MOST = 100
 const MOST_BYTES = 500_000
 
-/** Saves, then lets the pages that show the catalog build themselves again on the next visit. */
+/** Saves, then lets the docs build themselves again on the next visit. The library reads the catalog on every visit. */
 const answer = (job: () => Promise<Result>) =>
   withDatabase(async () => {
     const result = await job()
     if (!result.ok) return refuse(422, ...result.errors)
-    revalidatePath('/library')
     revalidatePath('/docs')
     return Response.json(result.saved)
   })
