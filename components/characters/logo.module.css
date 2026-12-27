@@ -1,9 +1,4 @@
 /* The logo's own motion, apart from the characters'. --look-x and --look-y come from use-gaze, from -1 to 1. */
-/* The link around it takes the pointer, so the logo never blocks the button it flies to. See press-start. */
-.logo {
-  pointer-events: none;
-}
-
 .pupil {
   transform: translate(calc(var(--look-x, 0) * var(--reach) * 1px), calc(var(--look-y, 0) * var(--reach) * 1px));
 }
