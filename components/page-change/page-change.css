@@ -48,13 +48,13 @@
     animation-timing-function: var(--ease-out);
   }
 
-  /* :where, so a page can choose its own entrance. The home page does. */
-  :where([data-page-change='link'] #main > *) {
+  /* :where, so a page can choose its own entrance. The home page does. The page you leave stays still until the next one is there. */
+  :where([data-page-change='link'] #main:not([data-leaving]) > *) {
     animation: page-rise 380ms calc(70ms + var(--page-turn, 6) * 32ms) var(--ease-out) backwards;
   }
 
   /* Blur only the short text at the top. On a long block it is slow, and nobody sees it. */
-  :where([data-page-change='link'] #main > :is(h1, h2, p)) {
+  :where([data-page-change='link'] #main:not([data-leaving]) > :is(h1, h2, p)) {
     animation-name: page-rise, page-focus;
   }
 

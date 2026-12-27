@@ -42,6 +42,7 @@ export function PageChange() {
       const link = event.target.closest<HTMLAnchorElement>('a[href^="/"]:not([download])')
       // A link to the page you are on, or one opened in a new tab, changes nothing here.
       if (!link || link.pathname === window.location.pathname || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      document.getElementById('main')?.setAttribute('data-leaving', '')
       root.dataset.pageChange = 'link'
       root.toggleAttribute('data-page-scrolled', window.scrollY > 0 && !('barShown' in root.dataset))
     }

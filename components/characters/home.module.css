@@ -216,6 +216,11 @@
     animation-name: rise, focus;
   }
 
+  /* The button has five logos and a shadow, and blurring all that is slow. */
+  :global([data-page-change='link']) .action {
+    animation-name: rise;
+  }
+
   :global([data-page-change='history']) :is(.arrives, .action),
   :global([data-page-change]) .copy {
     animation: none;
