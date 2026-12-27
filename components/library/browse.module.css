@@ -1,0 +1,240 @@
+/* The library: the filters on the left, and the libraries that fit them. */
+.main {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding: 27px 0 96px;
+}
+
+.main :is(h1, h2, legend) {
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.main h1 {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 8px 0 12px;
+  color: var(--c-soft);
+  font-size: 15px;
+}
+
+.split {
+  --tint: color-mix(in srgb, var(--c-pill) 42%, var(--c-bg));
+  /* The room above what stays at the top of the screen. */
+  --stuck: 14px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 40px;
+  font-size: 15px;
+}
+
+/* The back button returns to the same library at once, instead of gliding past all the ones before it. */
+:global(html):has(.split) {
+  scroll-behavior: auto;
+}
+
+/* The search and the order stay at the top while the libraries scroll under them. */
+.tools {
+  position: sticky;
+  z-index: 3;
+  top: var(--bar-room);
+  display: flex;
+  gap: 12px;
+  /* A little wider than the libraries, so the edge of a picture does not show next to it. */
+  margin-inline: -3px;
+  padding: var(--stuck) 3px 0;
+  background: var(--c-bg);
+}
+
+/* A new choice scrolls up to here, which brings the top bar back. */
+.list {
+  scroll-margin-top: var(--bar-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tools {
+    transition: top 220ms var(--ease-out);
+  }
+}
+
+/* The fade below the tools is enough. The one of the top bar would lie over the search field. */
+:global([data-top-bar]):has(~ main .tools)::after {
+  display: none;
+}
+
+.tools::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 10px;
+  background: linear-gradient(var(--c-bg), transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.search {
+  position: relative;
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border-radius: 12px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  transition: box-shadow 150ms;
+}
+
+.search input::placeholder {
+  color: var(--c-muted);
+}
+
+.search svg {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+
+.search input:hover {
+  box-shadow: inset 0 0 0 1px var(--c-muted);
+}
+
+.search input:focus {
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+  outline: none;
+}
+
+.toggle {
+  display: none;
+}
+
+/* How many there are, and what was chosen */
+.chosen {
+  display: flex;
+  min-height: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  color: var(--c-soft);
+  font-size: 14px;
+}
+
+.chosen p {
+  margin-right: 4px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chosen a {
+  display: inline-flex;
+  max-width: 100%;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 13px;
+  border-radius: 99px;
+  background: var(--c-pill);
+  color: var(--c-ink);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 120ms;
+}
+
+.chosen a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chosen a > svg {
+  flex: none;
+}
+
+.chosen a:hover {
+  background: color-mix(in srgb, var(--c-pill) 86%, var(--c-ink));
+}
+
+.chosen .clear {
+  padding-inline: 10px;
+  background: none;
+  color: var(--c-soft);
+}
+
+/* The libraries. A quick answer comes before the fade is visible, so nothing blinks. */
+.results {
+  outline: none;
+  scroll-margin-top: calc(72px + var(--bar-height));
+  transition: opacity 150ms;
+}
+
+.results[aria-busy='true'] {
+  opacity: 0.5;
+  transition-delay: 150ms;
+}
+
+@media (max-width: 859px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toggle {
+    display: flex;
+    height: 44px;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--c-pill);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .chosen a {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+/* The search scrolls away here. The filters and the order stay. */
+@media (max-width: 559px) {
+  .split {
+    --stuck: 10px;
+  }
+
+  .tools {
+    top: calc(var(--bar-room) - 54px);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .search {
+    flex-basis: 100%;
+  }
+
+  /* Anything smaller makes a phone zoom in. */
+  .search input {
+    font-size: 16px;
+  }
+}
+
+/* Without JavaScript the panel cannot open. */
+@media (scripting: none) {
+  .tools .toggle {
+    display: none;
+  }
+}
