@@ -15,18 +15,17 @@ type Motion = {
 const mix = 'var(--delay,0s)'
 const turn = (by: string) => `calc(var(--i,0)*${by})`
 
-/** The whole icon acts out its mood. The names are the ones in moods.ts. */
+/** The whole icon acts out its mood. The names are the ones in moods.ts. Nothing swings faster than about once a second: in a pile that looks like twitching. */
 const BODIES: Readonly<Record<string, Motion>> = {
   'is-happy': { timing: `1.1s ${mix} infinite ease-in-out`, frames: '50%{transform:translateY(-6%) scale(.98,1.03)}0%,100%{transform:scale(1.03,.97)}' },
-  'is-laughing': { timing: `.42s ${mix} infinite ease-in-out`, frames: '25%{transform:rotate(-3deg) translateY(-3%)}75%{transform:rotate(3deg) translateY(-3%)}' },
+  'is-laughing': { timing: `.8s ${mix} infinite ease-in-out`, frames: '25%{transform:rotate(-3deg) translateY(-3%)}75%{transform:rotate(3deg) translateY(-3%)}' },
   'is-angry': {
-    timing: `1.6s ${mix} infinite ease-in-out`,
-    frames: '0%,55%,100%{transform:none}60%,70%,80%{transform:translateX(-2.5%) rotate(-2deg)}65%,75%,85%{transform:translateX(2.5%) rotate(2deg)}',
+    timing: `2.4s ${mix} infinite ease-in-out`,
+    frames: '0%,40%,100%{transform:none}55%{transform:translateX(-2%) rotate(-2.5deg)}70%{transform:translateX(2%) rotate(2.5deg)}85%{transform:translateX(-1%) rotate(-1deg)}',
   },
   'is-furious': {
-    timing: `.26s ${mix} infinite linear`,
-    frames:
-      '0%,100%{transform:translate(-2%,1%) rotate(-1.5deg)}25%{transform:translate(2%,-1%) rotate(1.5deg)}50%{transform:translate(-1%,-2%) rotate(-1deg)}75%{transform:translate(2%,1%) rotate(1deg)}',
+    timing: `1.1s ${mix} infinite ease-in-out`,
+    frames: '0%,100%{transform:rotate(-2deg) scale(1.02,.98)}50%{transform:translateY(-3%) rotate(2deg) scale(.99,1.03)}',
   },
   'is-sad': { timing: `3.2s ${mix} infinite ease-in-out`, frames: '0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-4deg) scale(1.03,.95)}' },
   'is-crying': { timing: `.9s ${mix} infinite ease-in-out`, frames: '0%,100%{transform:none}30%{transform:scale(.98,1.03)}60%{transform:scale(1.03,.95)}' },
@@ -37,7 +36,7 @@ const BODIES: Readonly<Record<string, Motion>> = {
     frames: '0%,22%,100%{transform:none}5%{transform:scale(1.06,.9)}11%{transform:translateY(-10%) scale(.95,1.07)}18%{transform:scale(1.04,.95)}',
   },
   'is-sleepy': { timing: `3.4s ${mix} infinite ease-in-out`, frames: '50%{transform:scale(1.03,1.05) rotate(2deg)}' },
-  'is-nervous': { timing: `.2s ${mix} infinite linear`, frames: '0%,100%{transform:translateX(-1.1%)}50%{transform:translateX(1.1%)}' },
+  'is-nervous': { timing: `1s ${mix} infinite ease-in-out`, frames: '0%,100%{transform:translateX(-1.4%) rotate(-1deg)}50%{transform:translateX(1.4%) rotate(1deg)}' },
   'is-dizzy': { timing: `2.2s ${mix} infinite ease-in-out`, frames: '0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}' },
   'is-cool': { timing: `1.3s ${mix} infinite ease-in-out`, frames: '0%,100%{transform:rotate(-2deg)}50%{transform:translateY(2%) rotate(3deg) scale(1.02,.97)}' },
   'is-smug': { timing: `3.4s ${mix} infinite ease-in-out`, frames: '0%,20%,100%{transform:none}45%,75%{transform:rotate(5deg)}' },
@@ -49,7 +48,7 @@ const BODIES: Readonly<Record<string, Motion>> = {
 const PINNED: Readonly<Record<string, Motion>> = {
   eye: { timing: `5.2s ${mix} infinite`, frames: '0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}' },
   spin: { timing: '9s infinite linear', frames: 'to{transform:rotate(360deg)}' },
-  leg: { timing: '.24s infinite alternate ease-in-out', frames: 'from{transform:rotate(-13deg)}to{transform:rotate(13deg)}' },
+  leg: { timing: '.5s infinite alternate ease-in-out', frames: 'from{transform:rotate(-13deg)}to{transform:rotate(13deg)}' },
 }
 
 const PARTS: Readonly<Record<string, Motion>> = {
@@ -83,7 +82,7 @@ const PARTS: Readonly<Record<string, Motion>> = {
     frames: '0%{transform:translateY(5px) scaleY(.7);opacity:0}45%{opacity:1}100%{transform:translateY(-6px);opacity:0}',
   },
   led: { timing: `1.2s ${turn('.19s')} infinite steps(1)`, frames: '50%{opacity:.25}' },
-  flame: { timing: '.16s infinite alternate ease-in-out', origin: '50% 0', frames: 'from{transform:scale(.92,.82)}to{transform:scale(1.06,1.12)}' },
+  flame: { timing: '.36s infinite alternate ease-in-out', origin: '50% 0', frames: 'from{transform:scale(.92,.82)}to{transform:scale(1.06,1.12)}' },
   slide: { timing: '3s infinite ease-in-out', frames: '0%,20%,100%{transform:none}50%,75%{transform:translateX(-22px)}' },
   rise: { timing: '1.3s infinite ease-in-out', frames: '50%{transform:translateY(-4px)}' },
 }
