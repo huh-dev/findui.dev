@@ -93,7 +93,7 @@ export default async function AboutPage() {
           <section className={s.visits}>
             <h2>Visits so far</h2>
             <Board count={visits.count} />
-            <p>That is how many times people have opened findui since {visits.since}.</p>
+            <p>That is how many times people and AI agents have visited findui since {visits.since}.</p>
           </section>
         )}
 
