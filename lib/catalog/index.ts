@@ -9,8 +9,8 @@ import { getPictures } from './pictures'
 import type { Search } from './search'
 import { readFramework, readLibrary, type Catalog, type CatalogLibrary, type Framework } from './schema'
 
-/** The libraries on top of /library live in lib/libraries.ts. They are listed with the rest, but the API cannot change them. */
-const FEATURED: readonly CatalogLibrary[] = LIBRARIES.map((library) => {
+/** The hand-picked libraries live in lib/libraries.ts. They are listed with the rest, but the API cannot change them. */
+export const FEATURED: readonly CatalogLibrary[] = LIBRARIES.map((library) => {
   const { name, fit, needs, price, install, skip, check, site, frameworks: own }: Library = library
   const frameworks = [...(own ?? [needs.some((need) => need.startsWith('React')) ? 'react' : 'html'])]
   return { id: library.id, name, fit, frameworks, needs, price, install, skip, check, site, package: null, ...FEATURED_DESIGN[library.id] }
