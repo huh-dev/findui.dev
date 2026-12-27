@@ -1,0 +1,232 @@
+/* Stands on the page itself, like the front page. A page can set --page-width to line it up with its own top bar, and
+   --footer-end to keep room for something that floats over the bottom. */
+.footer {
+  position: relative;
+  padding-bottom: calc(16px + var(--footer-end, 0px));
+  container-type: inline-size;
+  isolation: isolate;
+  /* Only sideways: the mist fades out a little above the footer. */
+  overflow-x: clip;
+  font-size: 15px;
+}
+
+.wrap {
+  width: var(--page-width, min(100% - 32px, 1024px));
+  margin-inline: auto;
+}
+
+/* The mountains and the mist share one size and place. */
+.valley,
+.mist {
+  --size: min(90cqw, 1500px);
+  --valley-top: calc(var(--size) * -0.05);
+}
+
+/* One picture with a mountain at each end. Each half hangs from its own side of the screen, so the valley between them
+   gets wider with the screen and the mountains don't. Like the mountain in the header, the file is only an alpha mask. */
+.valley {
+  --valley: url('/footer/valley-shade.webp');
+  position: absolute;
+  z-index: -1;
+  top: var(--valley-top);
+  inset-inline: 0;
+  height: calc(var(--size) * 0.357);
+  mask-image: linear-gradient(#000 50%, transparent 84%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+:global([data-theme='dark']) .valley {
+  --valley: url('/footer/valley-light.webp');
+}
+
+.valley::before,
+.valley::after {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  /* Never more than half the picture, or the other mountain shows up in the middle of a wide screen. */
+  width: min(50%, var(--size) / 2);
+  background: var(--c-ink);
+  content: '';
+  mask: var(--valley) left top / var(--size) auto no-repeat;
+}
+
+.valley::after {
+  right: 0;
+  left: auto;
+  mask-position: right top;
+}
+
+/* The mist over the mountains, drawn small in mist.ts and stretched. It takes the colour of the page from here. */
+.mist {
+  position: absolute;
+  z-index: -1;
+  top: var(--valley-top);
+  left: 0;
+  width: 100%;
+  height: calc(var(--size) * 0.328);
+  color: var(--c-bg);
+  pointer-events: none;
+}
+
+.say {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 0 64px;
+  color: var(--c-soft);
+  text-align: center;
+}
+
+.say h2 {
+  color: var(--c-ink);
+  font: 700 clamp(30px, 3.4vw, 40px) / 1.1 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.say p {
+  margin: 10px 0 22px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px 48px;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  margin-top: -12px;
+  border-radius: 10px;
+  font: 700 20px/1 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.links nav {
+  display: grid;
+  grid-template-columns: 400px 90px 110px;
+  gap: 24px 44px;
+}
+
+.links h3 {
+  margin-bottom: 4px;
+  color: var(--c-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.libraries {
+  columns: 3;
+  column-gap: 20px;
+}
+
+.libraries li {
+  break-inside: avoid;
+}
+
+.links :is(li, .license) a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+}
+
+.links :is(li a, .license a, .maker span) {
+  text-decoration: underline transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms;
+}
+
+.links :is(li a:hover, .license a:hover, .maker:hover span) {
+  text-decoration-color: currentColor;
+}
+
+.bottom {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 24px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.bottom small {
+  font-size: inherit;
+}
+
+.bottom p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bottom .license {
+  margin-right: auto;
+}
+
+.maker {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+.maker img {
+  border-radius: 50%;
+}
+
+@media (max-width: 899px) {
+  .valley,
+  .mist {
+    --size: 74cqw;
+  }
+
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links :is(li, .license) a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 759px) {
+  /* The text takes most of the width here, so the mountains stand lower, on each side of the button. */
+  .valley,
+  .mist {
+    --size: clamp(384px, 120cqw, 480px);
+    --valley-top: 150px;
+  }
+
+  .links nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .links nav > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .libraries {
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 419px) {
+  .libraries {
+    columns: 2;
+  }
+}
