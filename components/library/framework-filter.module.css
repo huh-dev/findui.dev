@@ -1,0 +1,140 @@
+/* The logos stand between the name and the number, but the whole row still chooses the framework. */
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.family .row label {
+  display: contents;
+}
+
+.row label::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.row label > * {
+  margin-block: 6px;
+}
+
+.row label > input {
+  position: relative;
+  z-index: 1;
+  margin-block: 7px;
+}
+
+.row label > :last-child {
+  order: 2;
+}
+
+.row button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 26px;
+  align-items: center;
+  order: 1;
+  gap: 5px;
+  margin: 3px 0 3px -4px;
+  padding: 0 5px 0 7px;
+  border-radius: 8px;
+  color: var(--c-muted);
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
+.row button:hover {
+  background: var(--c-pill);
+  color: var(--c-ink);
+}
+
+.row button:active {
+  background: var(--c-line);
+}
+
+.row button:focus-visible {
+  outline-offset: 0;
+}
+
+/* Still tells what is chosen after the family has been folded in. */
+.row [data-chosen='true'] {
+  color: var(--accent-text);
+}
+
+.family[data-open='true'] .row button > :last-child {
+  transform: rotate(180deg);
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+/* The room at the left is for the focus rings, which would be cut off otherwise. */
+.more > div {
+  min-height: 0;
+  margin-inline: -6px;
+  padding-inline: 34px 6px;
+  overflow: hidden;
+}
+
+.family[data-open='true'] .more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+@media (max-width: 859px) {
+  .row {
+    gap: 12px;
+  }
+
+  .row label > *,
+  .row label > input {
+    margin-block: 11px;
+  }
+
+  .row button {
+    height: 44px;
+    gap: 7px;
+    margin-block: 0;
+    padding-inline: 10px 8px;
+  }
+
+  .row button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .more > div {
+    padding-left: 40px;
+  }
+}
+
+/* Without JavaScript nothing folds, so everything shows. */
+@media (scripting: none) {
+  .family .more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .row button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more {
+    transition:
+      grid-template-rows 200ms var(--ease-out),
+      visibility 200ms;
+  }
+
+  .row button > :last-child {
+    transition: transform 180ms var(--ease-out);
+  }
+}

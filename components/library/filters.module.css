@@ -1,0 +1,329 @@
+/* The filters stay in view next to the libraries. When they are taller than the screen they scroll by themselves.
+   The room at the sides is for the focus rings, which would be cut off otherwise.
+   There is more of it at the right, so the scrollbar lies next to the numbers and not on top of them. */
+.panel {
+  position: sticky;
+  top: var(--bar-room);
+  max-height: calc(100dvh - var(--bar-room));
+  margin-inline: -6px -16px;
+  padding: calc(var(--stuck) + 4px) 16px 40px 6px;
+  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--c-line) transparent;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition:
+      top 220ms var(--ease-out),
+      max-height 220ms var(--ease-out);
+  }
+}
+
+.head,
+.foot,
+.submit {
+  display: none;
+}
+
+.group + .group {
+  margin-top: 24px;
+}
+
+.group legend {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.group label {
+  display: flex;
+  min-height: 32px;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 6px;
+  color: var(--c-soft);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  transition: color 120ms;
+}
+
+.group label:is(:hover, :has(:checked)) {
+  color: var(--c-ink);
+}
+
+.group label:has(:checked) {
+  font-weight: 600;
+}
+
+.group label:has(:disabled) {
+  color: var(--c-muted);
+  cursor: default;
+  opacity: 0.55;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+/* The boxes and the rounds. They are still the browser's own, so the keyboard and a screen reader know them. */
+.group input {
+  --size: 18px;
+  display: grid;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  place-content: center;
+  margin: calc((20px - var(--size)) / 2) 0 0;
+  appearance: none;
+  border: 1.5px solid var(--c-muted);
+  border-radius: 50%;
+  background: var(--c-bg);
+  cursor: inherit;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.group input[type='checkbox'] {
+  border-radius: 6px;
+}
+
+.group input::before {
+  width: calc(var(--size) * 0.44);
+  height: calc(var(--size) * 0.44);
+  border-radius: 50%;
+  background: var(--accent-ink);
+  content: '';
+  opacity: 0;
+}
+
+.group input[type='checkbox']::before {
+  width: calc(var(--size) * 0.7);
+  height: calc(var(--size) * 0.7);
+  border-radius: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4 4.8 9l5-5.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.group label:hover input:enabled:not(:checked) {
+  border-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent-text) 10%, var(--c-bg));
+}
+
+.group input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.group input:checked::before {
+  opacity: 1;
+}
+
+.group input:focus-visible {
+  outline-offset: 2px;
+}
+
+/* For the keyboard, because there are many boxes before the libraries. */
+.skip:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skip:focus-visible {
+  display: inline-block;
+  margin: 3px 0 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.foot button,
+.submit {
+  width: 100%;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transition: background-color 150ms;
+}
+
+:is(.foot button, .submit):hover {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+
+/* On a phone they open over the whole screen, and only the choices scroll. */
+@media (max-width: 859px) {
+  .panel {
+    display: none;
+  }
+
+  .panel[data-open='true'] {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    max-height: none;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background: var(--c-bg);
+    inset: 0;
+    mask: none;
+    outline: none;
+    overflow: hidden;
+    animation: appear 160ms ease-out;
+  }
+
+  .head {
+    display: flex;
+    height: 58px;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 0 16px;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .head p {
+    font: 700 19px / 1.2 'Quicksand Variable', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .head button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 12px;
+  }
+
+  .head button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .groups {
+    flex: 1;
+    padding: 20px 16px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .skip {
+    display: none;
+  }
+
+  .group legend {
+    font-size: 16px;
+  }
+
+  .group label {
+    min-height: 44px;
+    gap: 12px;
+    padding-block: 11px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .group input {
+    --size: 22px;
+    margin-top: 0;
+  }
+
+  .foot {
+    display: block;
+    flex: none;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--c-line);
+  }
+
+  .foot button {
+    display: flex;
+  }
+}
+
+/* Without JavaScript nothing opens or happens by itself, so everything shows and a button sends the choices. */
+@media (scripting: none) {
+  .panel {
+    display: block;
+  }
+
+  .submit {
+    display: flex;
+    margin-top: 24px;
+  }
+}
+
+@media (scripting: none) and (max-width: 859px) {
+  .panel {
+    position: static;
+    max-height: none;
+    mask: none;
+  }
+
+  .groups {
+    padding: 0 0 12px;
+  }
+
+  .head,
+  .foot {
+    display: none;
+  }
+}
+
+/* The colours of the browser's own boxes are the ones people chose here. */
+@media (forced-colors: active) {
+  .group input {
+    appearance: auto;
+  }
+
+  .group input::before {
+    content: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group input::before {
+    transform: scale(0.4);
+    transition:
+      opacity 120ms,
+      transform 160ms var(--ease-out);
+  }
+
+  .group input:checked::before {
+    transform: none;
+  }
+
+  .group label:active input:enabled {
+    transform: scale(0.92);
+  }
+
+  .panel[data-open='true'] {
+    animation-name: rise;
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
