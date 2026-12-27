@@ -1,0 +1,227 @@
+/* The front page's button, split in two: the skill in its blue, the prompt in white. */
+.root {
+  position: relative;
+  width: min(100%, 700px);
+  text-align: left;
+}
+
+/* Only what is above the halves shows, so no logo hangs in the gap between them. */
+.pocket {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  clip-path: inset(-60px 0 100%);
+  pointer-events: none;
+}
+
+.two {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.half {
+  position: relative;
+  display: flex;
+  min-height: 158px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border-radius: 28px;
+  text-align: left;
+  transform-origin: 50% 0;
+  transition: box-shadow 200ms;
+}
+
+.title {
+  font: 700 21px/1.2 'Quicksand Variable', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.about {
+  max-width: 34ch;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.skill {
+  z-index: 1;
+  background: linear-gradient(176deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #00187a));
+  box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--accent) 75%, transparent);
+  color: var(--accent-ink);
+}
+
+/* The same bright line as on the button. */
+.skill::before {
+  position: absolute;
+  inset: 4px;
+  border: 2px solid #fff;
+  border-radius: 24px;
+  mask: radial-gradient(120px 40px at 12% 0, #000 25%, transparent);
+  opacity: 0.85;
+  content: '';
+  pointer-events: none;
+}
+
+.skill:hover {
+  box-shadow: 0 18px 32px -10px color-mix(in srgb, var(--accent) 90%, transparent);
+}
+
+.prompt,
+.under {
+  --panel: var(--c-bg);
+}
+
+:global([data-theme='dark']) :is(.prompt, .under) {
+  --panel: #1b1a1c;
+}
+
+.prompt {
+  background: var(--panel);
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 12px 28px -8px rgb(0 0 0 / 0.16);
+}
+
+.prompt .about {
+  color: var(--c-soft);
+}
+
+.prompt:hover {
+  box-shadow:
+    0 0 0 2px var(--accent-text),
+    0 12px 28px -8px rgb(0 0 0 / 0.16);
+}
+
+/* On its own ground, because it lies over the mountain and on a phone over the characters. */
+.under {
+  display: flex;
+  width: max-content;
+  gap: 22px;
+  margin: 12px auto 0;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.link {
+  display: grid;
+  height: 36px;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--c-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+
+.link > * {
+  grid-area: 1 / 1;
+}
+
+.link:hover {
+  text-decoration-color: var(--accent-text);
+}
+
+.keep {
+  visibility: hidden;
+}
+
+@media (max-width: 699px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .half {
+    min-height: 0;
+    padding: 16px 20px;
+  }
+
+  .link {
+    height: 44px;
+  }
+}
+
+/* Movement: the halves start as the button and move apart. When they close, the button draws itself together. */
+@media (prefers-reduced-motion: no-preference) {
+  .half {
+    --apart: calc(50% + 6px), 0;
+    animation: split 440ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+  }
+
+  .prompt {
+    --apart: calc(-50% - 6px), 0;
+  }
+
+  .half > * {
+    animation: appear 200ms 110ms ease-out backwards;
+  }
+
+  .under {
+    animation: appear 200ms 180ms ease-out backwards;
+  }
+
+  .joined {
+    animation: join 240ms var(--ease-out);
+  }
+
+  .half:active {
+    transform: scale(0.985);
+    transition:
+      box-shadow 200ms,
+      transform 150ms var(--ease-out);
+  }
+
+  @media (max-width: 699px) {
+    .half {
+      --apart: 0, 0;
+    }
+
+    .prompt {
+      --apart: 0, calc(-100% - 12px);
+    }
+  }
+}
+
+/* Without movement they only fade in. */
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .joined {
+    animation: appear 140ms ease;
+  }
+}
+
+@keyframes split {
+  from {
+    transform: translate(var(--apart)) scale(0.6, 0.42);
+  }
+}
+
+@keyframes join {
+  from {
+    transform: scale(1.35, 1.12);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
