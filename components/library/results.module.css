@@ -1,0 +1,203 @@
+.row,
+.waiting {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 176px;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.row {
+  position: relative;
+}
+
+.row .cover {
+  border-radius: 10px;
+}
+
+.row h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+/* The whole row opens the library, not only the name. */
+.row h2 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  content: '';
+}
+
+.row h2 a {
+  transition: color 120ms;
+}
+
+.row:hover h2 a {
+  color: var(--accent-text);
+}
+
+/* Below the top bar, the search and the order, which stay at the top. */
+.row h2 a {
+  scroll-margin-block: calc(110px + var(--bar-height)) 60px;
+}
+
+.row h2 a:focus-visible {
+  outline: none;
+}
+
+.row h2 a:focus-visible::after {
+  outline: 2px solid var(--c-ink);
+  outline-offset: -2px;
+}
+
+.row:hover .cover {
+  box-shadow: 0 0 0 1px var(--c-muted);
+}
+
+.row p {
+  margin-top: 2px;
+  color: var(--c-soft);
+}
+
+.row .side {
+  margin: 0;
+  color: var(--c-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.side strong {
+  display: block;
+  color: var(--c-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The next ones, before they are there */
+.waiting::before,
+.waiting::after {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c-pill) 60%, var(--c-bg));
+  content: '';
+}
+
+.waiting::before {
+  aspect-ratio: 3 / 2;
+}
+
+.waiting::after {
+  width: 55%;
+  height: 18px;
+}
+
+/* Only without JavaScript, or when the keyboard gets there first. */
+.more a {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  border-top: 1px solid var(--c-line);
+  font-weight: 600;
+}
+
+.more[data-failed='true'] {
+  padding: 32px 16px;
+  border-top: 1px solid var(--c-line);
+  text-align: center;
+}
+
+.more p {
+  margin-bottom: 14px;
+  color: var(--c-soft);
+}
+
+.start {
+  padding: 4px 0 16px;
+}
+
+.start a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Nothing fits */
+.none {
+  padding: 56px 16px;
+  border-top: 1px solid var(--c-line);
+  text-align: center;
+}
+
+.none h2 {
+  font-size: 22px;
+}
+
+.none p {
+  margin: 6px 0 16px;
+  color: var(--c-soft);
+  overflow-wrap: anywhere;
+}
+
+.none a,
+.more button {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transition: background-color 150ms;
+}
+
+:is(.none a, .more button):hover {
+  background: color-mix(in srgb, var(--accent) 86%, #000);
+}
+
+@media (max-width: 559px) {
+  .row,
+  .waiting {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 16px;
+  }
+
+  .row {
+    grid-template-rows: auto 1fr;
+  }
+
+  .row .cover {
+    grid-row: 1 / 3;
+  }
+
+  .row .side {
+    grid-column: 2;
+  }
+}
+
+@media (scripting: none) {
+  .waiting {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row:hover .cover img {
+    transform: scale(1.025);
+  }
+
+  .waiting::before,
+  .waiting::after {
+    animation: wait 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.45;
+  }
+}
