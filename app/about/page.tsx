@@ -7,14 +7,10 @@ import { TopBar } from '@/components/characters/TopBar'
 import { Trio } from '@/components/characters/Trio'
 import { Footer } from '@/components/footer/Footer'
 import { REPO_URL, SPONSOR_URL } from '@/lib/github'
-import { LIBRARIES } from '@/lib/libraries'
 import s from './about.module.css'
 
 export const metadata: Metadata = { title: 'About', description: 'What findui is, who maintains it and how to sponsor it.' }
 
-const free = LIBRARIES.filter(({ price }) => price.startsWith('Free,')).length
-const withoutReact = LIBRARIES.filter(({ needs }) => !needs.some((need) => need.startsWith('React'))).map(({ name }) => name)
-const withoutReactNames = new Intl.ListFormat('en').format(withoutReact)
 
 export default function AboutPage() {
   return (
@@ -24,43 +20,46 @@ export default function AboutPage() {
         <header className={s.intro}>
           <Trio />
           <h1>About findui</h1>
-          <p>findui helps your coding agent find the UI library that fits your project.</p>
+          <p>findui helps your coding agent find the UI library that fits your project and the design you want.</p>
         </header>
 
         <section>
           <h2>What it does</h2>
           <p>
-            There are many UI libraries, and each one is made for something different. One is good at dashboards, another at landing pages, and a third only works with a certain version of React or Tailwind CSS.
+            Ask a coding agent for a UI library, and it often picks one it remembers. That is not always the one that fits. One library is good at dashboards, another at landing pages, and a third only works with a certain version of your framework.
           </p>
           <p>
-            findui puts {LIBRARIES.length} of them in one prompt. For each library it says what it is good at, what it needs, what it costs and when to skip it. You copy the prompt from the <Link href="/">front page</Link> and paste it into your coding agent.
+            findui gives your agent a catalog to choose from. For each library it says what it is good at, what it looks like, what it needs, what it costs and when to skip it. Add the skill or copy the prompt from the <Link href="/">front page</Link>, and your agent searches the catalog for you.
           </p>
         </section>
 
         <section>
           <h2>How your agent picks</h2>
           <p>
-            The agent reads your project first: the framework, the styling and any UI library you already use. Then it compares that with the list and chooses one library.
+            The agent reads your project first: the framework, the styling and any UI library you already use. Then it looks at the design you want. You can describe it in your own words, or share a screenshot, a website, a Figma file or a DESIGN.md file.
           </p>
           <p>
-            It tells you which one it picked, why, and what it costs. Nothing is installed before your yes. After the install, it checks that the library works.
+            It shows you its pick and up to two real alternatives, with the reason, the price, the downside and a link to pictures of each. If you want something else, say so and it searches again. Nothing is installed before your yes, unless you say “just find one for me”.
+          </p>
+          <p>
+            After the install, it puts your colors and type into the library and checks that it works. You also get a page in your own project that shows every component you now have.
           </p>
         </section>
 
         <section>
           <h2>The libraries</h2>
           <p>
-            {free} of the {LIBRARIES.length} are free. The rest have free parts and charge for more. Most of them need React, and {withoutReactNames} work without it.
+            The catalog has more than 1,100 UI libraries, and most of them are free. They cover websites and apps, from React, Vue, Svelte and Angular to Flutter, SwiftUI and plain HTML.
           </p>
           <p>
-            If you would rather choose yourself, you can compare them all in the <Link href="/library">library</Link> or read more in the <Link href="/docs">docs</Link>.
+            If you would rather choose yourself, you can see and compare them all in the <Link href="/library">library</Link>. The <Link href="/docs">docs</Link> explain the rest.
           </p>
         </section>
 
         <section>
           <h2>Free and open source</h2>
           <p>
-            findui costs nothing to use. The code is on <a href={REPO_URL}>GitHub</a> under the MIT license, so you can use it, change it and share it. If you find a bug or know a UI library that should be here, <a href={`${REPO_URL}/issues`}>open an issue</a>.
+            findui costs nothing to use. The code is on <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a> under the MIT license, so you can use it, change it and share it. If you find a bug or know a UI library that should be here, <a href={`${REPO_URL}/issues`}>open an issue</a>.
           </p>
         </section>
 
