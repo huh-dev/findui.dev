@@ -13,7 +13,7 @@
 
 </div>
 
-Ask a coding agent for a UI library and it often picks one it remembers, not the one that fits. findui gives it a catalog of more than 1,100 UI libraries and a way to choose between them. The agent reads your project and the design you want, suggests a library, and waits for your yes before it installs anything.
+Ask a coding agent for a UI library and it often picks one it remembers, not the one that fits. findui gives it a catalog of more than 1,100 UI libraries and a way to choose between them. The agent reads your project and the design you want, shows you the libraries that fit best, and installs the one you choose.
 
 ## Quick start
 
@@ -34,7 +34,9 @@ Our colors and type are in DESIGN.md.
 It has to be free.
 ```
 
-Add `-g` to the install command to have the skill in all your projects. To get the newest version, run `npx skills update findui`.
+In a hurry? Say "just find one for me", and the agent chooses and installs it without showing you the options first. It still asks if the library costs money or replaces one you already use.
+
+Add `-g` to the install command to have the skill in all your projects. To get the newest version, run `npx skills update findui`. Your agent tells you when there is one.
 
 Don't want to install anything? Copy the prompt from [findui.dev](https://findui.dev) and paste it into your agent.
 
@@ -43,8 +45,9 @@ Don't want to install anything? Copy the prompt from [findui.dev](https://findui
 1. **Reads your project.** The framework and its version, the styling, and any UI library you already use.
 2. **Understands the design.** From your words, a `DESIGN.md`, a spec, a screenshot, a website, a Figma file or design tokens.
 3. **Searches the catalog.** It only looks at libraries that work in your framework.
-4. **Shows you its pick.** With the reason, the price and the downside, and up to two real alternatives.
-5. **Installs it after your yes.** It follows the library's own setup steps, applies your colors and type, and checks that it works.
+4. **Shows you the options.** Its pick and up to two real alternatives, with the reason, the price, the downside and a link to pictures of each. Say what you would change, and it searches again.
+5. **Installs the one you choose.** Nothing is installed before your yes, unless you told it to just find one for you. It follows the library's own setup steps, applies your colors and type, and checks that it works.
+6. **Shows you your components.** You get a page in your own project, at `/components`, with every component you now have in your colors. It stays out of production.
 
 The libraries are not stored in the [skill](skills/findui/SKILL.md). It reads the catalog each time, so new libraries show up without an update.
 
