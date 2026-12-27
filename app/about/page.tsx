@@ -8,9 +8,14 @@ import { Trio } from '@/components/characters/Trio'
 import { Footer } from '@/components/footer/Footer'
 import tag from '@/components/library/most-used.module.css'
 import { REPO_URL, SPONSOR_URL } from '@/lib/github'
+import { LIBRARY_COUNT, pageMetadata } from '@/lib/seo'
 import s from './about.module.css'
 
-export const metadata: Metadata = { title: 'About', description: 'What findui is, who maintains it and how to sponsor it.' }
+export const metadata: Metadata = pageMetadata({
+  title: 'About',
+  description: 'findui helps your coding agent find the UI library that fits your project and design. Read how it picks, what is in the catalog and who maintains it.',
+  path: '/about',
+})
 
 const PROJECTS = [
   {
@@ -64,7 +69,7 @@ export default function AboutPage() {
         <section>
           <h2>The libraries</h2>
           <p>
-            The catalog has more than 1,100 UI libraries, and most of them are free. They cover websites and apps, from React, Vue, Svelte and Angular to Flutter, SwiftUI and plain HTML.
+            The catalog has {LIBRARY_COUNT} UI libraries, and most of them are free. They cover websites and apps, from React, Vue, Svelte and Angular to Flutter, SwiftUI and plain HTML.
           </p>
           <p>
             If you would rather choose yourself, you can see and compare them all in the <Link href="/library">library</Link>. The <Link href="/docs">docs</Link> explain the rest.

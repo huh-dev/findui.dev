@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import { LIBRARIES, type LibraryId } from '@/lib/libraries'
+import type { LibraryId } from '@/lib/libraries'
+import { LIBRARY_COUNT } from '@/lib/seo'
 import s from './home.module.css'
 import { useTurns } from './use-turns'
 
@@ -49,7 +50,7 @@ export function Headline() {
         </span>
       </h1>
       <p className={`${s.lede} ${s.arrives}`} style={order(4)}>
-        {LIBRARIES.length} libraries compared: what each one is good at, what it needs and when to skip it.
+        {LIBRARY_COUNT[0].toUpperCase() + LIBRARY_COUNT.slice(1)} libraries compared: what each one is good at, what it needs and when to skip it.
       </p>
     </>
   )

@@ -11,8 +11,11 @@ import s from '@/components/library/library.module.css'
 import { LibraryCard } from '@/components/library/LibraryCard'
 import { MostUsed } from '@/components/library/MostUsed'
 import { Picture } from '@/components/library/Picture'
+import { JsonLd } from '@/components/JsonLd'
 import { getLibraryPage, type Group } from '@/lib/catalog/browse'
 import { libraryAddress, NEEDS } from '@/lib/catalog/filters'
+import { PICTURE, pictureUrl } from '@/lib/catalog/picture-sizes'
+import { pageMetadata, SITE_URL } from '@/lib/seo'
 
 /** How the catalog says that the install line is for one of several frameworks. */
 const OWN_PACKAGE = 'The package for your framework'
@@ -20,13 +23,27 @@ const OWN_PACKAGE = 'The package for your framework'
 const inWords = new Intl.ListFormat('en')
 const partName = (part: string) => NEEDS.find(({ value }) => value === part)?.label ?? 'Buttons and basics'
 
+/** What people call a library that is made for one thing. */
+const KINDS: Readonly<Partial<Record<string, string>>> = { charts: 'chart library', tables: 'table library' }
+const MOST_IN_TITLE = 2
+
 type Props = { params: Promise<{ id: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getLibraryPage((await params).id)
   if (!found) return { title: 'No library here' }
-  const { name, fit, groups } = found.library
-  return { title: name, description: `${fit}. A UI library for ${inWords.format(groups.flatMap(({ frameworks }) => frameworks.map(({ id, name }) => (id === 'html' ? 'any website' : name))))}.` }
+  const { id, name, fit, groups, role, covers, price, skip, pictures } = found.library
+  const named = groups.map(({ frameworks }) => frameworks.map((framework) => (framework.id === 'html' ? 'any website' : framework.name)))
+  const kind = (role === 'addition' && covers.length === 1 && covers[0] && KINDS[covers[0]]) || 'UI library'
+  // Next.js and the others that come with React only make the title longer.
+  const main = named.flatMap(([first]) => first ?? [])
+  const cover = pictures[0]?.light ?? pictures[0]?.dark
+  return pageMetadata({
+    title: main.length > 0 && main.length <= MOST_IN_TITLE ? `${name}: ${kind} for ${inWords.format(main)}` : `${name}: ${kind}`,
+    description: `${fit}. Works with ${inWords.format(named.flat())}. Price: ${price}. Not for: ${skip}.`,
+    path: `/library/${id}`,
+    ...(cover && { image: { url: pictureUrl(cover), width: PICTURE.width, height: PICTURE.height, alt: `Parts from ${name}` } }),
+  })
 }
 
 function WorksWith({ groups }: { groups: readonly Group[] }) {
@@ -54,8 +71,10 @@ export default async function LibraryPage({ params }: Props) {
   const [cover, ...others] = pictures
   const needed = needs.filter((need) => need !== OWN_PACKAGE)
   const first = groups[0]?.frameworks[0]
+  const crumbs = [{ name: 'Library', path: '/library' }, ...(first ? [{ name: first.name, path: libraryAddress({ framework: first.id }) }] : []), { name, path: `/library/${library.id}` }]
   return (
     <div className={shell.page}>
+      <JsonLd data={{ '@type': 'BreadcrumbList', itemListElement: crumbs.map(({ name, path }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${path}` })) }} />
       <TopBar current="library" />
       <main id="main" className={s.main}>
         <nav aria-label="Breadcrumb" className={s.crumbs}>
