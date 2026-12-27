@@ -1,0 +1,163 @@
+/* The libraries by framework, below the pictures. */
+.more {
+  margin-top: 72px;
+  scroll-margin-top: 24px;
+}
+
+.more :is(h2, h3) {
+  font-family: 'Quicksand Variable', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.more h2 {
+  font-size: 22px;
+}
+
+.more > p {
+  margin: 6px 0 20px;
+  color: var(--c-soft);
+  font-size: 15px;
+}
+
+.group {
+  border-top: 1px solid var(--c-line);
+}
+
+.group:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.group summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.group summary::-webkit-details-marker {
+  display: none;
+}
+
+.group summary:focus-visible,
+.group :is(a, button):focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+.group h3 {
+  flex: none;
+  font-size: 17px;
+}
+
+.group summary > p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--c-soft);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group summary > span {
+  flex: none;
+  margin-left: auto;
+  color: var(--c-soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.group summary > span::after {
+  margin-left: 10px;
+  content: '+';
+}
+
+.group[open] summary > span::after {
+  content: '−';
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 28px 24px;
+  padding: 8px 0 32px;
+}
+
+.group li {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.group a {
+  font-weight: 600;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+}
+
+.group li p {
+  margin-top: 4px;
+  color: var(--c-soft);
+}
+
+.group li .small {
+  margin-top: 2px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.group code {
+  display: block;
+  margin-top: 8px;
+  color: var(--c-soft);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  padding: 8px 0 32px;
+  color: var(--c-soft);
+  font-size: 15px;
+}
+
+.note button {
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: underline var(--accent-text) 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The names start at the same place in every row. */
+@media (min-width: 560px) {
+  .group h3 {
+    min-width: 176px;
+  }
+}
+
+/* The names go under the framework, because there is no room next to it. */
+@media (max-width: 559px) {
+  .group summary {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px 16px;
+    padding: 12px 0;
+  }
+
+  .group summary > p {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
