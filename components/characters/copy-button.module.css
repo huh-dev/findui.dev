@@ -92,36 +92,11 @@
   box-shadow: 0 0 0 1px rgb(127 127 127 / 0.35);
 }
 
-.labels {
-  display: grid;
-  justify-items: start;
-}
-
-.labels > span {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transition: opacity 150ms;
-}
-
-.labels > [data-shown='true'] {
-  opacity: 1;
-}
-
 @media (max-width: 699px) {
   .button {
     height: 58px;
     font-size: 19px;
   }
-}
-
-.small {
-  height: 52px;
-  font-size: 18px;
-}
-
-.small .face {
-  gap: 10px;
-  padding: 0 26px 0 22px;
 }
 
 /* Movement is extra. Without it the shine and the logos stay where they are. */
@@ -160,12 +135,5 @@
       --rise: 34px;
       --tilt: 7deg;
     }
-  }
-
-  /* Copied: they drop back in. */
-  .button[data-copied] .mark {
-    --step: 22px;
-    --rise: -10px;
-    transition: transform 220ms var(--ease-out);
   }
 }

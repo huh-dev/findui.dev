@@ -11,15 +11,14 @@ const follow = ({ currentTarget, clientX, pointerType }: PointerEvent<HTMLButton
 }
 
 type Props = ComponentProps<'button'> & {
-  small?: boolean
   /** Shows library logos behind the top edge. */
   pocket?: boolean
 }
 
 /** The blue pill with the logo's gloss. */
-export function GlossButton({ small, pocket, className, children, ...rest }: Props) {
+export function GlossButton({ pocket, className, children, ...rest }: Props) {
   return (
-    <button type="button" className={cn(s.button, small && s.small, className)} onPointerMove={follow} {...rest}>
+    <button type="button" className={cn(s.button, className)} onPointerMove={follow} {...rest}>
       {pocket && <Pocket />}
       <span className={s.face}>{children}</span>
     </button>
