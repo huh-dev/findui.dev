@@ -4,6 +4,7 @@ import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import Link from 'next/link'
 import { useRef } from 'react'
+import { useThemeChange } from '@/components/theme-change/use-theme-change'
 import { useMounted } from '@/lib/hooks/use-mounted'
 import { Logo } from './Logo'
 import s from './shell.module.css'
@@ -17,12 +18,18 @@ const PAGES = [
 ] as const
 
 function ThemeButton() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const changeTheme = useThemeChange()
   // The theme is only known in the browser, so the first render has to match the server's.
   const dark = useMounted() && resolvedTheme === 'dark'
   return (
-    <button type="button" className={s.theme} onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-      {dark ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+    <button
+      type="button"
+      className={s.theme}
+      onClick={(event) => changeTheme(dark ? 'light' : 'dark', event.currentTarget)}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      {dark ? <Moon size={16} aria-hidden="true" data-theme-icon /> : <Sun size={16} aria-hidden="true" data-theme-icon />}
     </button>
   )
 }

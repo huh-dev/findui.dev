@@ -1,0 +1,45 @@
+/* Light and dark: the new theme spreads out in a circle from the button. use-theme-change.ts marks <html> and says
+   where the circle starts and how far it has to reach. */
+
+[data-theme-change]::view-transition-old(root),
+[data-theme-change]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Reduced motion: one short fade. */
+[data-theme-change]::view-transition-new(root) {
+  animation: theme-fade 150ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme-change]::view-transition-new(root) {
+    animation: theme-spread 520ms cubic-bezier(0.45, 0, 0.15, 1) both;
+  }
+
+  [data-theme-change='spread'] [data-theme-icon] {
+    animation: theme-icon 420ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes theme-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(var(--theme-reach) at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes theme-icon {
+  from {
+    transform: rotate(-90deg) scale(0.4);
+  }
+}

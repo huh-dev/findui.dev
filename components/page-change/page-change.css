@@ -19,12 +19,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The top bar stays put and its underline glides to the new page's link. A bar that is scrolled away fades instead. */
-  :root:not([data-page-scrolled]) [data-top-bar] {
+  /* The top bar stays put and its underline glides to the new page's link. A bar that is scrolled away fades instead.
+     Switching between light and dark is a transition too (components/theme-change), and there the bar belongs to the page. */
+  :root:not([data-page-scrolled], [data-theme-change]) [data-top-bar] {
     view-transition-name: top-bar;
   }
 
-  :root:not([data-page-scrolled]) [data-top-bar] nav a[aria-current]::after {
+  :root:not([data-page-scrolled], [data-theme-change]) [data-top-bar] nav a[aria-current]::after {
     view-transition-name: top-bar-line;
   }
 
