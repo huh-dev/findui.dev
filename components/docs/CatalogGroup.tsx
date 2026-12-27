@@ -1,44 +1,9 @@
 import Link from 'next/link'
-import { CodeBlock } from '@/components/characters/CodeBlock'
 import { getCatalog } from '@/lib/catalog'
 import { LOOKS } from '@/lib/catalog/design'
 import type { Framework } from '@/lib/catalog/schema'
 import { hasDatabase } from '@/lib/db'
 import { Facts, Group, Section } from './Section'
-
-const ADDRESS = 'https://findui.dev/api/catalog'
-
-const CALLS = `# Every framework, with the ids of its libraries
-curl "${ADDRESS}"
-
-# Every library that works in one framework
-curl "${ADDRESS}?framework=nuxt"
-
-# Only the ones with tables and dates that look minimal or dense
-curl "${ADDRESS}?framework=nuxt&covers=tables,dates&looks=minimal,dense"`
-
-const ENTRY = `{
-  "id": "nuxt-ui",
-  "name": "Nuxt UI",
-  "fit": "Full Tailwind set for Vue and Nuxt, with AI chat parts",
-  "frameworks": ["vue"],
-  "needs": ["Vue 3", "Tailwind CSS 4"],
-  "price": "Free, MIT",
-  "install": "npm install @nuxt/ui tailwindcss",
-  "skip": "Projects without Tailwind CSS",
-  "check": "UApp wraps the app and a UButton is green",
-  "site": "ui.nuxt.com",
-  "package": "@nuxt/ui",
-  "role": "foundation",
-  "style": "Green accents, thin borders, medium corners, small type and slate dark mode",
-  "looks": ["minimal"],
-  "finish": "finished",
-  "restyle": "easy",
-  "motion": "subtle",
-  "covers": ["basics", "forms", "dates", "overlays", "navigation", "tables", "chat", "marketing", "media", "files"],
-  "mostUsed": true,
-  "pictures": []
-}`
 
 /** The same meanings as in prompts/fill-catalog.md. */
 const LOOK_MEANS: Record<(typeof LOOKS)[number], string> = {
@@ -74,7 +39,7 @@ async function getFrameworkIds() {
     .filter(({ ids }) => ids.length > 0)
 }
 
-/** What the catalog holds and how to read it. It never lists the libraries themselves: those are on /library. */
+/** What the catalog holds. It never lists the libraries themselves: those are on /library. */
 export async function CatalogGroup() {
   const frameworkIds = await getFrameworkIds()
   return (
@@ -126,23 +91,6 @@ export async function CatalogGroup() {
             [<code key="finish">finish</code>, 'unstyled has no look, neutral is a plain base, finished looks complete', 'finish'],
             [<code key="restyle">restyle</code>, 'How well it takes on your own look: easy, some or hard', 'restyle'],
             [<code key="motion">motion</code>, 'How much it moves: none, subtle or lots', 'motion'],
-          ]}
-        />
-      </Section>
-      <Section
-        id="api"
-        example={
-          <>
-            <CodeBlock code={CALLS} label="the API calls" />
-            <CodeBlock tall code={ENTRY} label="the example library" />
-          </>
-        }
-      >
-        <p>The catalog is open to read, without an account or a key. It answers in JSON, and each library looks like the one here.</p>
-        <Facts
-          rows={[
-            [<code key="404">404</code>, 'The framework id does not exist', '404'],
-            [<code key="503">503</code>, 'The catalog is not available right now. Try again later', '503'],
           ]}
         />
       </Section>

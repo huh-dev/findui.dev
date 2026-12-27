@@ -26,7 +26,6 @@ export const TOPICS: readonly Topic[] = [
   { id: 'frameworks', group: 'catalog', title: 'Frameworks', words: 'react next vue svelte html mobile desktop without id' },
   { id: 'entry', group: 'catalog', title: 'What each library says', words: 'fields needs price skip role' },
   { id: 'design', group: 'catalog', title: 'Design words', words: 'looks finish restyle motion style theme' },
-  { id: 'api', group: 'catalog', title: 'Read it yourself', words: 'api json curl endpoint fetch' },
   { id: 'suggest', group: 'project', title: 'Suggest a library', words: 'add contribute missing submit' },
   { id: 'license', group: 'project', title: 'License', words: 'licence commercial' },
   { id: 'help', group: 'project', title: 'Get help', words: 'contact support bug' },
