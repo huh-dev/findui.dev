@@ -1,0 +1,52 @@
+'use client'
+
+import { Moon, Sun } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import Link from 'next/link'
+import { useRef } from 'react'
+import { useMounted } from '@/lib/hooks/use-mounted'
+import { Logo } from './Logo'
+import s from './shell.module.css'
+import { StarButton } from './StarButton'
+import { useGaze } from './use-gaze'
+
+const PAGES = [
+  { id: 'library', name: 'Library' },
+  { id: 'docs', name: 'Docs' },
+  { id: 'about', name: 'About' },
+] as const
+
+function ThemeButton() {
+  const { resolvedTheme, setTheme } = useTheme()
+  // The theme is only known in the browser, so the first render has to match the server's.
+  const dark = useMounted() && resolvedTheme === 'dark'
+  return (
+    <button type="button" className={s.theme} onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+      {dark ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+    </button>
+  )
+}
+
+export function TopBar({ current }: { current?: (typeof PAGES)[number]['id'] }) {
+  const bar = useRef<HTMLElement>(null)
+  useGaze(bar)
+  return (
+    <header ref={bar} className={s.bar} data-top-bar>
+      <Link href="/" className={s.logo} aria-label="findui, home">
+        <Logo />
+        <span>findui</span>
+      </Link>
+      <nav aria-label="Primary" className={s.links}>
+        {PAGES.map(({ id, name }) => (
+          <Link key={id} href={`/${id}`} aria-current={current === id ? 'page' : undefined}>
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <div className={s.right}>
+        <StarButton />
+        <ThemeButton />
+      </div>
+    </header>
+  )
+}

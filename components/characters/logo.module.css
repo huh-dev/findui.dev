@@ -1,0 +1,41 @@
+/* The logo's own motion, apart from the characters'. --look-x and --look-y come from use-gaze, from -1 to 1. */
+/* The link around it takes the pointer, so the logo never blocks the button it flies to. See press-start. */
+.logo {
+  pointer-events: none;
+}
+
+.pupil {
+  transform: translate(calc(var(--look-x, 0) * var(--reach) * 1px), calc(var(--look-y, 0) * var(--reach) * 1px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pupil {
+    transition: transform 180ms ease-out;
+  }
+
+  .eye {
+    animation: idle 5.2s infinite;
+  }
+
+  /* Pointing at the logo makes it blink. */
+  a:hover > .logo .eye {
+    animation: blink 300ms 80ms ease-out;
+  }
+}
+
+@keyframes idle {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
+}
