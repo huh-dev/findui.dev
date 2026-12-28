@@ -1,31 +1,23 @@
 'use client'
 
-import { Check, Plus, Search, SlidersHorizontal, X } from 'lucide-react'
-import dynamic from 'next/dynamic'
+import { Search, SlidersHorizontal, X } from 'lucide-react'
 import Link from 'next/link'
-import { useRef, useState, type ReactNode } from 'react'
-import type { Choices, Listed } from '@/lib/catalog/browse'
+import { useRef, type ReactNode } from 'react'
+import type { Choices } from '@/lib/catalog/browse'
 import { libraryAddress, LONGEST_SEARCH, type Filters } from '@/lib/catalog/filters'
-import a from './add/add.module.css'
 import s from './browse.module.css'
 import { FilterGroup } from './FilterGroup'
 import f from './filters.module.css'
 import { FrameworkFilter } from './FrameworkFilter'
-import { LibraryRow } from './LibraryRow'
 import { OrderMenu } from './OrderMenu'
 import { useFilters } from './use-filters'
 import { usePhonePanel } from './use-phone-panel'
-
-/** Only the owner's browser loads it. */
-const AddPanel = dynamic(() => import('./add/AddPanel'))
 
 type Props = {
   /** What the address says. */
   filters: Filters
   choices: Choices
   found: number
-  /** Whether this is the owner, who can add libraries. The server checks it again for everything the panel does. */
-  owner: boolean
   /** The libraries that fit. */
   children: ReactNode
 }
@@ -56,15 +48,10 @@ function Change({ label, filters, change, onChoose, className, children }: Chang
 }
 
 /** The filters next to the libraries. They stay in view while the libraries scroll. */
-export function Browse({ filters, choices, found, owner, children }: Props) {
+export function Browse({ filters, choices, found, children }: Props) {
   const { shown, text, pending, top, go, search } = useFilters(filters)
   const { open, setOpen, close, panel, button, onKeyDown } = usePhonePanel()
   const count = useRef<HTMLParagraphElement>(null)
-  const [adding, setAdding] = useState(false)
-  // It loads when it is opened the first time, and then it stays.
-  const [everAdding, setEverAdding] = useState(false)
-  const [added, setAdded] = useState<Listed | null>(null)
-  const addedTitle = useRef<HTMLParagraphElement>(null)
 
   const labelOf = (field: keyof Choices, value: string) => choices[field].find((choice) => choice.value === value)?.label ?? value
   const framework = choices.framework.flatMap((choice) => [choice, ...choice.more]).find(({ value }) => value === shown.framework)
@@ -148,52 +135,10 @@ export function Browse({ filters, choices, found, owner, children }: Props) {
             {chosen.length > 0 ? `Filters (${chosen.length})` : 'Filters'}
           </button>
           <OrderMenu filters={shown} only={choices.only} onOrder={(sort) => go({ sort })} onOnly={(value) => go({ only: toggle(shown.only, value) })} />
-          {owner && (
-            <button
-              type="button"
-              className={a.toggle}
-              aria-expanded={adding}
-              onClick={() => {
-                setAdding(!adding)
-                setEverAdding(true)
-                setAdded(null)
-              }}
-            >
-              <Plus aria-hidden size={17} strokeWidth={2.4} />
-              {adding ? 'Close' : 'Add'}
-            </button>
-          )}
           {/* The menu is not part of the form, and the form is what a browser without JavaScript sends. */}
           {shown.sort !== 'used' && <input type="hidden" name="sort" value={shown.sort} />}
           {shown.only.length > 0 && <input type="hidden" name="only" value={shown.only.join(',')} />}
         </div>
-        {owner && everAdding && (
-          <AddPanel
-            open={adding}
-            frameworks={choices.framework}
-            onAdded={(library) => {
-              setAdding(false)
-              setAdded(library)
-              // The button that was pressed is gone.
-              requestAnimationFrame(() => {
-                addedTitle.current?.focus({ preventScroll: true })
-                // Above the panel, so its closing does not move it.
-                if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView()
-              })
-            }}
-          />
-        )}
-        {added && (
-          <div className={a.added}>
-            <p ref={addedTitle} tabIndex={-1}>
-              <Check aria-hidden size={16} />
-              {added.name} is in the library
-            </p>
-            <ul>
-              <LibraryRow library={added} />
-            </ul>
-          </div>
-        )}
         <div className={s.chosen}>
           <p ref={count} role="status" tabIndex={-1}>
             {libraries}

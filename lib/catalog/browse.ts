@@ -228,12 +228,6 @@ export async function browse(asked: Filters) {
 
 export type Choices = Awaited<ReturnType<typeof browse>>['choices']
 
-/** One library the way the list shows it. Null when there is none with this id. */
-export async function getListed(id: string) {
-  const entry = (await load()).entries.find((one) => one.id === id)
-  return entry ? toListed(entry) : null
-}
-
 /** For the sitemap: the id of everything that has its own page. */
 export async function getAllIds() {
   const { groups, entries } = await load()

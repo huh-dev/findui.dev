@@ -2,7 +2,7 @@
    The names are <library>-<part>.webp and <library>-<part>-dark.webp, or .png. Part 1 is the cover.
    Local: pnpm pictures:push            all of them
           pnpm pictures:push magic arc  only these
-   Live:  FINDUI_API_KEY=<the key of the live server> pnpm pictures:push https://findui.dev */
+   Live:  pnpm pictures:push https://findui.dev magic, with the key of the live server as FINDUI_LIVE_API_KEY in .env */
 import { readdir, readFile } from 'node:fs/promises'
 
 const FOLDER = new URL('../pictures/', import.meta.url)
@@ -16,8 +16,9 @@ const base = new URL(isAddress ? first : 'http://localhost:3000')
 const wanted = isAddress ? rest : process.argv.slice(2)
 const isLocal = ['localhost', '127.0.0.1'].includes(base.hostname)
 if (base.protocol !== 'https:' && !isLocal) throw new Error('Use https, because the key is sent along')
-const key = process.env.FINDUI_API_KEY
-if (!key) throw new Error('Set FINDUI_API_KEY')
+const name = isLocal ? 'FINDUI_API_KEY' : 'FINDUI_LIVE_API_KEY'
+const key = process.env[name]
+if (!key) throw new Error(`Set ${name}`)
 
 const queue = (await readdir(FOLDER)).flatMap((file) => {
   const { library, part, dark } = file.match(NAME)?.groups ?? {}
