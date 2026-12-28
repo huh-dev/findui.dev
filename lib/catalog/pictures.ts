@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import type { RowDataPacket } from 'mysql2/promise'
 import sharp from 'sharp'
-import { getPool, inTransaction } from '@/lib/db'
+import { getPool } from '@/lib/db'
 import { mediaUrl, putMedia } from '@/lib/media'
 import { PICTURE, type LibraryPicture } from './picture-sizes'
 
@@ -51,43 +51,15 @@ async function prepare(file: Buffer) {
   }
 }
 
-/** Puts one picture in the bucket, and says where it is. The name has its content in it, so a new picture never replaces an old file. */
-async function store(id: string, part: string, theme: string, { large, small }: { large: Buffer; small: Buffer }) {
-  const path = `libraries/${id}/${part}-${theme}-${createHash('sha256').update(large).digest('hex').slice(0, 12)}`
-  await Promise.all([
-    putMedia(`${path}-${PICTURE.width}.webp`, large, 'image/webp'),
-    putMedia(`${path}-${PICTURE.small}.webp`, small, 'image/webp'),
-  ])
-  return path
-}
-
 /** Puts one picture in the bucket and points the library at it. The old file stays, because a page that is open can still ask for it. */
 export async function savePicture(id: string, part: string, theme: string, file: Buffer) {
   const files = await prepare(file)
   if (typeof files === 'string') return { ok: false, error: files } as const
-  const path = await store(id, part, theme, files)
+  const path = `libraries/${id}/${part}-${theme}-${createHash('sha256').update(files.large).digest('hex').slice(0, 12)}`
+  await Promise.all([
+    putMedia(`${path}-${PICTURE.width}.webp`, files.large, 'image/webp'),
+    putMedia(`${path}-${PICTURE.small}.webp`, files.small, 'image/webp'),
+  ])
   await getPool().query('INSERT INTO library_pictures (library_id, part, theme, path) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE path = VALUES(path)', [id, Number(part), theme, path])
   return { ok: true, picture: `${mediaUrl(path)}-${PICTURE.width}.webp` } as const
-}
-
-/** Gives a library these pictures and no others, with the cover first. Says what went wrong, and then it keeps the ones it had. */
-export async function replacePictures(id: string, pictures: readonly Readonly<Record<(typeof THEMES)[number], Buffer | null>>[]) {
-  const wanted = pictures.flatMap((picture, i) => THEMES.flatMap((theme) => (picture[theme] ? [{ part: String(i + 1), theme, file: picture[theme] }] : [])))
-  try {
-    const rows = await Promise.all(
-      wanted.map(async ({ part, theme, file }) => {
-        const files = await prepare(file)
-        if (typeof files === 'string') throw new Error(files)
-        return [id, Number(part), theme, await store(id, part, theme, files)]
-      }),
-    )
-    await inTransaction(async (db) => {
-      await db.query('DELETE FROM library_pictures WHERE library_id = ?', [id])
-      await db.query('INSERT INTO library_pictures (library_id, part, theme, path) VALUES ?', [rows])
-    })
-    return null
-  } catch (error) {
-    console.error('The pictures were not saved', error)
-    return 'the bucket or the database did not take them'
-  }
 }

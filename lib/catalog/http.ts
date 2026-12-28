@@ -1,15 +1,17 @@
 import 'server-only'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { hasDatabase } from '@/lib/db'
-import { isSame } from '@/lib/secret'
 
 export const refuse = (status: number, ...errors: readonly string[]) => Response.json({ errors }, { status })
+
+const hash = (text: string) => createHash('sha256').update(text).digest()
 
 /** The response to send when the caller may not write. Null when it may. */
 export function forbid(request: Request) {
   const key = process.env.FINDUI_API_KEY
   if (!key) return refuse(503, 'FINDUI_API_KEY is not set on the server')
   const given = request.headers.get('authorization')?.replace(/^Bearer /i, '') ?? ''
-  return isSame(given, key) ? null : refuse(401, 'Send the header "Authorization: Bearer <FINDUI_API_KEY>"')
+  return timingSafeEqual(hash(given), hash(key)) ? null : refuse(401, 'Send the header "Authorization: Bearer <FINDUI_API_KEY>"')
 }
 
 /** Says so when the database is missing or does not answer. The details only go to the log. */
