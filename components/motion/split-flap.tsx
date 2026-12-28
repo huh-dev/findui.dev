@@ -4,8 +4,6 @@
 import { useReducedMotion } from "motion/react";
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { EASE_IN, EASE_OUT } from "@/lib/ease";
-import { useSound } from "@/lib/sound";
-import { tickSound } from "@/lib/sounds/tick";
 import { cn } from "@/lib/utils";
 
 /** The order of the flaps on every tile, like the drum of a real board. */
@@ -32,8 +30,6 @@ export interface SplitFlapProps {
   stagger?: number;
   /** Seconds before the first tile starts, to cascade several rows. Default: 0. */
   delay?: number;
-  /** Plays a soft click as flaps land. Default: false. */
-  sound?: boolean;
   /** Called once every tile has settled on `value`. */
   onSettled?: () => void;
   /** Classes merged onto the root element. */
@@ -41,10 +37,6 @@ export interface SplitFlapProps {
   /** Classes merged onto every tile, for size, colour and radius. */
   tileClassName?: string;
 }
-
-// Shortest gap between two clicks, so a whole row landing at once reads as
-// a rattle instead of one loud burst.
-const SOUND_GAP_MS = 28;
 
 function toEasing(curve: readonly number[]) {
   return `cubic-bezier(${curve.join(", ")})`;
@@ -105,7 +97,6 @@ type TileProps = TileOptions & {
   initial: string;
   target: string;
   className?: string;
-  onFlip: () => void;
   onSettled: () => void;
 };
 
@@ -162,7 +153,6 @@ function Tile({
   initial,
   target,
   className,
-  onFlip,
   onSettled,
   characters,
   maxFlips,
@@ -186,13 +176,12 @@ function Tile({
   const shown = useRef(initial);
   const goal = useRef(target);
   const running = useRef(false);
-  const options = useRef<TileOptions & { onFlip: () => void; onSettled: () => void }>({
+  const options = useRef<TileOptions & { onSettled: () => void }>({
     characters,
     maxFlips,
     flipDuration,
     startDelay,
     reduceMotion,
-    onFlip,
     onSettled,
   });
   useLayoutEffect(() => {
@@ -202,7 +191,6 @@ function Tile({
       flipDuration,
       startDelay,
       reduceMotion,
-      onFlip,
       onSettled,
     };
   });
@@ -325,7 +313,6 @@ function Tile({
         await flipOnce(shown.current, next, next === goal.current, step++);
         if (cancelled) return;
         shown.current = next;
-        options.current.onFlip();
       }
       running.current = false;
       stop.current = null;
@@ -394,7 +381,6 @@ export function SplitFlap({
   flipDuration = 0.08,
   stagger = 0.03,
   delay = 0,
-  sound = false,
   onSettled,
   className,
   tileClassName,
@@ -403,15 +389,6 @@ export function SplitFlap({
   const size = length ?? value.length;
   const text = layout(value, size, align);
   const start = layout(initialValue ?? value, size, align);
-
-  const playTick = useSound(tickSound, { enabled: sound, volume: 0.5 });
-  const lastTick = useRef(0);
-  const onFlip = useCallback(() => {
-    const now = performance.now();
-    if (now - lastTick.current < SOUND_GAP_MS) return;
-    lastTick.current = now;
-    playTick();
-  }, [playTick]);
 
   // Counts tiles still moving toward the current text, so `onSettled`
   // fires once per change, after the last tile lands.
@@ -456,7 +433,6 @@ export function SplitFlap({
             flipDuration={flipDuration}
             startDelay={delay + index * stagger}
             reduceMotion={reduceMotion}
-            onFlip={onFlip}
             onSettled={settlerFor(index)}
           />
         ))}

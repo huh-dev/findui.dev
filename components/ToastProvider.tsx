@@ -3,14 +3,14 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 import Toast from '@/components/arc/toast/toast'
 
-type Show = (title: string, description?: string) => void
+type Show = (title: string, failure?: string) => void
 
-/** One app-wide toast (uiarc), for short confirmations such as "Link copied". */
+/** One app-wide toast (uiarc), for short confirmations such as "Link copied". With a `failure`, which says why it did not work, it looks like an error. */
 const ToastContext = createContext<Show>(() => {})
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<{ id: number; title: string; description?: string } | null>(null)
-  const show = useCallback<Show>((title, description) => setToast({ id: Date.now(), title, description }), [])
+  const [toast, setToast] = useState<{ id: number; title: string; failure?: string } | null>(null)
+  const show = useCallback<Show>((title, failure) => setToast({ id: Date.now(), title, failure }), [])
   return (
     <ToastContext value={show}>
       {children}
@@ -22,7 +22,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <Toast
             key={toast.id}
             title={toast.title}
-            description={toast.description}
+            description={toast.failure}
+            failed={toast.failure !== undefined}
             duration={3200}
             onOpenChange={open => !open && setToast(null)}
           />

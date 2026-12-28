@@ -9,9 +9,9 @@ import halves from './halves.module.css'
 import s from './home.module.css'
 
 type Props = {
-  /** The characters come out of it. */
+  /** The cards of the wall come out of it. */
   button: RefObject<HTMLButtonElement | null>
-  onCopied: (from: DOMRect) => void
+  onCopied: () => void
 }
 
 /** The one action on the front page. The button splits into two halves: the skill, and the prompt without it.

@@ -7,8 +7,7 @@ import { MOODS } from './moods'
 import { stickerPaint } from './sticker'
 
 /** What the drawings show. The characters only decorate this site. */
-export const KINDS = ['design', 'code', 'developer'] as const
-export type Kind = (typeof KINDS)[number]
+export type Kind = 'design' | 'code' | 'developer'
 
 const ICONS: Readonly<Record<Kind, readonly Icon[]>> = { design: DESIGN_ICONS, code: CODE_ICONS, developer: DEVELOPER_ICONS }
 
@@ -27,6 +26,3 @@ export function characterFor(kind: Kind, name: string): Character {
   const paint = stickerPaint(`s${hash(seed)}`)
   return { name: name.trim(), className: `is-${mood}`, svg: paint.finish(icon.draw(paint, colors, mood)) }
 }
-
-/** The drawing without motion, for measuring its shape. */
-export const stillSvg = ({ svg }: Character) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}" width="128" height="128">${svg}</svg>`

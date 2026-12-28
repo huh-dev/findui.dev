@@ -10,7 +10,7 @@
   display: none;
 }
 
-/* Far behind the pile. The drawing itself is in shell.module.css. */
+/* Far behind the wall. The drawing itself is in shell.module.css. */
 .mountain {
   --size: max(100vw, 1100px);
   position: absolute;
@@ -117,7 +117,7 @@
   margin-top: 64px;
 }
 
-/* The open halves lie over the pile. Around them the characters can still be picked up. */
+/* The open halves lie over the wall. Around them the cards still catch the pointer. */
 .main:has([data-open]) {
   z-index: 4;
   pointer-events: none;
@@ -143,46 +143,6 @@
   transform: scaleX(-1);
 }
 
-/* The pile lies over the page but only the characters catch the pointer. */
-.field {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.piece {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 24%;
-  cursor: grab;
-  pointer-events: auto;
-  /* Above the page until it comes out of the button. */
-  transform: translateY(-300px);
-  transform-origin: 0 0;
-  touch-action: none;
-  user-select: none;
-  will-change: transform;
-}
-
-.field:not([data-ready]) .piece {
-  pointer-events: none;
-}
-
-.piece:active {
-  z-index: 1;
-  cursor: grabbing;
-}
-
-/* On a phone the pile is big and each character small: they act out their mood and blink, and the small parts hold still. */
-@media (max-width: 699px) {
-  .field .piece :global(.ch) :not(:global(.eye)) {
-    animation: none;
-  }
-}
-
 @media (max-width: 699px) {
   .main {
     padding-top: clamp(80px, 15svh, 150px);
@@ -201,7 +161,7 @@
   }
 }
 
-/* On the smallest phones the pile is as high as the button, which has to stay in front to be pressed. */
+/* On the smallest phones the wall is as high as the button, which has to stay in front to be pressed. */
 @media (max-width: 699px) and (max-height: 620px) {
   .main {
     z-index: 4;
@@ -247,18 +207,6 @@
 
   .turns > [data-turn='out'] {
     animation: turn-out 150ms ease-in;
-  }
-}
-
-/* Nothing travels. The settled pile fades in once. */
-@media (prefers-reduced-motion: reduce) {
-  .field {
-    opacity: 0;
-    transition: opacity 160ms;
-  }
-
-  .field[data-ready] {
-    opacity: 1;
   }
 }
 

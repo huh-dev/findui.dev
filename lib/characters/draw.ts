@@ -1,4 +1,4 @@
-/** Shared pieces for the characters. Everything is an SVG string, so the page and the outline used by the physics draw the same thing. */
+/** Shared pieces for the characters. Everything is an SVG string. */
 export const INK = '#17151A'
 export const WHITE = '#FFFFFF'
 export const ORANGE = '#FF5B3A'

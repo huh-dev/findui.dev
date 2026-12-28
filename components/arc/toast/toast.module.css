@@ -14,15 +14,20 @@
 }
 
 .icon {
+  --tone: var(--success);
   display: grid;
   width: 1.875rem;
   height: 1.875rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid color-mix(in oklab, var(--success) 24%, var(--border));
+  border: 1px solid color-mix(in oklab, var(--tone) 24%, var(--border));
   border-radius: var(--radius-pill);
-  background: color-mix(in oklab, var(--success) 10%, var(--surface));
-  color: var(--success);
+  background: color-mix(in oklab, var(--tone) 10%, var(--surface));
+  color: var(--tone);
+}
+
+.icon[data-failed] {
+  --tone: var(--down);
 }
 
 .frame {
