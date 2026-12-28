@@ -12,20 +12,16 @@ type HalfProps = {
   title: string
   about: string
   action: string
-  text: () => string
-  onCopied: (from: DOMRect) => void
+  text: string
+  onCopied: () => void
 }
 
 /** One half. All of it copies. */
 function Half({ ref, className, title, about, action, text, onCopied }: HalfProps) {
-  const own = useRef<HTMLButtonElement>(null)
-  const button = ref ?? own
-  const [copied, copy] = useCopy(text, () => {
-    if (button.current) onCopied(button.current.getBoundingClientRect())
-  })
+  const [copied, copy] = useCopy(text, onCopied)
   return (
     <>
-      <button ref={button} type="button" className={cn(s.half, className)} onClick={copy}>
+      <button ref={ref} type="button" className={cn(s.half, className)} onClick={copy}>
         <span className={s.title}>{title}</span>
         <span className={s.about}>{about}</span>
         <span className={s.go}>
@@ -41,7 +37,7 @@ function Half({ ref, className, title, about, action, text, onCopied }: HalfProp
 }
 
 function CommandLink() {
-  const [copied, copy] = useCopy(() => SKILL_COMMAND)
+  const [copied, copy] = useCopy(SKILL_COMMAND)
   return (
     <>
       {/* The hidden label keeps the width, so the row does not jump. */}
@@ -65,7 +61,7 @@ type Props = {
   pill: RefObject<HTMLButtonElement | null>
   /** They move back together. */
   closing: boolean
-  onCopied: (from: DOMRect) => void
+  onCopied: () => void
   onClose: () => void
 }
 
@@ -100,7 +96,7 @@ export function Halves({ first, pill, closing, onCopied, onClose }: Props) {
           title="Add the skill"
           about="Your agent uses it every time you need a UI library, and picks from the whole catalog."
           action="Copy for my agent"
-          text={() => SKILL_PROMPT}
+          text={SKILL_PROMPT}
           onCopied={onCopied}
         />
         <Half
@@ -108,7 +104,7 @@ export function Halves({ first, pill, closing, onCopied, onClose }: Props) {
           title="Use the prompt once"
           about="Nothing to install. Your agent looks through the catalog on findui.dev."
           action="Copy prompt"
-          text={() => ONCE_PROMPT}
+          text={ONCE_PROMPT}
           onCopied={onCopied}
         />
       </div>

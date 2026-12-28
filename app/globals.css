@@ -1,5 +1,5 @@
-/* findui. The tokens in html:root are the source of truth; the copied component libraries (uiarc in components/arc,
-   boardui in components/base, bencho, beui, evilcharts) are pointed at them, the same way shipd and buildworthyideas do it.
+/* findui. The tokens in html:root are the source of truth; the copied components (uiarc in components/arc, beui in
+   components/motion) are pointed at them, the same way shipd and buildworthyideas do it.
    The greys are neutral and --accent is the logo's blue: change them here and every library follows. */
 
 @import 'tailwindcss';
@@ -7,7 +7,6 @@
 /* Dark mode follows next-themes' data-theme attribute, not Tailwind's media query. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* `html:root` outranks the `:root[data-theme]` rules in components/arc/foundation.css, whatever the load order. */
 html:root {
   --font: 'Mona Sans Variable', system-ui, sans-serif;
   --font-code: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
@@ -35,36 +34,18 @@ html:root {
   /* uiarc */
   --background: var(--bg);
   --surface: var(--panel);
-  --surface-raised: var(--panel);
   --surface-muted: var(--panel-2);
   --foreground: var(--ink);
   --text-secondary: var(--ink-2);
   --text-muted: var(--muted);
   --border: var(--line);
-  --border-subtle: var(--line);
-  --border-strong: var(--line-2);
   --accent-strong: var(--accent-text);
-  --accent-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-foreground: var(--accent-ink);
-  --danger: var(--down);
-  --radius-control: var(--r);
   --radius-panel: 10px;
-  --radius-surface: 12px;
-  --font-display: var(--font);
-  --font-body: var(--font);
-
-  /* bencho */
-  --bencho-font-ui: var(--font);
-  --bencho-signal: var(--accent);
-  --bencho-fill-slab: var(--panel-2);
-
-  /* boardui input */
-  --input-transition-ms: 150ms;
 
   color-scheme: light;
 }
 
-/* Only the raw values change. The library tokens above are var() references, so they follow. */
+/* Only the raw values change. The uiarc tokens above are var() references, so they follow. */
 html:root[data-theme='dark'] {
   --bg: #0b0b0c;
   --panel: #131315;
@@ -75,48 +56,16 @@ html:root[data-theme='dark'] {
   --ink-2: #c6c6ca;
   --muted: #929299;
   --down: #ff8a80;
-  /* Said again because foundation.css sets its own dark accent. */
-  --accent: #256deb;
-  --accent-ink: #ffffff;
   --accent-text: #5c9bff;
 
   color-scheme: dark;
 }
 
 @theme inline {
-  /* boardui: only the tokens its files use. */
-  --color-background-tertiary-default: var(--panel-2);
-  --color-background-tertiary-hover: var(--line);
-  --color-background-tertiary-error: color-mix(in srgb, var(--down) 6%, var(--panel));
-  --color-input-disabled-background: var(--panel-2);
-  --color-input-disabled-foreground: var(--muted);
-  --color-input-disabled-text: var(--muted);
-  --color-border-button-hover: var(--line-2);
-  --color-border-button-active: var(--ink);
-  --color-border-focus-ring: var(--accent);
-  --color-accent-500: var(--accent);
-  --color-foreground-icon-secondary: var(--ink-2);
-  --color-foreground-icon-tertiary: var(--muted);
-  --color-foreground-icon-quaternary: var(--muted);
-  --color-foreground-icon-error: var(--down);
-  --color-text-primary: var(--ink);
-  --color-text-secondary: var(--ink-2);
-  --color-text-tertiary: var(--muted);
-  --color-text-error-primary: var(--down);
-  --color-text-error-placeholder: var(--down);
-  --text-body-regular: 0.875rem;
-  --text-body-regular--line-height: 1.5;
-  --text-body-medium: 0.875rem;
-  --text-body-medium--line-height: 1.5;
-  --text-body-medium--font-weight: 500;
-  --text-caption-1-medium: 0.75rem;
-  --text-caption-1-medium--line-height: 1.4;
-  --text-caption-1-medium--font-weight: 500;
   --font-sans: var(--font);
   --font-mono: var(--font-code);
-  --radius-2lg: 10px;
 
-  /* shadcn names, used by beui and evilcharts and by anything added with the shadcn CLI. */
+  /* shadcn names, used by beui and by anything added with the shadcn CLI. */
   --color-background: var(--bg);
   --color-foreground: var(--ink);
   --color-card: var(--panel);
