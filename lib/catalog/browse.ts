@@ -1,9 +1,10 @@
 import 'server-only'
 import { cache } from 'react'
 import { hasDatabase } from '@/lib/db'
-import { FEATURED, getCatalog } from '.'
+import { FEATURED, getCatalog, getNewLibraries } from '.'
 import { RESTYLES } from './design'
 import { libraryAddress, LOOK_CHOICES, NEEDS, ONLY, PRICES, type Filters, type Need, type Only, type Order, type Price } from './filters'
+import { fitsLink, hasSameHost, readLink } from './links'
 import { MOST_USED } from './most-used'
 import type { LibraryPicture } from './picture-sizes'
 import { getPictures } from './pictures'
@@ -27,10 +28,12 @@ type Entry = CatalogLibrary & {
   /** With only the frameworks that this library works in. */
   groups: readonly Group[]
   pictures: readonly LibraryPicture[]
+  /** When it was added, in seconds. 0 when that is too long ago to be new. */
+  newSince: number
 }
 
 /** What a list shows about a library. */
-export type Listed = { id: string; name: string; fit: string; price: string; frameworks: readonly string[]; mostUsed: boolean; picture: LibraryPicture | undefined }
+export type Listed = { id: string; name: string; fit: string; price: string; frameworks: readonly string[]; mostUsed: boolean; isNew: boolean; picture: LibraryPicture | undefined }
 
 /** Without a database the libraries in lib/libraries.ts are still there, and these are the frameworks they are for. */
 const WITHOUT_DATABASE: readonly Pick<Framework, 'id' | 'name' | 'basedOn'>[] = [
@@ -45,9 +48,9 @@ const WITHOUT_DATABASE: readonly Pick<Framework, 'id' | 'name' | 'basedOn'>[] = 
 
 /** Everything, once per request. It takes about 10 ms, so the pages are always up to date without a cache. */
 const load = cache(async () => {
-  const [{ frameworks, libraries }, pictures] = hasDatabase()
-    ? await Promise.all([getCatalog(), getPictures()])
-    : [{ frameworks: WITHOUT_DATABASE, libraries: [] }, new Map<string, readonly LibraryPicture[]>()]
+  const [{ frameworks, libraries }, pictures, added] = hasDatabase()
+    ? await Promise.all([getCatalog(), getPictures(), getNewLibraries()])
+    : [{ frameworks: WITHOUT_DATABASE, libraries: [] }, new Map<string, readonly LibraryPicture[]>(), new Map<string, number>()]
   const all = [...FEATURED, ...libraries]
 
   const byId = new Map(frameworks.map((framework) => [framework.id, framework]))
@@ -75,6 +78,7 @@ const load = cache(async () => {
     ...library,
     groups: groups.filter(({ id }) => ids.has(id)).map((group) => ({ ...group, frameworks: group.frameworks.filter(({ id }) => worksIn(library.frameworks, id)) })),
     pictures: pictures.get(library.id) ?? [],
+    newSince: added.get(library.id) ?? 0,
   }))
   return { groups, entries }
 })
@@ -124,6 +128,7 @@ const PRICE_ORDER = PRICES.map(({ value }) => value)
 
 /** Equals stay in the order of byUse. */
 const ORDER: Readonly<Record<Exclude<Order, 'used'>, (a: Entry, b: Entry) => number>> = {
+  new: (a, b) => b.newSince - a.newSince,
   parts: (a, b) => b.covers.length - a.covers.length,
   free: (a, b) => PRICE_ORDER.indexOf(priceOf(a)) - PRICE_ORDER.indexOf(priceOf(b)),
   restyle: (a, b) => RESTYLES.indexOf(a.restyle) - RESTYLES.indexOf(b.restyle),
@@ -141,6 +146,7 @@ const toListed = (entry: Entry, framework?: string): Listed => ({
   price: priceLabel(entry),
   frameworks: entry.groups.flatMap(({ frameworks }) => frameworks.map(({ name }) => name)),
   mostUsed: isMostUsed(entry, framework),
+  isNew: entry.newSince > 0,
   picture: entry.pictures[0],
 })
 
@@ -156,15 +162,28 @@ function searchRank({ name }: CatalogLibrary, search: string) {
   return at < 0 ? 2 : Math.min(at, 1)
 }
 
+/** The libraries that fit what was typed: words, or a link to a library. */
+function findSearched(entries: readonly Entry[], search: string) {
+  const words = search.split(/\s+/).filter(Boolean)
+  const link = readLink(search)
+  const found = entries.filter((entry) => matchesSearch(entry, words) || (link && fitsLink(entry.site, link) > 0))
+  return link && found.length === 0 ? entries.filter(({ site }) => hasSameHost(site, link)) : found
+}
+
+/** The site of the link comes first, then the best names. */
+function bySearch(search: string) {
+  const link = readLink(search)
+  const fits = ({ site }: Entry) => (link ? fitsLink(site, link) : 0)
+  return (a: Entry, b: Entry) => fits(b) - fits(a) || searchRank(a, search) - searchRank(b, search)
+}
+
 /** One part of /library, and how many libraries every other choice would give. */
 export async function browse(asked: Filters) {
   const { groups, entries } = await load()
   const framework = groups.some(({ frameworks }) => frameworks.some(({ id }) => id === asked.framework)) ? asked.framework : ''
   const { has, price, look, only, sort } = asked
   const search = asked.search.toLowerCase()
-  const words = search.split(/\s+/).filter(Boolean)
-
-  const searched = entries.filter((entry) => matchesSearch(entry, words))
+  const searched = findSearched(entries, search)
   /** A field where one choice is enough counts its other choices as if nothing was chosen in it. */
   const matching = (except?: 'framework' | 'price' | 'look') =>
     searched.filter(
@@ -179,7 +198,7 @@ export async function browse(asked: Filters) {
   const special = has.some((need) => need !== 'complete')
   const found = matching().sort(byUse(framework, special))
   // Sorting keeps the order of equals, so within the best names the most used ones still come first.
-  if (search) found.sort((a, b) => searchRank(a, search) - searchRank(b, search))
+  if (search) found.sort(bySearch(search))
   if (sort !== 'used') found.sort(ORDER[sort])
 
   const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE))
@@ -209,6 +228,12 @@ export async function browse(asked: Filters) {
 
 export type Choices = Awaited<ReturnType<typeof browse>>['choices']
 
+/** One library the way the list shows it. Null when there is none with this id. */
+export async function getListed(id: string) {
+  const entry = (await load()).entries.find((one) => one.id === id)
+  return entry ? toListed(entry) : null
+}
+
 /** For the sitemap: the id of everything that has its own page. */
 export async function getAllIds() {
   const { groups, entries } = await load()
@@ -228,6 +253,7 @@ export async function getLibraryPage(id: string) {
   return {
     library,
     mostUsed: isMostUsed(library),
+    isNew: library.newSince > 0,
     similar: similar.slice(0, SIMILAR).map((entry) => toListed(entry, framework)),
     /** The filters that show all the similar ones. */
     more: { framework, has: kind ? [kind] : [] } satisfies Partial<Filters>,

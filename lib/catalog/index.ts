@@ -31,6 +31,15 @@ export async function getCatalog(db: Pool | PoolConnection = getPool()): Promise
   return { frameworks, libraries }
 }
 
+/** When each library that came in during the last 7 days was added, in seconds. The ones the catalog started with were all added within a day, and they are not new. */
+export async function getNewLibraries(): Promise<ReadonlyMap<string, number>> {
+  const [rows] = await getPool().query<({ id: string; added: number } & RowDataPacket)[]>(
+    `SELECT id, UNIX_TIMESTAMP(created_at) AS added FROM libraries
+      WHERE created_at > NOW() - INTERVAL 7 DAY AND created_at > (SELECT MIN(created_at) FROM libraries) + INTERVAL 1 DAY`,
+  )
+  return new Map(rows.map(({ id, added }) => [id, Number(added)]))
+}
+
 /** The framework itself, then what it is based on, and so on. */
 function lineage(id: string, byId: ReadonlyMap<string, Framework>) {
   const line: string[] = []

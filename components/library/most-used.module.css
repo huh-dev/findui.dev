@@ -14,3 +14,9 @@
   line-height: 1;
   white-space: nowrap;
 }
+
+/* Filled, so it stands out next to the other one. */
+.new {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

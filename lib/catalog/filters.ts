@@ -42,12 +42,13 @@ export const LOOK_CHOICES: readonly Choice<Look>[] = [
   { value: 'editorial', label: 'Editorial' },
 ]
 
-export type Order = 'used' | 'parts' | 'free' | 'restyle' | 'name' | 'name-back'
+export type Order = 'used' | 'new' | 'parts' | 'free' | 'restyle' | 'name' | 'name-back'
 export type Only = 'used' | 'picture' | 'restyle'
 
 /** With a search, the best match comes first instead of the most used. */
 export const ORDERS: readonly Choice<Order>[] = [
   { value: 'used', label: 'Most used first' },
+  { value: 'new', label: 'New first' },
   { value: 'parts', label: 'Most parts first' },
   { value: 'free', label: 'Free first' },
   { value: 'restyle', label: 'Easiest to restyle first' },
@@ -79,7 +80,8 @@ export type Filters = {
 
 const NO_FILTERS: Filters = { framework: '', has: [], price: [], look: [], only: [], search: '', sort: 'used', page: 1 }
 
-const LONGEST_SEARCH = 80
+/** Room for a pasted link. */
+export const LONGEST_SEARCH = 300
 
 /** Reads the address of /library. Words it does not know are left out, so an old link still opens. */
 export function readFilters(params: Readonly<Record<string, string | string[] | undefined>>): Filters {
