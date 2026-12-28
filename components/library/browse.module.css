@@ -94,6 +94,7 @@
   background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--c-line);
   transition: box-shadow 150ms;
+  text-overflow: ellipsis;
 }
 
 .search input::placeholder {

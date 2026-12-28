@@ -10,6 +10,7 @@ import { Footer } from '@/components/footer/Footer'
 import s from '@/components/library/library.module.css'
 import { LibraryCard } from '@/components/library/LibraryCard'
 import { MostUsed } from '@/components/library/MostUsed'
+import { New } from '@/components/library/New'
 import { Picture } from '@/components/library/Picture'
 import { JsonLd } from '@/components/JsonLd'
 import { getLibraryPage, type Group } from '@/lib/catalog/browse'
@@ -66,7 +67,7 @@ function WorksWith({ groups }: { groups: readonly Group[] }) {
 export default async function LibraryPage({ params }: Props) {
   const found = await getLibraryPage((await params).id)
   if (!found) notFound()
-  const { library, mostUsed, similar, more } = found
+  const { library, mostUsed, isNew, similar, more } = found
   const { name, fit, groups, pictures, needs, price, covers, style, skip, install, site } = library
   const [cover, ...others] = pictures
   const needed = needs.filter((need) => need !== OWN_PACKAGE)
@@ -102,6 +103,7 @@ export default async function LibraryPage({ params }: Props) {
           <div className={s.intro}>
             <h1>
               {name}
+              {isNew && <New />}
               {mostUsed && <MostUsed />}
             </h1>
             <p>{fit}</p>
