@@ -26,12 +26,28 @@ const PROJECTS = [
     url: 'https://buildworthyideas.com',
     icon: '/about/build-worthy-ideas.svg',
     text: 'A list of app, SaaS and software ideas you can take and build. Each one says who needs it and where to find customers.',
+    usedFindui: true,
   },
   {
     name: 'shipd',
     url: 'https://shipd.today',
     icon: '/about/shipd.svg',
     text: 'A place for indie makers to post what they shipped today, with revenue verified by Stripe.',
+    usedFindui: true,
+  },
+  {
+    name: 'bloodtrail',
+    url: 'https://bloodtrail.dev',
+    icon: '/about/bloodtrail.svg',
+    text: 'Open source session replay for your own app. When something breaks, watch the clicks that led to it.',
+    usedFindui: false,
+  },
+  {
+    name: 'bloodicons',
+    url: 'https://bloodicons.com',
+    icon: '/about/bloodicons.svg',
+    text: 'Over 500 solid icons that bleed, free and open source. They work anywhere that can show an SVG.',
+    usedFindui: false,
   },
 ]
 
@@ -116,7 +132,7 @@ export default async function AboutPage() {
         <section>
           <h2>Other projects by @huh__dev</h2>
           <ul className={s.projects}>
-            {PROJECTS.map(({ name, url, icon, text }) => (
+            {PROJECTS.map(({ name, url, icon, text, usedFindui }) => (
               <li key={url}>
                 <Image src={icon} alt="" width={48} height={48} unoptimized />
                 <div>
@@ -126,7 +142,7 @@ export default async function AboutPage() {
                         {name}
                       </a>
                     </h3>
-                    <span className={tag.badge}>Used findui</span>
+                    {usedFindui && <span className={tag.badge}>Used findui</span>}
                   </div>
                   <p>{text}</p>
                 </div>
