@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="app/icon.svg" alt="" width="88" height="88">
-
-# findui
-
-**Let your coding agent find the UI library that fits your project.**
+<img src=".github/banner.png" alt="findui: let your coding agent find the UI library that fits your project." width="100%">
 
 [Website](https://findui.dev) · [Library](https://findui.dev/library) · [Docs](https://findui.dev/docs) · [Suggest a library](https://github.com/huh-dev/findui.dev/issues)
 
@@ -17,13 +13,15 @@ Ask a coding agent for a UI library and it often picks one it remembers, not the
 
 ## Quick start
 
-Run this in your project:
+**1. Add the skill.** Run this in your project:
 
 ```bash
 npx skills add huh-dev/findui.dev
 ```
 
-Then ask your agent in your own words:
+Add `-g` to have it in all your projects. Don't want to install anything? [Copy the prompt](#without-the-skill) instead.
+
+**2. Ask your agent** in your own words. Say what you are building, how it should feel and what is already decided:
 
 ```text
 Find a UI library for the admin part of this project.
@@ -34,11 +32,9 @@ Our colors and type are in DESIGN.md.
 It has to be free.
 ```
 
+**3. Choose one.** You get up to three options, with links to pictures. Pick one, or say what you would change. Nothing is installed before your yes.
+
 In a hurry? Say "just find one for me", and the agent chooses and installs it without showing you the options first. It still asks if the library costs money or replaces one you already use.
-
-Add `-g` to the install command to have the skill in all your projects. To get the newest version, run `npx skills update findui`. Your agent tells you when there is one.
-
-Don't want to install anything? Copy the prompt from [findui.dev](https://findui.dev) and paste it into your agent.
 
 ## How it works
 
@@ -46,10 +42,16 @@ Don't want to install anything? Copy the prompt from [findui.dev](https://findui
 2. **Understands the design.** From your words, a `DESIGN.md`, a spec, a screenshot, a website, a Figma file or design tokens.
 3. **Searches the catalog.** It only looks at libraries that work in your framework.
 4. **Shows you the options.** Its pick and up to two real alternatives, with the reason, the price, the downside and a link to pictures of each. Say what you would change, and it searches again.
-5. **Installs the one you choose.** Nothing is installed before your yes, unless you told it to just find one for you. It follows the library's own setup steps, applies your colors and type, and checks that it works.
+5. **Installs the one you choose.** It follows the library's own setup steps, applies your colors and type, and checks that it works.
 6. **Shows you your components.** You get a page in your own project, at `/components`, with every component you now have in your colors. It stays out of production.
 
 The libraries are not stored in the [skill](skills/findui/SKILL.md). It reads the catalog each time, so new libraries show up without an update.
+
+## Without the skill
+
+Copy the prompt from [findui.dev](https://findui.dev) and paste it into your agent. It searches the same catalog and also waits for your choice, but you paste it again each time.
+
+You can also look for yourself. The [library](https://findui.dev/library) has every UI library with its price, what it needs and when to skip it. Most have pictures.
 
 ## Supported frameworks
 
@@ -80,6 +82,14 @@ curl "https://findui.dev/api/catalog?framework=nextjs&role=foundation&covers=tab
 | `looks` | have at least one of these looks, such as `minimal` or `playful`. Unstyled ones are included too |
 | `role` | are a `foundation` for a whole product, or an `addition` to one |
 | `finish` | are `unstyled`, `neutral` or `finished` |
+
+## Updating
+
+```bash
+npx skills update findui
+```
+
+Your agent tells you when there is a newer version of the skill. The catalog needs no update.
 
 ## Run it locally
 
