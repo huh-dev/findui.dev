@@ -196,7 +196,6 @@ Asking for a library, such as "find a UI library for this", is not the same: the
 2. Put the style guide or the brief into the library's own theme: colors, corners, type and spacing as tokens. Do not override components one by one. Load a new font the way the framework does it, from the project itself when that is possible, and set it in the theme so every component gets it.
 3. Build with its components. Do not make your own version of something it has.
 4. Confirm `check` in the running app, and look at the result next to the reference.
-5. If the project has an `AGENTS.md`, `CLAUDE.md` or `DESIGN.md`, offer to add a line that names the library and the components page, so the next agent uses both.
 
 Then make the components page.
 
@@ -231,4 +230,4 @@ Open every group and look at it. A component that looks wrong here is wrong in t
 
 ## 8. Finish
 
-End with what you installed, what you changed in the project, and what you checked. Name anything you could not check. Give the address of the components page and the command that starts the project, so the person can open it right away.
+End with what you installed, what you changed in the project, and what you checked. Name anything you could not check. Give the address of the components page and the command that starts the project, so the person can open it right away. Name the library and the page together in one line, so they can keep it in their own project notes if they like.

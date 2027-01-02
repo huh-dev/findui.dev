@@ -67,7 +67,7 @@ export function AgentGroup() {
       <Section id="after">
         <p>The agent follows the setup steps on the library’s own website, then checks in your project that the library works.</p>
         <p>
-          It also puts your colors, corners and type into the library’s theme. The skill can add a line to your <code>AGENTS.md</code> or <code>CLAUDE.md</code>, so the next agent uses the same library.
+          It also puts your colors, corners and type into the library’s theme. At the end it names the library and the components page, so you can note them in your <code>AGENTS.md</code> or <code>CLAUDE.md</code> for the next agent.
         </p>
         <p>Last, it adds a page to your project at <code>/components</code>, where you see every component you now have, in your own colors and type. The page is for you and your team, so it stays out of production. In an app it is a screen that only opens in development.</p>
       </Section>
