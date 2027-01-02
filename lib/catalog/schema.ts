@@ -14,7 +14,7 @@ export type Framework = {
 }
 
 /** A library that came in through the API. Its pictures are sent on their own, and it says which frameworks it is made for. */
-export type CatalogLibrary = Omit<Library, 'parts' | 'pages' | 'needs'> & Design & {
+export type CatalogLibrary = Omit<Library, 'parts' | 'pages' | 'needs' | 'package'> & Design & {
   needs: readonly string[]
   frameworks: readonly string[]
   /** The name in the package registry. Null when there is no package, as with copied code. */

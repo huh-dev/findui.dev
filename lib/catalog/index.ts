@@ -3,6 +3,7 @@ import type { Pool, PoolConnection, RowDataPacket } from 'mysql2/promise'
 import { getPool, inTransaction } from '@/lib/db'
 import { LIBRARIES, type Library } from '@/lib/libraries'
 import { FEATURED_DESIGN } from './design'
+import { getHealth } from './health'
 import { getMostUsed } from './most-used'
 import { pictureUrl } from './picture-sizes'
 import { getPictures } from './pictures'
@@ -11,9 +12,9 @@ import { readFramework, readLibrary, type Catalog, type CatalogLibrary, type Fra
 
 /** The hand-picked libraries live in lib/libraries.ts. They are listed with the rest, but the API cannot change them. */
 export const FEATURED: readonly CatalogLibrary[] = LIBRARIES.map((library) => {
-  const { name, fit, needs, price, install, skip, check, site, frameworks: own }: Library = library
+  const { name, fit, needs, price, install, skip, check, site, frameworks: own, package: packageName }: Library = library
   const frameworks = [...(own ?? [needs.some((need) => need.startsWith('React')) ? 'react' : 'html'])]
-  return { id: library.id, name, fit, frameworks, needs, price, install, skip, check, site, package: null, ...FEATURED_DESIGN[library.id] }
+  return { id: library.id, name, fit, frameworks, needs, price, install, skip, check, site, package: packageName ?? null, ...FEATURED_DESIGN[library.id] }
 })
 const FEATURED_IDS: ReadonlySet<string> = new Set(FEATURED.map(({ id }) => id))
 
@@ -95,19 +96,28 @@ export async function getForFramework(id: string, search: Search) {
   const fitting = [...FEATURED, ...libraries]
     .filter((library) => distance(library) >= 0 && matches(library, search))
     .sort((a, b) => countLooks(b, search.looks) - countLooks(a, search.looks) || distance(a) - distance(b))
-  // One theme is enough for an agent to see the design.
-  const pictures = await getPictures()
-  const addresses = (id: string) =>
-    (pictures.get(id) ?? []).flatMap(({ light, dark }) => {
-      const address = light ?? dark
-      return address ? [pictureUrl(address)] : []
-    })
+  const withDetails = await getDetails()
   const mostUsed = getMostUsed(closeLineage(id, byId))
   return {
     framework,
     found: fitting.length,
-    libraries: fitting.map((library) => ({ ...library, mostUsed: mostUsed.includes(library.id), pictures: addresses(library.id) })),
+    libraries: fitting.map((library) => ({ ...withDetails(library), mostUsed: mostUsed.includes(library.id) })),
   }
+}
+
+/** Adds what is kept apart from the entry: how the library is doing and its pictures. */
+async function getDetails() {
+  const [pictures, health] = await Promise.all([getPictures(), getHealth()])
+  return (library: CatalogLibrary) => ({
+    ...library,
+    lastRelease: health.get(library.id)?.lastRelease ?? null,
+    problem: health.get(library.id)?.problem ?? null,
+    // One theme is enough for an agent to see the design.
+    pictures: (pictures.get(library.id) ?? []).flatMap(({ light, dark }) => {
+      const address = light ?? dark
+      return address ? [pictureUrl(address)] : []
+    }),
+  })
 }
 
 export type Result = { ok: true; saved: Record<string, number> } | { ok: false; errors: readonly string[] }
@@ -207,6 +217,7 @@ export const remove = (kind: 'framework' | 'library', id: string) =>
       if (!libraries.some((one) => one.id === id)) return { ok: false, errors: [`library ${id}: is not in the catalog`] }
       await db.query('DELETE FROM libraries WHERE id = ?', [id])
       await db.query('DELETE FROM library_pictures WHERE library_id = ?', [id])
+      await db.query('DELETE FROM library_health WHERE library_id = ?', [id])
       return { ok: true, saved: { librariesRemoved: 1 } }
     }
     if (!frameworks.some((one) => one.id === id)) return { ok: false, errors: [`framework ${id}: is not in the catalog`] }
