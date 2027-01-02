@@ -1,15 +1,9 @@
-/* The rolling wall on the front page. reels.ts moves the cards; what is on them is in parts.module.css. */
+/* The rolling wall on the front page. reels.ts moves the cards; what is on them is in looks/. */
 .wall {
   --card: #ffffff;
-  --well: #f3f3f5;
   --edge: #dfe0e5;
   --text: #17181c;
   --quiet: #666a73;
-  --good: #0c7a4b;
-  --bad: #b3261e;
-  --wait: #8a5300;
-  --knob: #ffffff;
-  --chosen: #ffffff;
 
   /* The text in the middle is never wider than this. */
   --middle: 710px;
@@ -25,14 +19,9 @@
 
 :global([data-theme='dark']) .wall {
   --card: #17171a;
-  --well: #242428;
   --edge: #34343a;
   --text: #f1f1f3;
   --quiet: #a3a5ad;
-  --good: #6fdca6;
-  --bad: #ff9d94;
-  --wait: #ffcf70;
-  --chosen: #3a3a41;
 }
 
 .wall[data-shown] {

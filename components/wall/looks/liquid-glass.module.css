@@ -1,0 +1,88 @@
+/* The colours are what would lie behind the glass, already blurred. Drawing them costs less than a real blur on a moving card. */
+.glass {
+  padding: 16px 18px;
+  border-radius: 28px;
+  background-color: #f4f4f6;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 2px 2px 5px rgb(255 255 255 / 0.9),
+    inset -2px -2px 6px rgb(255 255 255 / 0.6),
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 6px 16px rgb(0 0 0 / 0.1);
+  color: #17181c;
+  font-weight: 560;
+}
+
+.weather {
+  min-height: 112px;
+  background-image:
+    radial-gradient(ellipse 50% 70% at 16% 24%, #ffa586, transparent),
+    radial-gradient(ellipse 46% 70% at 88% 18%, #7df09a, transparent),
+    radial-gradient(ellipse 50% 70% at 24% 96%, #ffe94f, transparent),
+    radial-gradient(ellipse 50% 70% at 88% 92%, #ee98ff, transparent);
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.now {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+}
+
+.degrees {
+  font-size: 42px;
+  font-weight: 340;
+  letter-spacing: -0.04em;
+  line-height: 46px;
+}
+
+.distance {
+  min-height: 152px;
+  background-image:
+    radial-gradient(ellipse 52% 60% at 14% 20%, #6cc3ff, transparent),
+    radial-gradient(ellipse 46% 56% at 86% 14%, #ff8fae, transparent),
+    radial-gradient(ellipse 50% 50% at 20% 100%, #b79bff, transparent),
+    radial-gradient(ellipse 56% 56% at 88% 96%, #ffc36b, transparent);
+  text-align: center;
+}
+
+.length {
+  font-size: 36px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 40px;
+}
+
+.length small {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.periods {
+  display: grid;
+  height: 38px;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  padding: 3px;
+  border-radius: 19px;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    0 1px 4px rgb(0 0 0 / 0.1);
+}
+
+.periods button {
+  border-radius: 16px;
+}
+
+.periods [data-on] {
+  background: rgb(0 0 0 / 0.11);
+}

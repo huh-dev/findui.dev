@@ -1,0 +1,109 @@
+.card {
+  --blue: #0485f7;
+  --face: #fff;
+  --ink: #18181b;
+  --soft: #71717a;
+  --off: #d9d9de;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: var(--face);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 2px 8px rgb(0 0 0 / 0.07);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+:global([data-theme='dark']) .card {
+  --face: #18181b;
+  --ink: #fcfcfc;
+  --soft: #a1a1aa;
+  --off: #3f3f46;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.month {
+  font-weight: 600;
+}
+
+.month > span {
+  display: flex;
+  gap: 8px;
+  color: var(--blue);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+  margin: 10px -7px 0;
+  font-size: 12px;
+  justify-items: center;
+}
+
+.days > * {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  line-height: 28px;
+  text-align: center;
+}
+
+.days > span {
+  color: var(--soft);
+}
+
+/* The first day. */
+.days > button:nth-child(8) {
+  grid-column: 5;
+}
+
+.days button:hover {
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+}
+
+.days [data-on],
+.days [data-on]:hover {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.row + .row {
+  margin-top: 12px;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--off);
+  transition: background-color 200ms;
+}
+
+.switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  content: '';
+}
+
+.switch[data-on] {
+  background: var(--blue);
+}
+
+.switch[data-on]::after {
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch::after {
+    transition: transform 250ms var(--ease-out);
+  }
+}

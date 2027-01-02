@@ -1,6 +1,6 @@
 /* Shows the libraries that the weekly check found a problem with. Only the owner can see this list.
    Live:  pnpm health, with the key of the live server as FINDUI_LIVE_API_KEY in .env
-   Local: pnpm health http://localhost:3000
+   Local: pnpm health http://localhost:3100
    Add --all to also see what only the newest check found. It is often gone again the week after. */
 const args = process.argv.slice(2)
 const all = args.includes('--all')

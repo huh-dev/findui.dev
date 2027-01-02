@@ -1,0 +1,155 @@
+.card {
+  --blue: #1677ff;
+  --tint: #e6f4ff;
+  --face: #fff;
+  --head: #fafafa;
+  --line: #f0f0f0;
+  --ink: rgb(0 0 0 / 0.88);
+  --soft: rgb(0 0 0 / 0.6);
+  border-radius: 8px;
+  background: var(--face);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.09);
+  color: var(--ink);
+}
+
+:global([data-theme='dark']) .card {
+  --blue: #3c89e8;
+  --tint: #111a2c;
+  --face: #141414;
+  --head: #1d1d1d;
+  --line: #303030;
+  --ink: rgb(255 255 255 / 0.85);
+  --soft: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 0 1px #303030;
+}
+
+.table > span {
+  display: grid;
+  flex: 1 0 38px;
+  align-items: center;
+  grid-template-columns: 0.85fr 1fr 1fr;
+  padding: 0 12px;
+}
+
+.table > :first-child {
+  background: var(--head);
+}
+
+.table > span + span {
+  border-top: 1px solid var(--line);
+}
+
+.table > span > :last-child {
+  text-align: right;
+}
+
+.table b {
+  font-weight: 600;
+}
+
+.link {
+  color: var(--blue);
+}
+
+.tag {
+  padding: 1px 7px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.green {
+  border-color: #b7eb8f;
+  background: #f6ffed;
+  color: #237804;
+}
+
+.gold {
+  border-color: #ffe58f;
+  background: #fffbe6;
+  color: #ad6800;
+}
+
+.red {
+  border-color: #ffa39e;
+  background: #fff1f0;
+  color: #cf1322;
+}
+
+:global([data-theme='dark']) .green {
+  border-color: #274916;
+  background: #162312;
+  color: #6abe39;
+}
+
+:global([data-theme='dark']) .gold {
+  border-color: #594214;
+  background: #2b2111;
+  color: #e8b339;
+}
+
+:global([data-theme='dark']) .red {
+  border-color: #58181c;
+  background: #2a1215;
+  color: #e84749;
+}
+
+.steps {
+  display: grid;
+  min-height: 92px;
+  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 8px;
+}
+
+.steps button {
+  position: relative;
+  display: grid;
+  color: var(--soft);
+  gap: 6px;
+  justify-items: center;
+}
+
+/* The line to the next step. */
+.steps button:not(:last-child)::after {
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 21px);
+  width: calc(100% - 42px);
+  height: 1px;
+  background: var(--line);
+  content: '';
+}
+
+.steps [data-state='done']:not(:last-child)::after {
+  background: var(--blue);
+}
+
+.steps i {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  font-size: 13px;
+  font-style: normal;
+  place-items: center;
+}
+
+.steps [data-state] {
+  color: var(--ink);
+}
+
+.steps [data-state='now'] {
+  font-weight: 600;
+}
+
+.steps [data-state='done'] i {
+  background: var(--tint);
+  color: var(--blue);
+}
+
+.steps [data-state='now'] i {
+  background: var(--blue);
+  color: #fff;
+}

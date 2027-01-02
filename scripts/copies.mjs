@@ -1,7 +1,7 @@
 /* Shows how often people copied the skill, the command and the prompt, and how often skills.sh saw an install.
    Only the owner can see the copies.
    Live:  pnpm copies, with the key of the live server as FINDUI_LIVE_API_KEY in .env
-   Local: pnpm copies http://localhost:3000 */
+   Local: pnpm copies http://localhost:3100 */
 const base = new URL(process.argv[2] ?? 'https://findui.dev')
 const isLocal = ['localhost', '127.0.0.1'].includes(base.hostname)
 if (base.protocol !== 'https:' && !isLocal) throw new Error('Use https, because the key is sent along')

@@ -20,6 +20,12 @@ importers:
       '@fontsource-variable/quicksand':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/neucha':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/press-start-2p':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@modelcontextprotocol/server':
         specifier: 2.6.0
         version: 2.6.0
@@ -235,6 +241,12 @@ packages:
 
   '@fontsource-variable/quicksand@6.0.0':
     resolution: {integrity: sha512-0QoS6IDIxxZtR7zJLlkzwCiG0Jp8L6wnKYYDtlyGRPJ0jv9y+vg7ML5iHcB3M7veY4irTV4FFVi4aIkJmT99/A==}
+
+  '@fontsource/neucha@6.0.0':
+    resolution: {integrity: sha512-psv/CDG4jbnJdGhInEe42MD9uH1LDAAKYmQWzD9b57DoFi42zRfnzLyrhyNa2Pp5PKlY8AFinFbXfHmEOp2ndQ==}
+
+  '@fontsource/press-start-2p@6.0.1':
+    resolution: {integrity: sha512-yxBVthCbeA96Zxu08Svc4dfqd8Ux5TCH1SfOBxQF2H7XIF8AQTpm1iudS12dFKHfJHB9LaEZOLE7AfyVsZXX3g==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2665,6 +2677,10 @@ snapshots:
   '@fontsource-variable/mona-sans@5.3.1': {}
 
   '@fontsource-variable/quicksand@6.0.0': {}
+
+  '@fontsource/neucha@6.0.0': {}
+
+  '@fontsource/press-start-2p@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

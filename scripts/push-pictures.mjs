@@ -12,7 +12,7 @@ const TRIES = 3
 
 const [first, ...rest] = process.argv.slice(2)
 const isAddress = first?.includes('://')
-const base = new URL(isAddress ? first : 'http://localhost:3000')
+const base = new URL(isAddress ? first : 'http://localhost:3100')
 const wanted = isAddress ? rest : process.argv.slice(2)
 const isLocal = ['localhost', '127.0.0.1'].includes(base.hostname)
 if (base.protocol !== 'https:' && !isLocal) throw new Error('Use https, because the key is sent along')

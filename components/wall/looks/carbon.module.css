@@ -1,0 +1,36 @@
+/* Carbon has no rounded corners. This is its darkest theme, on light pages too. */
+.tile {
+  min-height: 100px;
+  padding: 14px 16px;
+  background: #262626;
+  color: #c6c6c6;
+  font-size: 12px;
+}
+
+.name {
+  color: #f4f4f4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.meter {
+  display: flex;
+  height: 16px;
+  flex: none;
+  gap: 1px;
+  margin: 10px 0;
+  background: #525252;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
