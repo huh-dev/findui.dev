@@ -17,6 +17,7 @@ export type Topic = {
 export const TOPICS: readonly Topic[] = [
   { id: 'start', group: 'agent', title: 'Quick start', words: 'prompt copy paste ai claude cursor codex install' },
   { id: 'skill', group: 'agent', title: 'Install the skill', words: 'skills add update npx claude cursor codex prompt' },
+  { id: 'connect', group: 'agent', title: 'Connect with MCP', words: 'mcp server connector chat app claude code remote address url tools' },
   { id: 'describe', group: 'agent', title: 'Say what you want', words: 'design look style reference screenshot brand example' },
   { id: 'picks', group: 'agent', title: 'How it picks', words: 'choose recommend match stack styling' },
   { id: 'in-place', group: 'agent', title: 'If you have a library', words: 'existing already replace migrate switch second' },

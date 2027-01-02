@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CodeBlock } from '@/components/characters/CodeBlock'
+import { MCP_URL } from '@/lib/seo'
 import { ONCE_PROMPT, SKILL_COMMAND } from '@/lib/skill'
 import s from './docs.module.css'
 import { Facts, Group, Pair, Section } from './Section'
@@ -25,6 +26,19 @@ export function AgentGroup() {
         <p>
           Run the command in your project. Add <code className={s.whole}>-g</code> to have it in all your projects, and run <code>npx skills update findui</code> to get the newest version. Your agent tells you when there is one.
         </p>
+      </Section>
+      <Section
+        id="connect"
+        example={
+          <>
+            <CodeBlock code={MCP_URL} label="the address of the MCP server" />
+            <CodeBlock code={`claude mcp add --transport http findui ${MCP_URL}`} label="the command for Claude Code" />
+          </>
+        }
+      >
+        <p>Use this when your agent cannot run commands, such as in a chat app. Add findui as a custom connector or a remote MCP server with this address. There is no sign-in.</p>
+        <p>In Claude Code, run the second line instead.</p>
+        <p>Your agent can then search the catalog and look at pictures of the libraries. It can only read, and it shows you the options before anything is installed.</p>
       </Section>
       <Section id="describe" example={<CodeBlock code={REQUEST} label="the example request" />}>
         <p>You can ask in your own words. The pick gets better when you mention:</p>
