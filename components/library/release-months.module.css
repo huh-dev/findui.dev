@@ -1,0 +1,65 @@
+/* A square for each month. The room around it belongs to it too, so the pointer never falls between two months. */
+.months {
+  --size: 10px;
+  --step: 13px;
+  --room: 7px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  margin: 1px 0 calc(-1 * var(--room)) -1.5px;
+}
+
+.months span {
+  width: var(--step);
+  height: calc(var(--size) + 2 * var(--room));
+  border: solid transparent;
+  border-width: var(--room) 1.5px;
+  /* The corners you see are 3px, inside the border. */
+  border-radius: 4.5px / calc(var(--room) + 3px);
+  background: color-mix(in srgb, var(--c-pill) 42%, var(--c-bg)) padding-box;
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.months span[data-released='true'] {
+  background-color: var(--accent-text);
+  box-shadow: none;
+}
+
+/* The text starts at the left for the first months and ends at the right for the last ones, and the arrow under it points at the one you are on. */
+@media (hover: hover) {
+  .months span:hover::before,
+  .months span:hover::after {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    background: var(--c-ink);
+    pointer-events: none;
+  }
+
+  .months span:hover::before {
+    left: calc(var(--i) * var(--step) + var(--step) / 2 - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 1.5px;
+    content: '';
+    rotate: 45deg;
+    translate: 0 2px;
+  }
+
+  .months span:hover::after {
+    left: -4px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: var(--c-bg);
+    content: attr(data-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  .months span:nth-child(n + 7):hover::after {
+    right: -4px;
+    left: auto;
+  }
+}

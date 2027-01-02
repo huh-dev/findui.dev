@@ -11,6 +11,7 @@ import s from '@/components/library/library.module.css'
 import { LibraryCard } from '@/components/library/LibraryCard'
 import { MostUsed } from '@/components/library/MostUsed'
 import { New } from '@/components/library/New'
+import { LastRelease, Problem } from '@/components/library/Health'
 import { Picture } from '@/components/library/Picture'
 import { JsonLd } from '@/components/JsonLd'
 import { getLibraryPage, type Group } from '@/lib/catalog/browse'
@@ -68,7 +69,7 @@ export default async function LibraryPage({ params }: Props) {
   const found = await getLibraryPage((await params).id)
   if (!found) notFound()
   const { library, mostUsed, isNew, similar, more } = found
-  const { name, fit, groups, pictures, needs, price, covers, style, skip, install, site } = library
+  const { name, fit, groups, pictures, needs, price, covers, style, skip, install, site, health } = library
   const [cover, ...others] = pictures
   const needed = needs.filter((need) => need !== OWN_PACKAGE)
   const first = groups[0]?.frameworks[0]
@@ -107,6 +108,8 @@ export default async function LibraryPage({ params }: Props) {
               {mostUsed && <MostUsed />}
             </h1>
             <p>{fit}</p>
+            {health?.lastRelease && <LastRelease day={health.lastRelease} version={health.version} />}
+            {health?.problem && <Problem problem={health.problem} />}
             <a className={s.website} href={`https://${site}`} target="_blank" rel="noreferrer">
               Open the website
               <span className="sr-only"> of {name}, opens in a new tab</span>
