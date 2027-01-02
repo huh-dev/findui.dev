@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://findui.dev'
 
+/** What people give their agent to connect to findui. app/mcp/route.ts answers there. */
+export const MCP_URL = `${SITE_URL}/mcp`
+
 /** Rounded down, because the front page is built without the database. */
 export const LIBRARY_COUNT = 'more than 1,100'
 

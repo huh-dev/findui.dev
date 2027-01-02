@@ -24,7 +24,12 @@ export function startsAgentVisit(request: Request) {
   // Only agents have a reason to call the catalog, and most do it with curl. Browsers send sec-fetch-site.
   const usesCatalog = new URL(request.url).pathname === '/api/catalog' && userAgent !== '' && !isCrawler(userAgent) && !request.headers.has('sec-fetch-site')
   if (!usesCatalog && !isAssistant(userAgent)) return false
+  return isNewVisitor(request)
+}
 
+/** True when this caller has not been here for a while. */
+export function isNewVisitor(request: Request) {
+  const userAgent = request.headers.get('user-agent') ?? ''
   const now = Date.now()
   for (const [visitor, seen] of lastSeen) if (now - seen > VISIT_ENDS_AFTER) lastSeen.delete(visitor)
   // nginx sets x-real-ip itself, so a caller cannot make one up.

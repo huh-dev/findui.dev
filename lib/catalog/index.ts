@@ -5,7 +5,7 @@ import { LIBRARIES, type Library } from '@/lib/libraries'
 import { FEATURED_DESIGN } from './design'
 import { getHealth } from './health'
 import { getMostUsed } from './most-used'
-import { pictureUrl } from './picture-sizes'
+import { PICTURE, pictureUrl } from './picture-sizes'
 import { getPictures } from './pictures'
 import type { Search } from './search'
 import { readFramework, readLibrary, type Catalog, type CatalogLibrary, type Framework } from './schema'
@@ -108,16 +108,22 @@ export async function getForFramework(id: string, search: Search) {
 /** Adds what is kept apart from the entry: how the library is doing and its pictures. */
 async function getDetails() {
   const [pictures, health] = await Promise.all([getPictures(), getHealth()])
-  return (library: CatalogLibrary) => ({
+  return (library: CatalogLibrary, width: number = PICTURE.width) => ({
     ...library,
     lastRelease: health.get(library.id)?.lastRelease ?? null,
     problem: health.get(library.id)?.problem ?? null,
     // One theme is enough for an agent to see the design.
     pictures: (pictures.get(library.id) ?? []).flatMap(({ light, dark }) => {
       const address = light ?? dark
-      return address ? [pictureUrl(address)] : []
+      return address ? [pictureUrl(address, width)] : []
     }),
   })
+}
+
+/** Everything about one library, with its small pictures. Null when there is none with this id. */
+export async function getLibrary(id: string) {
+  const library = [...FEATURED, ...(await getCatalog()).libraries].find((one) => one.id === id)
+  return library ? (await getDetails())(library, PICTURE.small) : null
 }
 
 export type Result = { ok: true; saved: Record<string, number> } | { ok: false; errors: readonly string[] }
