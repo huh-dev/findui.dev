@@ -5,10 +5,12 @@ import { FEATURED, getCatalog, getNewLibraries } from '.'
 import { RESTYLES } from './design'
 import { libraryAddress, LOOK_CHOICES, NEEDS, ONLY, PRICES, type Filters, type Need, type Only, type Order, type Price } from './filters'
 import { fitsLink, hasSameHost, readLink } from './links'
+import { understand } from './loose-words'
 import { MOST_USED } from './most-used'
 import type { LibraryPicture } from './picture-sizes'
 import { getPictures } from './pictures'
 import type { CatalogLibrary, Framework } from './schema'
+import { plainWord, splitWords, type Understood } from './search-words'
 
 const PAGE_SIZE = 20
 const SIMILAR = 4
@@ -156,49 +158,72 @@ function matchesSearch({ name, fit }: CatalogLibrary, words: readonly string[]) 
   return words.every((word) => text.includes(word))
 }
 
-/** Lower is better: the name starts with it, the name has it, or only the description does. */
-function searchRank({ name }: CatalogLibrary, search: string) {
-  const at = name.toLowerCase().indexOf(search)
-  return at < 0 ? 2 : Math.min(at, 1)
+/** Whether "soft" is a word of the name, as in LoreSoft but not in Software Mansion. */
+function isInName({ name }: CatalogLibrary, said: string) {
+  const own = new Set(name.replace(/([a-z\d])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).map(plainWord))
+  return splitWords(said).every((word) => own.has(plainWord(word)))
 }
 
+/** Lower is better: the name starts with it, the name has it, the description has it, or it only fits what the words mean. */
+function searchRank(library: CatalogLibrary, search: string) {
+  const at = library.name.toLowerCase().indexOf(search)
+  return at >= 0 ? Math.min(at, 1) : matchesSearch(library, splitWords(search)) ? 2 : 3
+}
+
+/** How well it has the looks that the words mean. The first look of a word counts more than all the others together. */
+const looksRank = ({ looks }: CatalogLibrary, understood: readonly Understood[]) =>
+  understood.reduce((sum, { look }) => sum + look.reduce((own, one, place) => own + (looks.includes(one) ? 2 ** -place : 0), 0), 0)
+
 /** The libraries that fit what was typed: words, or a link to a library. */
-function findSearched(entries: readonly Entry[], search: string) {
-  const words = search.split(/\s+/).filter(Boolean)
+function findSearched(entries: readonly Entry[], search: string, words: readonly string[]) {
   const link = readLink(search)
   const found = entries.filter((entry) => matchesSearch(entry, words) || (link && fitsLink(entry.site, link) > 0))
   return link && found.length === 0 ? entries.filter(({ site }) => hasSameHost(site, link)) : found
 }
 
-/** The site of the link comes first, then the best names. */
-function bySearch(search: string) {
+/** The site of the link comes first, then the best names, then the best looks. */
+function bySearch(search: string, understood: readonly Understood[], rest: readonly string[]) {
+  // For "a soft library" the names with "soft" come first too.
+  const short = [...understood.map(({ said }) => said.toLowerCase()), ...rest].join(' ')
+  const rank = (entry: Entry) => Math.min(searchRank(entry, search), searchRank(entry, short))
   const link = readLink(search)
   const fits = ({ site }: Entry) => (link ? fitsLink(site, link) : 0)
-  return (a: Entry, b: Entry) => fits(b) - fits(a) || searchRank(a, search) - searchRank(b, search)
+  return (a: Entry, b: Entry) => fits(b) - fits(a) || rank(a) - rank(b) || looksRank(b, understood) - looksRank(a, understood)
 }
 
 /** One part of /library, and how many libraries every other choice would give. */
 export async function browse(asked: Filters) {
   const { groups, entries } = await load()
   const framework = groups.some(({ frameworks }) => frameworks.some(({ id }) => id === asked.framework)) ? asked.framework : ''
-  const { has, price, look, only, sort } = asked
+  const { price, only, sort } = asked
   const search = asked.search.toLowerCase()
-  const searched = findSearched(entries, search)
+  const { understood, rest } = understand(asked.search)
+  const searched = findSearched(entries, search, rest)
+  // What the words mean is the same as choosing it at the side.
+  const look = [...asked.look, ...understood.flatMap((one) => one.look)]
+  const lookWords = understood.filter((one) => one.look.length > 0)
+  const needWords = understood.filter((one) => one.has.length > 0)
+  const hasLook = (entry: Entry) =>
+    look.length === 0 ||
+    look.some((one) => entry.looks.includes(one)) ||
+    // A name wins from a look, but not from one that was chosen at the side.
+    (asked.look.length === 0 && lookWords.every(({ said }) => isInName(entry, said)))
   /** A field where one choice is enough counts its other choices as if nothing was chosen in it. */
   const matching = (except?: 'framework' | 'price' | 'look') =>
     searched.filter(
       (entry) =>
         (except === 'framework' || !framework || worksWith(entry, framework)) &&
-        has.every((need) => hasNeed(entry, need)) &&
+        asked.has.every((need) => hasNeed(entry, need)) &&
+        needWords.every(({ said, has }) => has.every((need) => hasNeed(entry, need)) || isInName(entry, said)) &&
         only.every((one) => isOnly(entry, one, framework)) &&
         (except === 'price' || price.length === 0 || price.includes(priceOf(entry))) &&
-        (except === 'look' || look.length === 0 || look.some((one) => entry.looks.includes(one))),
+        (except === 'look' || hasLook(entry)),
     )
 
-  const special = has.some((need) => need !== 'complete')
+  const special = [...asked.has, ...understood.flatMap((one) => one.has)].some((need) => need !== 'complete')
   const found = matching().sort(byUse(framework, special))
   // Sorting keeps the order of equals, so within the best names the most used ones still come first.
-  if (search) found.sort(bySearch(search))
+  if (search) found.sort(bySearch(search, understood, rest))
   if (sort !== 'used') found.sort(ORDER[sort])
 
   const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE))
@@ -209,6 +234,8 @@ export async function browse(asked: Filters) {
   return {
     total: entries.length,
     filters,
+    /** What the words of the search mean. */
+    understood,
     found: found.length,
     /** The address of the next ones. Null after the last. */
     next: page < pages ? libraryAddress({ ...filters, page: page + 1 }) : null,

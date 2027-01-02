@@ -62,10 +62,14 @@ If you cannot open something, say which one and what you did without it.
 | They say | Search with | Then look for |
 | --- | --- | --- |
 | goofy, silly, fun, like a cartoon | `playful`, `colorful` | wobbly or very round shapes, thick outlines, bounce, drawings |
+| for kids, for children | `playful`, `colorful` | large shapes, clear colors, pictures next to words |
 | cute, cozy, friendly | `soft`, `playful` | round corners, warm or pastel colors |
 | like a game, retro, comic | `playful`, `bold` | pixels, thick borders, hard shadows |
 | fancy, elegant, luxury | `editorial`, `minimal` | large type, a lot of space, few colors |
 | serious, trustworthy | `corporate`, `minimal` | plain shapes, quiet colors |
+| calm, clean, simple | `minimal`, `soft` | few lines, few colors, space between things |
+| compact | `dense` | small type, thin rows, much on one screen |
+| shiny, glass | `glossy` | blur, gradients, light on the edges |
 
 `looks` only narrows the list. The exact feeling is in `style` and in the pictures, so read every `style` and open the pictures: a retro desktop and a cartoon island are both `playful`. "Goofier" or "calmer" compares with what they have now, so look at that first. If there are few matches, a library with `restyle: easy` and a strong theme can get there too.
 
