@@ -3,20 +3,20 @@
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from 'react'
 import { deal } from './deal'
-import { PARTS, type PartName } from './parts'
+import { PARTS, type PartName } from './looks'
 import { createReels, type Reels } from './reels'
 import s from './wall.module.css'
 
-/** Beside the title there is room for one tall column on each side. */
+/** Beside the title there is room for one tall column on each side. Two looks that are alike are never next to each other. */
 const COLUMNS: readonly (readonly PartName[])[] = [
-  ['orders', 'todo', 'revenue', 'alerts', 'calendar', 'average', 'ask', 'stars', 'countries', 'code', 'saved', 'goal', 'tags', 'schedule', 'seats', 'upload', 'tickets'],
-  ['activity', 'invoices', 'volume', 'traffic', 'period', 'plan', 'customers', 'storage', 'chat', 'pages', 'payment', 'uptime', 'questions', 'player', 'confirm', 'swatches', 'menu', 'search'],
+  ['price', 'weather', 'copyWindow', 'alerts', 'terminal', 'theme', 'power', 'invoices', 'chat', 'notes', 'orders', 'booking', 'labels', 'controls', 'radar', 'storage', 'time'],
+  ['distance', 'saveGame', 'likes', 'payment', 'todo', 'song', 'visitors', 'questions', 'emptyBin', 'monitor', 'calendar', 'pricing', 'news', 'code', 'team', 'steps'],
 ]
 
 /** On narrower pages they are two rows under the button. The parts in a row are about equally high. */
 const ROWS: readonly (readonly PartName[])[] = [
-  ['revenue', 'orders', 'traffic', 'invoices', 'todo', 'activity', 'countries', 'chat', 'payment', 'schedule', 'confirm', 'goal'],
-  ['plan', 'ask', 'average', 'customers', 'storage', 'volume', 'code', 'player', 'uptime', 'swatches', 'upload', 'questions'],
+  ['price', 'distance', 'copyWindow', 'visitors', 'saveGame', 'invoices', 'payment', 'todo', 'time', 'terminal', 'theme', 'chat', 'orders', 'emptyBin', 'labels', 'team'],
+  ['weather', 'likes', 'power', 'song', 'controls', 'questions', 'storage', 'notes', 'pricing', 'monitor', 'booking', 'code', 'steps'],
 ]
 
 export type WallHandle = {

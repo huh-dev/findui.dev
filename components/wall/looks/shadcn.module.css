@@ -1,0 +1,108 @@
+.card {
+  --face: #fff;
+  --line: #e5e5e5;
+  --ink: #0a0a0a;
+  --soft: #737373;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--face);
+  color: var(--ink);
+  font-weight: 560;
+}
+
+:global([data-theme='dark']) .card {
+  --face: #171717;
+  --line: #303030;
+  --ink: #fafafa;
+  --soft: #a1a1a1;
+}
+
+.soft {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.orders {
+  min-height: 152px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.head > * {
+  padding: 9px 16px;
+}
+
+.total {
+  display: grid;
+  min-width: 76px;
+  border-left: 1px solid var(--line);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  place-items: center;
+}
+
+.bars {
+  display: flex;
+  height: 98px;
+  flex: none;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 16px 14px;
+}
+
+.bars button {
+  flex: 1;
+  background: #2b7fff;
+  border-radius: 2px;
+}
+
+.bars button:hover {
+  background: #1a66d9;
+}
+
+.bars [data-on],
+.bars [data-on]:hover {
+  background: var(--ink);
+}
+
+.otp {
+  min-height: 92px;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.slots > span {
+  height: 36px;
+  border: 1px solid var(--line);
+  border-left-width: 0;
+  font-size: 15px;
+  line-height: 34px;
+  text-align: center;
+}
+
+.slots > :first-child {
+  border-left-width: 1px;
+  border-radius: 8px 0 0 8px;
+}
+
+.slots > :last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.slots [data-on] {
+  box-shadow:
+    0 0 0 1px var(--soft),
+    0 0 0 4px color-mix(in srgb, var(--soft) 35%, transparent);
+}

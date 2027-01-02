@@ -1,0 +1,64 @@
+.island {
+  --cream: #f7f3df;
+  --brown: #725d42;
+  padding: 9px;
+  border-radius: 24px;
+  background: #86c9a0;
+  color: var(--brown);
+  font-family: 'Quicksand Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:global([data-theme='dark']) .island {
+  --cream: #40362c;
+  --brown: #f2e4ce;
+  background: #3f6e52;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 17px;
+  background: var(--cream);
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+}
+
+.amount > span {
+  width: 30px;
+  text-align: center;
+}
+
+.amount button {
+  display: grid;
+  width: 30px;
+  height: 28px;
+  border-radius: 14px;
+  background: #19c8b9;
+  box-shadow: 0 3px #0f9d91;
+  color: #fff;
+  place-items: center;
+}
+
+.amount button:active {
+  box-shadow: 0 0 #0f9d91;
+  transform: translateY(3px);
+}
+
+.stars {
+  display: flex;
+  gap: 3px;
+  color: color-mix(in srgb, var(--brown) 25%, transparent);
+}
+
+.stars [data-on] {
+  color: #f5b400;
+}

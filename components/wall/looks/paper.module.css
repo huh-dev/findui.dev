@@ -1,0 +1,92 @@
+.paper {
+  --ink: #41403e;
+  --sheet: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: 'Neucha', cursive;
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 20px;
+}
+
+:global([data-theme='dark']) .paper {
+  --ink: #f0efec;
+  --sheet: #33322f;
+}
+
+.todo {
+  min-height: 152px;
+  gap: 7px;
+  padding: 14px 20px;
+}
+
+.title {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.todo button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo i {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--ink);
+  border-radius: 15px 5px 13px 4px / 4px 13px 5px 15px;
+  place-items: center;
+}
+
+.todo [data-on] {
+  text-decoration: line-through;
+}
+
+.todo [data-on] i {
+  border-color: #0b74d5;
+  color: #0b74d5;
+}
+
+:global([data-theme='dark']) .todo [data-on] i {
+  border-color: #69a1d4;
+  color: #69a1d4;
+}
+
+.notes {
+  display: grid;
+  gap: 10px;
+}
+
+.notes > * {
+  min-height: 48px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.notes > .good {
+  --ink: #4d6b2b;
+  --sheet: #e2ead7;
+}
+
+.notes > .careful {
+  --ink: #7a6a00;
+  --sheet: #f6f2c8;
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+}
+
+:global([data-theme='dark']) .notes > .good {
+  --ink: #b9d69a;
+  --sheet: #2f3a24;
+}
+
+:global([data-theme='dark']) .notes > .careful {
+  --ink: #e6d873;
+  --sheet: #3b3719;
+}

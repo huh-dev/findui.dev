@@ -1,0 +1,61 @@
+.panel {
+  --face: #fff;
+  --ink: #1f2328;
+  --edge: #818b98;
+  --blue: #0969da;
+  min-height: 152px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--face);
+  box-shadow:
+    0 0 0 1px rgb(209 217 224 / 0.9),
+    0 6px 14px rgb(37 41 46 / 0.12);
+  color: var(--ink);
+}
+
+:global([data-theme='dark']) .panel {
+  --face: #151b23;
+  --ink: #f0f6fc;
+  --edge: #656c76;
+  --blue: #1f6feb;
+  box-shadow: 0 0 0 1px #3d444d;
+}
+
+.title {
+  padding: 2px 8px 4px;
+  font-weight: 600;
+}
+
+.panel button {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+.panel button:hover {
+  background: color-mix(in srgb, var(--edge) 16%, transparent);
+}
+
+.panel i {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  color: #fff;
+  place-items: center;
+}
+
+.panel [data-on] i {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.panel b {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}

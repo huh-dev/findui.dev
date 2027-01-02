@@ -1,0 +1,88 @@
+:is(.stats, .chat) {
+  --base: #fff;
+  --base-3: #f2f2f2;
+  --ink: #18181b;
+  --primary: oklch(45% 0.24 277);
+  --secondary: oklch(65% 0.241 354.3);
+  background: var(--base);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
+}
+
+:global([data-theme='dark']) :is(.stats, .chat) {
+  --base: #1d232a;
+  --ink: #ecf9ff;
+  --primary: oklch(72% 0.17 277);
+  --secondary: oklch(70% 0.22 354.3);
+}
+
+.stats {
+  display: grid;
+  min-height: 92px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.stats > span {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 12px 14px;
+}
+
+.stats > span + span {
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.label {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+:is(.first, .second) {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+.first {
+  color: var(--primary);
+}
+
+.second {
+  color: var(--secondary);
+}
+
+.stats :is(button, svg.second) {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  line-height: 0;
+}
+
+.chat {
+  align-items: flex-start;
+  gap: 7px;
+  padding: 14px;
+}
+
+.chat > span {
+  padding: 8px 13px;
+  border-radius: 16px 16px 16px 2px;
+  background: oklch(77% 0.152 181.9);
+  color: oklch(26% 0.063 188.4);
+  font-weight: 500;
+}
+
+.chat > :nth-child(2) {
+  align-self: flex-end;
+  border-radius: 16px 16px 2px;
+  background: oklch(45% 0.24 277);
+  color: #fff;
+}
+
+.chat > :last-child {
+  background: oklch(82% 0.189 84.4);
+  color: oklch(33% 0.112 45.9);
+}

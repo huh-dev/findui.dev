@@ -1,0 +1,72 @@
+.card {
+  --face: #fff;
+  --track: #e9ecef;
+  --ink: #000;
+  --soft: #6b7279;
+  min-height: 152px;
+  padding: 14px 16px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: var(--face);
+  color: var(--ink);
+}
+
+:global([data-theme='dark']) .card {
+  --face: #2e2e2e;
+  --track: #424242;
+  --ink: #e6e6e6;
+  --soft: #adb5bd;
+  border-color: #424242;
+}
+
+.label {
+  font-weight: 560;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin: 6px 0 10px;
+}
+
+.colors button {
+  display: grid;
+  height: 24px;
+  border-radius: 4px;
+  color: #fff;
+  place-items: center;
+}
+
+.card input {
+  display: block;
+  width: 100%;
+  height: 8px;
+  flex: none;
+  margin: 6px 0 4px;
+  appearance: none;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color) var(--value), var(--track) var(--value));
+  cursor: pointer;
+}
+
+.card input::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  appearance: none;
+  border: 4px solid var(--color);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.card input::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 4px solid var(--color);
+  border-radius: 50%;
+  background: #fff;
+}
