@@ -15,11 +15,11 @@ It has to be free.`
 export function AgentGroup() {
   return (
     <Group id="agent" kind="design" name="Ada">
-      <Section id="start" example={<CodeBlock tall code={ONCE_PROMPT} label="the prompt" />}>
+      <Section id="start" example={<CodeBlock tall code={ONCE_PROMPT} label="the prompt" counts="prompt" />}>
         <p>Open your project in your coding agent and paste this prompt. Add a line about what you are building, so the agent has more to go on.</p>
         <p>It sends the agent to the catalog on findui.dev, so there is nothing to install. The agent needs to be able to use the network.</p>
       </Section>
-      <Section id="skill" example={<CodeBlock code={SKILL_COMMAND} label="the install command" />}>
+      <Section id="skill" example={<CodeBlock code={SKILL_COMMAND} label="the install command" counts="command" />}>
         <p>With the skill you do not need to paste anything. Your agent uses it when you ask for a UI library, or start an interface without one.</p>
         <p>It chooses the same way as the prompt, with more help for reading designs from screenshots, websites, Figma files and documents.</p>
         <p>

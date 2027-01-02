@@ -1,0 +1,25 @@
+{
+  "name": "findui",
+  "version": "1.0.0",
+  "description": "Adds the findui skill to your coding agent, so it finds the UI library that fits your project.",
+  "keywords": ["ui-library", "component-library", "design-system", "agent-skill", "skills", "ai", "cli"],
+  "homepage": "https://findui.dev",
+  "bugs": "https://github.com/huh-dev/findui.dev/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huh-dev/findui.dev.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "findui": "findui.mjs"
+  },
+  "files": ["findui.mjs"],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "dependencies": {
+    "skills": "^1.13.1"
+  }
+}

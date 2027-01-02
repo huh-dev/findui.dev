@@ -1,6 +1,10 @@
 import { COVERS, FINISHES, LOOKS, ROLES } from '@/lib/catalog/design'
 import { REPO } from '@/lib/github'
 
+/** What people can copy to use findui: the skill for their agent, the command that adds it, and the prompt without it. Each is counted. */
+export const COPIES = ['skill', 'command', 'prompt'] as const
+export type Copy = (typeof COPIES)[number]
+
 /** What people run themselves to add the skill to a project. */
 export const SKILL_COMMAND = `npx skills add ${REPO}`
 

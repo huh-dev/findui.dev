@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "catalog:push": "node --env-file-if-exists=.env scripts/push-catalog.mjs",
-    "pictures:push": "node --env-file-if-exists=.env scripts/push-pictures.mjs"
+    "pictures:push": "node --env-file-if-exists=.env scripts/push-pictures.mjs",
+    "copies": "node --env-file-if-exists=.env scripts/copies.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",

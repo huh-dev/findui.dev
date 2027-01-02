@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { CopyCheck } from '@/components/ui/copy-check'
-import { ONCE_PROMPT, SKILL_COMMAND, SKILL_PROMPT } from '@/lib/skill'
+import { countCopy } from '@/lib/count-copy'
+import { ONCE_PROMPT, SKILL_COMMAND, SKILL_PROMPT, type Copy } from '@/lib/skill'
 import { cn } from '@/lib/utils'
 import s from './halves.module.css'
 import { Pocket } from './Pocket'
@@ -13,12 +14,16 @@ type HalfProps = {
   about: string
   action: string
   text: string
+  counts: Copy
   onCopied: () => void
 }
 
 /** One half. All of it copies. */
-function Half({ ref, className, title, about, action, text, onCopied }: HalfProps) {
-  const [copied, copy] = useCopy(text, onCopied)
+function Half({ ref, className, title, about, action, text, counts, onCopied }: HalfProps) {
+  const [copied, copy] = useCopy(text, () => {
+    countCopy(counts)
+    onCopied()
+  })
   return (
     <>
       <button ref={ref} type="button" className={cn(s.half, className)} onClick={copy}>
@@ -37,7 +42,7 @@ function Half({ ref, className, title, about, action, text, onCopied }: HalfProp
 }
 
 function CommandLink() {
-  const [copied, copy] = useCopy(SKILL_COMMAND)
+  const [copied, copy] = useCopy(SKILL_COMMAND, () => countCopy('command'))
   return (
     <>
       {/* The hidden label keeps the width, so the row does not jump. */}
@@ -97,6 +102,7 @@ export function Halves({ first, pill, closing, onCopied, onClose }: Props) {
           about="Your agent uses it every time you need a UI library, and picks from the whole catalog."
           action="Copy for my agent"
           text={SKILL_PROMPT}
+          counts="skill"
           onCopied={onCopied}
         />
         <Half
@@ -105,6 +111,7 @@ export function Halves({ first, pill, closing, onCopied, onClose }: Props) {
           about="Nothing to install. Your agent looks through the catalog on findui.dev."
           action="Copy prompt"
           text={ONCE_PROMPT}
+          counts="prompt"
           onCopied={onCopied}
         />
       </div>
