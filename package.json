@@ -12,7 +12,9 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "catalog:push": "node --env-file-if-exists=.env scripts/push-catalog.mjs",
     "pictures:push": "node --env-file-if-exists=.env scripts/push-pictures.mjs",
-    "copies": "node --env-file-if-exists=.env scripts/copies.mjs"
+    "copies": "node --env-file-if-exists=.env scripts/copies.mjs",
+    "health": "node --env-file-if-exists=.env scripts/health.mjs",
+    "health:check": "node --env-file-if-exists=.env scripts/check-health.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
