@@ -1,6 +1,6 @@
 /* Looks up the newest release of every library, and whether it is deprecated, archived or gone, and saves that on a findui server.
    It runs every Monday in .github/workflows/health.yml, and takes about a minute.
-   Local: GITHUB_TOKEN=$(gh auth token) pnpm health:check http://localhost:3000
+   Local: GITHUB_TOKEN=$(gh auth token) pnpm health:check http://localhost:3100
    Live:  the same without the address, with the key of the live server as FINDUI_LIVE_API_KEY in .env
    Add --dry to only see what it finds. */
 const args = process.argv.slice(2)

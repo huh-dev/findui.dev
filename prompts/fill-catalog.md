@@ -4,7 +4,7 @@ You are filling the catalog of findui, a site that helps coding agents find the 
 
 ## Connect
 
-- Address: `http://localhost:3000/api/catalog`. If nothing answers there, start the site with `pnpm dev`. If it says the database is missing, run `pnpm db:migrate` first.
+- Address: `http://localhost:3100/api/catalog`. If nothing answers there, start the site with `pnpm dev`. If it says the database is missing, run `pnpm db:migrate` first.
 - Key: `FINDUI_API_KEY` in the `.env` file at the root of the project. Load it with `set -a; . ./.env; set +a`. Never print it, save it anywhere else or send it to another address.
 - Write only through the API. Do not open the database yourself or edit any code.
 

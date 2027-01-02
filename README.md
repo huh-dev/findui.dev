@@ -133,7 +133,7 @@ With the site running, fill the catalog from a second terminal:
 pnpm catalog:push
 ```
 
-The site is now at [localhost:3000](http://localhost:3000). The `SPACES_*` settings are only needed to add pictures of libraries.
+The site is now at [localhost:3100](http://localhost:3100). The `SPACES_*` settings are only needed to add pictures of libraries.
 
 ## Contributing
 
