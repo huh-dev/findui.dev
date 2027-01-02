@@ -207,6 +207,11 @@
     --from: -56px 0;
   }
 
+  /* The page you leave stays still. PageChange.tsx marks its #main. */
+  :global(#main[data-leaving]) ~ .wall .reel {
+    animation: none;
+  }
+
   .pause {
     transition:
       color 150ms,

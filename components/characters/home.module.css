@@ -200,6 +200,11 @@
     animation: none;
   }
 
+  /* A click on a link marks <html> while this page is still here. Without this its own entrance would play again. */
+  .home .main[data-leaving] :is(.arrives, .action) {
+    animation: none;
+  }
+
   /* The old one leaves upwards, then the new one comes up from below. */
   .turns > [data-turn='in'] {
     animation: turn-in 420ms 90ms var(--ease-out) backwards;
