@@ -9,7 +9,7 @@ Choose a UI library the way a good designer would: understand the wanted design 
 
 The libraries are not in this skill. They are in the findui catalog, which changes, so read it every time. The maintainer of findui approves every library in it. People can suggest one, but nobody else can publish to it. Do not choose from memory: you would pick the famous ones and miss the one that fits.
 
-This is version 1 of the skill. Every answer from the catalog starts with `skillVersion`, the newest one. If that number is higher, finish the job with this version, and add one line at the end of your answer: "There is a newer findui skill. Run `npx skills update findui` to get it." Say it once, and do not run it yourself unless they ask. If the number is missing, the same or lower, say nothing about it.
+This is version 2 of the skill. Every answer from the catalog starts with `skillVersion`, the newest one. If that number is higher, finish the job with this version, and add one line at the end of your answer: "There is a newer findui skill. Run `npx skills update findui` to get it." Say it once, and do not run it yourself unless they ask. If the number is missing, the same or lower, say nothing about it.
 
 ## 1. Read the project
 
