@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-/* A short name for the installer of the skill: `npx findui` runs `skills add huh-dev/findui.dev`.
+/* A short name for the installer of the skill: `npx findui.dev` runs `skills add huh-dev/findui.dev`.
    The skill comes from GitHub, so a change to it needs no new version of this package. */
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const HELP = `Adds the findui skill to your coding agent, so it finds the UI library that fits your project.
 
-  npx findui           Add the skill to this project
-  npx findui -g        Add it to all your projects
-  npx findui -y        Add it without questions
-  npx findui update    Get the newest version of the skill
+  npx findui.dev           Add the skill to this project
+  npx findui.dev -g        Add it to all your projects
+  npx findui.dev -y        Add it without questions
+  npx findui.dev update    Get the newest version of the skill
 
 Other options go to the installer: https://www.npmjs.com/package/skills
 Website: https://findui.dev`

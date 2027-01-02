@@ -5,17 +5,17 @@ Adds the [findui](https://findui.dev) skill to your coding agent. The agent read
 Run this in your project:
 
 ```bash
-npx findui
+npx findui.dev
 ```
 
 Then ask your agent for a UI library in your own words. It shows you up to three options and installs nothing before your yes.
 
 | Command | What it does |
 | --- | --- |
-| `npx findui` | Adds the skill to this project |
-| `npx findui -g` | Adds it to all your projects |
-| `npx findui -y` | Adds it without questions |
-| `npx findui update` | Gets the newest version of the skill |
+| `npx findui.dev` | Adds the skill to this project |
+| `npx findui.dev -g` | Adds it to all your projects |
+| `npx findui.dev -y` | Adds it without questions |
+| `npx findui.dev update` | Gets the newest version of the skill |
 
 You need Node.js 22.20 or newer. This package only installs the skill. It is not a UI library, and your project does not need it as a dependency.
 
