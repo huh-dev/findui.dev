@@ -157,6 +157,8 @@ Check the finalists on their own websites before you pick one. Confirm that the 
 
 Show your pick first, then up to two others that are really different, not three of the same kind. If only one fits, show one. Every library has a page on findui with pictures, at `https://findui.dev/library/` and then its `id`. Link the name of each one to it, so the person can look before anything is installed. When an option is two libraries, link both.
 
+With two or three options, also link to the page that shows them next to each other: `https://findui.dev/compare?ids=` and then their ids with commas between, your pick first. It takes three ids at most, so for an option that is two libraries use the foundation.
+
 ```markdown
 **The design:** [the brief in one sentence, with the files it comes from and what you assumed]
 
@@ -169,7 +171,7 @@ Show your pick first, then up to two others that are really different, not three
 **2. [Name](https://findui.dev/library/id), if you want [the difference]**
 ...
 
-Open the links to see what they look like. Shall I install [Name], or should I change something first, such as [two directions that suit this project, like "softer" or "more compact"]? You can also say "just pick one for me".
+[See them next to each other](https://findui.dev/compare?ids=id,id,id), or open one for more pictures. Shall I install [Name], or should I change something first, such as [two directions that suit this project, like "softer" or "more compact"]? You can also say "just pick one for me".
 ```
 
 Then stop, unless they asked you to choose for them. Install nothing and change nothing in the project before the person says which one.
