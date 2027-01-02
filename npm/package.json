@@ -1,5 +1,5 @@
 {
-  "name": "findui",
+  "name": "findui.dev",
   "version": "1.0.0",
   "description": "Adds the findui skill to your coding agent, so it finds the UI library that fits your project.",
   "keywords": ["ui-library", "component-library", "design-system", "agent-skill", "skills", "ai", "cli"],
