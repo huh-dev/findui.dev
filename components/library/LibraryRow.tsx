@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CompareTick } from '@/components/compare/CompareTick'
 import type { Listed } from '@/lib/catalog/browse'
 import { MostUsed } from './MostUsed'
 import { New } from './New'
@@ -23,6 +24,7 @@ export function LibraryRow({ library: { id, name, fit, price, frameworks, mostUs
           {mostUsed && <MostUsed />}
         </h2>
         <p>{fit}</p>
+        <CompareTick id={id} name={name} picture={picture} />
       </div>
       <div className={s.side}>
         <p>

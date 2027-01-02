@@ -1,0 +1,121 @@
+/* Above the link that covers the whole row. */
+.tick {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 -4px -6px;
+  padding: 0 10px 0 6px;
+  border-radius: 8px;
+  color: var(--c-muted);
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
+.tick:hover {
+  background: var(--c-pill);
+}
+
+.tick:is(:hover, :has(:checked)) {
+  color: var(--c-ink);
+}
+
+.tick:has(:disabled) {
+  background: none;
+  color: var(--c-muted);
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* The same box as in the filters. */
+.tick input {
+  --size: 18px;
+  display: grid;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  margin: 0;
+  place-content: center;
+  appearance: none;
+  border: 1.5px solid var(--c-muted);
+  border-radius: 6px;
+  background: var(--c-bg);
+  cursor: inherit;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.tick input::before {
+  width: calc(var(--size) * 0.7);
+  height: calc(var(--size) * 0.7);
+  background: var(--accent-ink);
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4 4.8 9l5-5.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+}
+
+.tick input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.tick input:checked::before {
+  opacity: 1;
+}
+
+.tick input:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (max-width: 859px) {
+  .tick {
+    height: 44px;
+    margin-bottom: -8px;
+    font-size: 15px;
+  }
+
+  .tick input {
+    --size: 22px;
+  }
+}
+
+/* Without JavaScript nothing remembers the ticks. */
+@media (scripting: none) {
+  .tick {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tick input {
+    appearance: auto;
+  }
+
+  .tick input::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tick input::before {
+    transform: scale(0.4);
+    transition:
+      opacity 120ms,
+      transform 160ms var(--ease-out);
+  }
+
+  .tick input:checked::before {
+    transform: none;
+  }
+
+  .tick:active input:enabled {
+    transform: scale(0.92);
+  }
+}
