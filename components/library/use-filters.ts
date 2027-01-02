@@ -43,6 +43,8 @@ export function useFilters(filters: Filters) {
     const to = libraryAddress(next)
     changed.current = to !== address
     setAsked(next.search)
+    // A choice can take words out of the search. What someone types stays as it is, also the space at the end.
+    if (how === 'push' && change.search !== undefined) setText(change.search)
     startTransition(() => {
       setShown(next)
       router[how](to, { scroll: false })

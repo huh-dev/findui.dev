@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function LibraryPage({ searchParams }: Props) {
-  const { total, filters, found, libraries, next, choices } = await browse(readFilters(await searchParams))
+  const { total, filters, understood, found, libraries, next, choices } = await browse(readFilters(await searchParams))
   const address = libraryAddress(filters)
   const name = frameworkInWords(filters, choices)
   return (
@@ -47,7 +47,7 @@ export default async function LibraryPage({ searchParams }: Props) {
       <main id="main" className={s.main}>
         <h1>{name ? `UI libraries for ${name}` : 'UI libraries'}</h1>
         <p className={s.lead}>{name ? 'See what each one looks like, what it has and what it costs.' : `${total.toLocaleString('en')} libraries for websites and apps.`}</p>
-        <Browse filters={filters} choices={choices} found={found}>
+        <Browse filters={filters} understood={understood} choices={choices} found={found}>
           {filters.page > 1 && (
             <p className={r.start}>
               <Link href={libraryAddress({ ...filters, page: 1 })}>Start from the first library</Link>
