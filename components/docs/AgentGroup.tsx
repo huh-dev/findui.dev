@@ -59,7 +59,7 @@ export function AgentGroup() {
           <p>It keeps the one you have and looks for an addition that fills the gap, such as charts. If you want to replace it, say so.</p>
         </Section>
         <Section id="approve">
-          <p>The agent shows its pick and up to two real alternatives, with the reason, the price and the downside. Each one links to its page here, so you can look at pictures first.</p>
+          <p>The agent shows its pick and up to two real alternatives, with the reason, the price and the downside. Each one links to its page here, so you can look at pictures first, and one more link shows them next to each other.</p>
           <p>Nothing is installed before your yes. Not quite right? Say what you would change, such as “softer” or “with charts”, and it searches again.</p>
           <p>In a hurry? Say “just find one for me”, and the agent chooses and installs it right away. It still asks if the library costs money or replaces one you already use.</p>
         </Section>

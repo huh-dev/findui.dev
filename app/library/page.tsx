@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import shell from '@/components/characters/shell.module.css'
 import { TopBar } from '@/components/characters/TopBar'
+import { CompareBar } from '@/components/compare/CompareBar'
 import { Footer } from '@/components/footer/Footer'
 import { Browse } from '@/components/library/Browse'
 import s from '@/components/library/browse.module.css'
@@ -64,6 +65,7 @@ export default async function LibraryPage({ searchParams }: Props) {
           )}
         </Browse>
       </main>
+      <CompareBar />
       <Footer />
     </div>
   )

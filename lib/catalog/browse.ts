@@ -268,6 +268,12 @@ export async function getAllIds() {
   return { frameworks: groups.flatMap(({ frameworks }) => frameworks.map(({ id }) => id)), libraries: entries.map(({ id }) => id) }
 }
 
+/** The libraries of a comparison, in the order of the address. One that is not in the catalog is left out. */
+export async function getCompared(ids: readonly string[]) {
+  const { entries } = await load()
+  return ids.flatMap((id) => entries.find((entry) => entry.id === id) ?? [])
+}
+
 /** Everything about one library, and a few like it for the same framework. Null when there is none with this id. */
 export async function getLibraryPage(id: string) {
   const { entries } = await load()

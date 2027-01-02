@@ -15,15 +15,12 @@ import { LastRelease, Problem } from '@/components/library/Health'
 import { Picture } from '@/components/library/Picture'
 import { JsonLd } from '@/components/JsonLd'
 import { getLibraryPage, type Group } from '@/lib/catalog/browse'
-import { libraryAddress, NEEDS } from '@/lib/catalog/filters'
+import { libraryAddress } from '@/lib/catalog/filters'
 import { PICTURE, pictureUrl } from '@/lib/catalog/picture-sizes'
+import { neededFor, partName } from '@/lib/catalog/words'
 import { pageMetadata, SITE_URL } from '@/lib/seo'
 
-/** How the catalog says that the install line is for one of several frameworks. */
-const OWN_PACKAGE = 'The package for your framework'
-
 const inWords = new Intl.ListFormat('en')
-const partName = (part: string) => NEEDS.find(({ value }) => value === part)?.label ?? 'Buttons and basics'
 
 /** What people call a library that is made for one thing. */
 const KINDS: Readonly<Partial<Record<string, string>>> = { charts: 'chart library', tables: 'table library' }
@@ -71,7 +68,7 @@ export default async function LibraryPage({ params }: Props) {
   const { library, mostUsed, isNew, similar, more } = found
   const { name, fit, groups, pictures, needs, price, covers, style, skip, install, site, health } = library
   const [cover, ...others] = pictures
-  const needed = needs.filter((need) => need !== OWN_PACKAGE)
+  const needed = neededFor(library)
   const first = groups[0]?.frameworks[0]
   const crumbs = [{ name: 'Library', path: '/library' }, ...(first ? [{ name: first.name, path: libraryAddress({ framework: first.id }) }] : []), { name, path: `/library/${library.id}` }]
   return (
