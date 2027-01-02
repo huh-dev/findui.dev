@@ -3,11 +3,13 @@ import { cache } from 'react'
 import { hasDatabase } from '@/lib/db'
 import { FEATURED, getCatalog, getNewLibraries } from '.'
 import { RESTYLES } from './design'
+import { getHealth, type Health } from './health'
 import { libraryAddress, LOOK_CHOICES, NEEDS, ONLY, PRICES, type Filters, type Need, type Only, type Order, type Price } from './filters'
 import { fitsLink, hasSameHost, readLink } from './links'
 import { understand } from './loose-words'
 import { MOST_USED } from './most-used'
 import type { LibraryPicture } from './picture-sizes'
+import type { Releases } from './releases'
 import { getPictures } from './pictures'
 import type { CatalogLibrary, Framework } from './schema'
 import { plainWord, splitWords, type Understood } from './search-words'
@@ -32,10 +34,12 @@ type Entry = CatalogLibrary & {
   pictures: readonly LibraryPicture[]
   /** When it was added, in seconds. 0 when that is too long ago to be new. */
   newSince: number
+  /** Undefined when the weekly check found nothing about it. */
+  health: Health | undefined
 }
 
 /** What a list shows about a library. */
-export type Listed = { id: string; name: string; fit: string; price: string; frameworks: readonly string[]; mostUsed: boolean; isNew: boolean; picture: LibraryPicture | undefined }
+export type Listed = { id: string; name: string; fit: string; price: string; frameworks: readonly string[]; mostUsed: boolean; isNew: boolean; picture: LibraryPicture | undefined; releases: Releases | null }
 
 /** Without a database the libraries in lib/libraries.ts are still there, and these are the frameworks they are for. */
 const WITHOUT_DATABASE: readonly Pick<Framework, 'id' | 'name' | 'basedOn'>[] = [
@@ -50,9 +54,9 @@ const WITHOUT_DATABASE: readonly Pick<Framework, 'id' | 'name' | 'basedOn'>[] = 
 
 /** Everything, once per request. It takes about 10 ms, so the pages are always up to date without a cache. */
 const load = cache(async () => {
-  const [{ frameworks, libraries }, pictures, added] = hasDatabase()
-    ? await Promise.all([getCatalog(), getPictures(), getNewLibraries()])
-    : [{ frameworks: WITHOUT_DATABASE, libraries: [] }, new Map<string, readonly LibraryPicture[]>(), new Map<string, number>()]
+  const [{ frameworks, libraries }, pictures, added, health] = hasDatabase()
+    ? await Promise.all([getCatalog(), getPictures(), getNewLibraries(), getHealth()])
+    : [{ frameworks: WITHOUT_DATABASE, libraries: [] }, new Map<string, readonly LibraryPicture[]>(), new Map<string, number>(), new Map<string, Health>()]
   const all = [...FEATURED, ...libraries]
 
   const byId = new Map(frameworks.map((framework) => [framework.id, framework]))
@@ -81,6 +85,7 @@ const load = cache(async () => {
     groups: groups.filter(({ id }) => ids.has(id)).map((group) => ({ ...group, frameworks: group.frameworks.filter(({ id }) => worksIn(library.frameworks, id)) })),
     pictures: pictures.get(library.id) ?? [],
     newSince: added.get(library.id) ?? 0,
+    health: health.get(library.id),
   }))
   return { groups, entries }
 })
@@ -131,6 +136,7 @@ const PRICE_ORDER = PRICES.map(({ value }) => value)
 /** Equals stay in the order of byUse. */
 const ORDER: Readonly<Record<Exclude<Order, 'used'>, (a: Entry, b: Entry) => number>> = {
   new: (a, b) => b.newSince - a.newSince,
+  updated: (a, b) => (b.health?.lastRelease ?? '').localeCompare(a.health?.lastRelease ?? ''),
   parts: (a, b) => b.covers.length - a.covers.length,
   free: (a, b) => PRICE_ORDER.indexOf(priceOf(a)) - PRICE_ORDER.indexOf(priceOf(b)),
   restyle: (a, b) => RESTYLES.indexOf(a.restyle) - RESTYLES.indexOf(b.restyle),
@@ -150,6 +156,7 @@ const toListed = (entry: Entry, framework?: string): Listed => ({
   mostUsed: isMostUsed(entry, framework),
   isNew: entry.newSince > 0,
   picture: entry.pictures[0],
+  releases: entry.health?.releases ?? null,
 })
 
 /** Every word has to be in the name or in what it is best at. */

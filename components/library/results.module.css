@@ -64,7 +64,7 @@
   color: var(--c-soft);
 }
 
-.row .side {
+.row .side p {
   margin: 0;
   color: var(--c-muted);
   font-size: 13.5px;

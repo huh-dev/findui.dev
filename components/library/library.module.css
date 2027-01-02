@@ -82,6 +82,43 @@
   color: var(--c-soft);
 }
 
+.intro .released {
+  margin-top: 12px;
+  color: var(--c-muted);
+  font-size: 14px;
+}
+
+.released time {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+.problem {
+  --tone: color-mix(in srgb, var(--down) 80%, var(--c-ink));
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--down) 9%, var(--c-bg));
+  color: var(--tone);
+  font-size: 14px;
+}
+
+.problem svg {
+  margin-top: 2px;
+}
+
+.intro .problem p {
+  margin: 0;
+  color: inherit;
+}
+
+.problem strong {
+  display: block;
+  font-weight: 600;
+}
+
 .website {
   display: inline-flex;
   height: 44px;

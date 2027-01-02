@@ -9,6 +9,8 @@ export type Library = {
   /** The short price comes first, before the comma. */
   price: string
   install: string
+  /** The name in the package registry. Left out when there is no package, as with copied code. */
+  package?: string
   /** When to pick something else. */
   skip: string
   /** How an agent can tell the install worked. */
@@ -79,6 +81,7 @@ export const LIBRARIES = [
     needs: ['React'],
     price: 'Free, MIT',
     install: 'npm i @base-ui/react',
+    package: '@base-ui/react',
     skip: 'Teams that want a finished look',
     check: 'Popups open above the page',
     site: 'base-ui.com',
@@ -96,6 +99,7 @@ export const LIBRARIES = [
     needs: ['Tailwind CSS 4'],
     price: 'Free, MIT',
     install: 'npm i -D daisyui@latest',
+    package: 'daisyui',
     skip: 'Complex widgets with keyboard logic',
     check: 'A btn class renders as a styled button',
     site: 'daisyui.com',
@@ -113,6 +117,7 @@ export const LIBRARIES = [
     needs: ['React 19', 'Tailwind CSS 4'],
     price: 'Free, Apache 2.0',
     install: 'npm i @heroui/react @heroui/styles',
+    package: '@heroui/react',
     skip: 'Projects on Tailwind CSS 3',
     check: 'The styles import sits after Tailwind',
     site: 'heroui.com',
@@ -130,6 +135,7 @@ export const LIBRARIES = [
     needs: ['React'],
     price: 'Free, MIT',
     install: 'npm i @mantine/core @mantine/hooks',
+    package: '@mantine/core',
     skip: 'Projects built around Tailwind CSS',
     check: 'MantineProvider wraps the app',
     site: 'mantine.dev',
@@ -147,6 +153,7 @@ export const LIBRARIES = [
     needs: ['React', 'Tailwind CSS'],
     price: 'Free, MIT',
     install: 'npx shadcn@latest init',
+    package: 'shadcn',
     skip: 'Projects without Tailwind CSS',
     check: 'components.json exists',
     site: 'ui.shadcn.com',
@@ -164,6 +171,7 @@ export const LIBRARIES = [
     needs: ['React', 'Tailwind CSS 4'],
     price: 'Free parts, Pro charts',
     install: 'npx boardui@latest init --yes',
+    package: 'boardui',
     skip: 'Marketing pages',
     check: 'Theme tokens load in globals.css',
     site: 'boardui.com',
@@ -232,6 +240,7 @@ export const LIBRARIES = [
     needs: ['React'],
     price: 'Free, Apache 2.0',
     install: 'npm i react-aria-components',
+    package: 'react-aria-components',
     skip: 'Teams that want a finished look',
     check: 'Every control works from the keyboard',
     site: 'react-aria.adobe.com',
@@ -249,6 +258,7 @@ export const LIBRARIES = [
     needs: ['React', 'Emotion'],
     price: 'Free core, paid MUI X parts',
     install: 'npm install @mui/material @emotion/react @emotion/styled',
+    package: '@mui/material',
     skip: 'Brands that must not look like Google',
     check: 'A contained Button is filled blue and ripples on click',
     site: 'mui.com/material-ui',
@@ -266,6 +276,7 @@ export const LIBRARIES = [
     needs: ['React'],
     price: 'Free, MIT',
     install: 'npm install radix-ui@latest',
+    package: 'radix-ui',
     skip: 'Teams that want a finished look',
     check: 'Dialog traps focus, closes on Escape and has no styles',
     site: 'radix-ui.com/primitives',
@@ -284,6 +295,7 @@ export const LIBRARIES = [
     frameworks: ['react', 'vue'],
     price: 'Free, MIT',
     install: 'npm install @headlessui/react',
+    package: '@headlessui/react',
     skip: 'Date pickers, sliders or toasts, it has none',
     check: 'A Menu opens, moves with arrow keys and has no styles',
     site: 'headlessui.com',
@@ -301,6 +313,7 @@ export const LIBRARIES = [
     needs: ['React'],
     price: 'Free, MIT',
     install: 'npm install antd',
+    package: 'antd',
     skip: 'Playful sites or a design far from its own',
     check: 'A primary Button is blue and a DatePicker opens a calendar',
     site: 'ant.design',
@@ -318,6 +331,7 @@ export const LIBRARIES = [
     needs: ['Any website'],
     price: 'Free, MIT',
     install: 'npm install bootstrap@5.3.9',
+    package: 'bootstrap',
     skip: 'Sites that must not look like Bootstrap',
     check: 'A btn btn-primary button is solid blue with rounded corners',
     site: 'getbootstrap.com',
