@@ -10,6 +10,6 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  // The pages and the catalog, without files such as pictures, robots.txt and the sitemap.
-  matcher: ['/api/catalog', '/((?!api/|_next/|.*\\.).*)'],
+  // The pages and the catalog, without files such as pictures, robots.txt and the sitemap. The MCP server counts for itself, in lib/mcp/server.ts.
+  matcher: ['/api/catalog', '/((?!api/|mcp$|_next/|.*\\.).*)'],
 }

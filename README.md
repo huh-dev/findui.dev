@@ -51,7 +51,25 @@ The libraries are not stored in the [skill](skills/findui/SKILL.md). It reads th
 
 Copy the prompt from [findui.dev](https://findui.dev) and paste it into your agent. It searches the same catalog and also waits for your choice, but you paste it again each time.
 
-You can also look for yourself. The [library](https://findui.dev/library) has every UI library with its price, what it needs and when to skip it. Most have pictures.
+## Connect with MCP
+
+Use findui in a chat app, or in any agent that connects to remote MCP servers. Add this address. There is no sign-in, and it can only read:
+
+```text
+https://findui.dev/mcp
+```
+
+In Claude Code:
+
+```bash
+claude mcp add --transport http findui https://findui.dev/mcp
+```
+
+Your agent can then search the catalog and look at pictures of the libraries.
+
+## Look for yourself
+
+You can also choose without an agent. The [library](https://findui.dev/library) has every UI library with its price, what it needs and when to skip it. Most have pictures.
 
 ## Supported frameworks
 
